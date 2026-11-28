@@ -61,11 +61,15 @@ export function onPageHidden(onHidden: () => void): () => void {
   return () => { document.removeEventListener('visibilitychange', visibility); removeEventListener('blur', onHidden); };
 }
 
-/** Calls `start` once, on the first pointer or key press. Browsers block audio until then. */
-export function onFirstGesture(start: () => void): void {
-  const once = () => { removeEventListener('pointerdown', once); removeEventListener('keydown', once); start(); };
-  addEventListener('pointerdown', once);
-  addEventListener('keydown', once);
+const GESTURE_EVENTS = ['pointerdown', 'touchend', 'keydown'] as const;
+
+/** Calls `start` once, on the first pointer, touch or key press. Browsers block audio until then. */
+export function onFirstGesture(start: () => void, target: Pick<EventTarget, 'addEventListener' | 'removeEventListener'> = window): void {
+  const once = () => {
+    for (const type of GESTURE_EVENTS) target.removeEventListener(type, once);
+    start();
+  };
+  for (const type of GESTURE_EVENTS) target.addEventListener(type, once);
 }
 
 /**

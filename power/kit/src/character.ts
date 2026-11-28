@@ -82,12 +82,16 @@ export interface Pose {
   armSpread: number;
 }
 
-/** Pure: joint angles for idle, walk and run, blended by speed. Idle breathes at about 0.25 Hz. */
-export function gaitPose(layout: HumanoidLayout, phase: number, speed: number, time = 0): Pose {
+/**
+ * Pure: joint angles for idle, walk and run, blended by speed. Idle breathes at about 0.25 Hz.
+ * `ground(forward)` is the ground height, relative to the root, at `forward` meters ahead of the root. Flat by default.
+ */
+export function gaitPose(layout: HumanoidLayout, phase: number, speed: number, time = 0, ground: (forward: number) => number = () => 0): Pose {
   const run = runBlend(speed), move = smoothstep(0.05, 0.5, speed);
   const hip0 = layout.y.hip - layout.radius.thigh * 0.5, l1 = hip0 - layout.y.knee, l2 = layout.y.knee - layout.y.ankle;
   const reach = (l1 + l2) * 0.999;
-  const left = footTarget(layout, phase, speed), right = footTarget(layout, phase + 0.5, speed);
+  const plant = (t: FootTarget): FootTarget => ({ ...t, y: t.y + ground(t.z), pitch: t.pitch + Math.atan((ground(t.z + 0.05) - ground(t.z - 0.05)) / 0.1) });
+  const left = plant(footTarget(layout, phase, speed)), right = plant(footTarget(layout, phase + 0.5, speed));
   const needed = (t: FootTarget) => t.y + Math.sqrt(Math.max(0, reach * reach - t.z * t.z)) - hip0;
   const pelvisY = Math.min(0, needed(left), needed(right)) - 0.04 * run;
   const hipY = hip0 + pelvisY;
@@ -244,10 +248,10 @@ export function applyPose(rig: HumanoidRig, pose: Pose): void {
   }
 }
 
-/** Advances the gait and poses the rig for this frame. Returns the new phase. */
-export function animateHumanoid(rig: HumanoidRig, phase: number, speed: number, dt: number, time = 0): number {
+/** Advances the gait and poses the rig for this frame. Returns the new phase. `ground` is as in `gaitPose`. */
+export function animateHumanoid(rig: HumanoidRig, phase: number, speed: number, dt: number, time = 0, ground?: (forward: number) => number): number {
   const next = advanceGait(phase, rig.layout, speed, dt);
-  applyPose(rig, gaitPose(rig.layout, next, speed, time));
+  applyPose(rig, gaitPose(rig.layout, next, speed, time, ground));
   return next;
 }
 
