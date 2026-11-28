@@ -91,6 +91,21 @@ describe('behavior trees', () => {
     expect(tickTree(tree, one)).toBe('success');
     expect(two.memory.get(tree)).toBe(1);
   });
+
+  it('cooldown counts elapsed time, so the gap between successes does not depend on the tick rate', () => {
+    for (const dt of [1 / 60, 0.25, 1]) {
+      const tree = cooldown(2, action<Bb>(() => 'success'));
+      const run = createBtRun(bb());
+      const successes: number[] = [];
+      for (let i = 0; i < 2000 && successes.length < 4; i++) if (tickTree(tree, run, dt) === 'success') successes.push(run.time);
+      expect(successes).toHaveLength(4);
+      for (let i = 1; i < successes.length; i++) {
+        const gap = (successes[i] as number) - (successes[i - 1] as number);
+        expect(gap, `dt ${dt}`).toBeGreaterThan(2 - 1e-9);
+        expect(gap, `dt ${dt}`).toBeLessThanOrEqual(2 + dt + 1e-9);
+      }
+    }
+  });
 });
 
 describe('utility AI', () => {
