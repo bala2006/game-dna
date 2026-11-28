@@ -12,6 +12,7 @@ import { buildScenery } from './scenery.js';
 import { LAPS, RaceSim, TUNE, autoControls, drivetrain, formatTicks, type Controls } from './sim.js';
 import { buildTrack } from './track.js';
 import { CONTRACTS } from './contracts.js';
+import { cameraRumble, loadReducedMotion, saveReducedMotion } from './comfort.js';
 
 const params = new URLSearchParams(location.search);
 const SEED = Number(params.get('seed') ?? 4) >>> 0;
@@ -40,7 +41,7 @@ const driver = buildHumanoid(humanoidLayout({ height: 1.75 }), { top: 0x2d3a4a, 
 
 const DRIVING = {
   ...BINDINGS.driving,
-  buttons: { ...BINDINGS.driving.buttons, newTrack: { keys: ['KeyN'] }, mute: { keys: ['KeyM'] } },
+  buttons: { ...BINDINGS.driving.buttons, newTrack: { keys: ['KeyN'] }, mute: { keys: ['KeyM'] }, reducedMotion: { keys: ['KeyV'] } },
 } satisfies Bindings;
 const input = createInput({ element: stage.canvas, bindings: DRIVING, touchLayout: TOUCH_LAYOUTS.driving, onDevice: () => updateHint() });
 function updateHint(): void {
@@ -69,6 +70,7 @@ const rig = createCameraRig(stage.camera, {
 });
 
 const sound = createEngineSound(fxRng);
+let reducedMotion = loadReducedMotion();
 const effects = createEffects(stage.scene, scenery, carView, fxRng);
 onFirstGesture(() => sound.start());
 onPageHidden(() => { sim.pause(); showPaused(); });
@@ -82,6 +84,13 @@ function notice(text: string): void {
   clearTimeout(noticeTimer);
   noticeTimer = window.setTimeout(() => (n.style.opacity = '0'), 1100);
 }
+
+function toggleReducedMotion(): void {
+  reducedMotion = !reducedMotion;
+  saveReducedMotion(reducedMotion);
+  notice(reducedMotion ? 'Reduced motion on' : 'Reduced motion off');
+}
+
 function reset(): void {
   sim.reset();
   effects.clear();
@@ -94,6 +103,7 @@ function tick(): void {
   if (frame.pressed.has('reset')) reset();
   if (frame.pressed.has('camera')) rig.next();
   if (frame.pressed.has('mute')) sound.toggleMute();
+  if (frame.pressed.has('reducedMotion')) toggleReducedMotion();
   if (frame.pressed.has('newTrack')) { params.set('seed', String(SEED + 1)); location.search = params.toString(); }
   if (frame.pressed.has('pause')) { sim.togglePause(); showPaused(); }
   if (frame.pressed.size) sound.start();
@@ -133,7 +143,7 @@ function render(alpha: number, dt: number): void {
   carVel.x = car.vx;
   carVel.z = car.vz;
   rig.update(dt, { object: carView.root, mountObject: carView.shell, mounts: carView.mounts, velocity: carVel, speed, topSpeed: TUNE.top }, input.takeLook(dt));
-  const rumble = (car.offroad ? 0.03 * Math.min(1, speed / 15) : 0) + shake, cam = stage.camera.position;
+  const rumble = cameraRumble({ reducedMotion, offroad: car.offroad ? 0.03 * Math.min(1, speed / 15) : 0, shake }), cam = stage.camera.position;
   if (rumble > 0.001) { cam.x += (fxRng.next() - 0.5) * rumble; cam.y += (fxRng.next() - 0.5) * rumble; }
 
   effects.update(dt, sim);

@@ -31,7 +31,7 @@ export const CONTRACTS = defineContracts({
       look: { kind: 'look', devices: ['mouse', 'gamepad'] },
     },
     minTouchTargetPx: 48,
-    reducedMotion: false,
+    reducedMotion: true,
   },
   performance: { targetFps: 60, targetHardware: 'integrated laptop GPU or mid-range phone', simulationBudgetMs: 2, maxDrawCalls: 400, quality: ['high', 'low'] },
   events: ['notice', 'hit', 'finish'],

@@ -6,21 +6,24 @@ export function createEngineSound(rng: Rng) {
   let audio: { ctx: AudioContext; gain: GainNode; a: OscillatorNode; b: OscillatorNode; filter: BiquadFilterNode } | null = null, muted = false;
   return {
     start() {
-      if (audio) return;
-      const ctx = new AudioContext(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
-      gain.gain.value = 0;
-      filter.type = 'lowpass';
-      filter.frequency.value = 700;
-      const a = ctx.createOscillator(), b = ctx.createOscillator();
-      a.type = 'sawtooth';
-      b.type = 'square';
-      a.connect(filter);
-      b.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      a.start();
-      b.start();
-      audio = { ctx, gain, a, b, filter };
+      if (!audio) {
+        const ctx = new AudioContext(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+        gain.gain.value = 0;
+        filter.type = 'lowpass';
+        filter.frequency.value = 700;
+        const a = ctx.createOscillator(), b = ctx.createOscillator();
+        a.type = 'sawtooth';
+        b.type = 'square';
+        a.connect(filter);
+        b.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        a.start();
+        b.start();
+        audio = { ctx, gain, a, b, filter };
+      }
+      // Browsers leave a context suspended until a gesture, and phones suspend it again after an interruption.
+      if (audio.ctx.state !== 'running') void audio.ctx.resume();
     },
     toggleMute() { muted = !muted; },
     update(rpm: number, speed: number, paused: boolean) {
