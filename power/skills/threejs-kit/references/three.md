@@ -100,7 +100,7 @@ import.meta.hot?.dispose(() => {
 
 ## One HTML file
 
-`node packages/kit/tools/single-file.mjs apps/<app>/dist game.html` inlines every module script and stylesheet that `dist/index.html` references and drops `modulepreload` links. It does not inline files from `public/` or anything fetched at runtime, and Chromium blocks fetches from a `file://` page, so those break.
+`node packages/kit/tools/single-file.mjs apps/<app>/dist game.html` inlines every module script and stylesheet that `dist/index.html` references and drops `modulepreload` links. It also turns relative URLs in that code that name a non-code file, such as `./sfx.wav` or `./data/levels.json`, into data URIs. It does not inline URLs that the code builds at runtime, such as the Phaser demo games' loader paths, and Chromium blocks fetches from a `file://` page, so those still break.
 
 - Kit-made content (`createStage`, `proceduralSurface`, `canvasTexture`, `buildCar`, `buildHumanoid`) needs no files and works as is.
 - Import each model from `src/` as `import crateUrl from './models/crate.glb?url&inline'`; Vite embeds it as a base64 data URL, about a third larger than the file. Images imported from `src/` inline below `build.assetsInlineLimit` (4096 bytes) unless imported with `?inline`.
