@@ -143,10 +143,28 @@ export type TileSolid = (tx: number, ty: number) => boolean;
 
 /** True when a box overlaps a solid tile. Edges within `skin` of a tile count as touching, not overlapping. */
 export function overlapsTiles(x: number, y: number, w: number, h: number, isSolid: TileSolid, tileSize: number, skin = 0.001): boolean {
+  return overlapsSolid(x, y, w, h, isSolid, null, tileSize, skin);
+}
+
+/** `overlapsTiles` that ignores the tiles `isOneWay` marks. */
+function overlapsSolid(x: number, y: number, w: number, h: number, isSolid: TileSolid, isOneWay: TileSolid | null, tileSize: number, skin: number): boolean {
   const c0 = Math.floor(x / tileSize), c1 = Math.max(c0, Math.floor((x + w - skin) / tileSize));
   const r0 = Math.floor(y / tileSize), r1 = Math.max(r0, Math.floor((y + h - skin) / tileSize));
-  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (isSolid(c, r)) return true;
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (isSolid(c, r) && !(isOneWay !== null && isOneWay(c, r))) return true;
   return false;
+}
+
+/**
+ * Top edge of a one-way tile that a box's bottom crossed moving down from `from` to `to` (min-corner y values),
+ * or null. A tile counts only when the bottom started at or above its top, so a body already inside one falls through.
+ */
+function crossedOneWay(x: number, from: number, to: number, w: number, h: number, isSolid: TileSolid, isOneWay: TileSolid, tileSize: number, skin: number): number | null {
+  const oldBottom = from + h, newBottom = to + h;
+  const r = Math.floor((newBottom - skin) / tileSize), top = r * tileSize;
+  if (!(oldBottom - skin < top)) return null;
+  const c0 = Math.floor(x / tileSize), c1 = Math.max(c0, Math.floor((x + w - skin) / tileSize));
+  for (let c = c0; c <= c1; c++) if (isSolid(c, r) && isOneWay(c, r)) return top;
+  return null;
 }
 
 /**
@@ -158,8 +176,10 @@ export function overlapsTiles(x: number, y: number, w: number, h: number, isSoli
  * more than half a tile on an axis, so a fast body cannot pass through a wall or a lone tile,
  * diagonals included. Like any axis-separated mover, a step can still clip a tile corner by up to
  * the length of that step. Without contact the result is exactly x + dx, y + dy.
+ * With `isOneWay`, a tile it marks is solid only to a body moving down whose bottom starts at or above the
+ * tile's top: that body lands on the tile. Sideways moves and upward moves pass through such a tile.
  */
-export function moveAndCollideTiles(box: Aabb, dx: number, dy: number, isSolid: TileSolid, tileSize: number, out: TileMove, skin = 0.001): TileMove {
+export function moveAndCollideTiles(box: Aabb, dx: number, dy: number, isSolid: TileSolid, tileSize: number, out: TileMove, skin = 0.001, isOneWay: TileSolid | null = null): TileMove {
   if (!Number.isFinite(dx) || !Number.isFinite(dy)) throw new RangeError('moveAndCollideTiles needs a finite move');
   const { w, h } = box, half = tileSize / 2, x0 = box.x, y0 = box.y;
   const nx = Math.ceil(Math.abs(dx) / half), ny = Math.ceil(Math.abs(dy) / half), n = Math.max(1, nx, ny);
@@ -169,17 +189,21 @@ export function moveAndCollideTiles(box: Aabb, dx: number, dy: number, isSolid: 
     if (movingX) {
       const last = i === n || nx === 1;
       x = last ? x0 + dx : x0 + dx * (i / n);
-      const hit = overlapsTiles(x, y, w, h, isSolid, tileSize, skin);
+      const hit = overlapsSolid(x, y, w, h, isSolid, isOneWay, tileSize, skin);
       if (hit && dx > 0) { x = Math.floor((x + w) / tileSize) * tileSize - w; out.right = true; }
       else if (hit) { x = (Math.floor(x / tileSize) + 1) * tileSize; out.left = true; }
       if (hit || last) movingX = false;
     }
     if (movingY) {
-      const last = i === n || ny === 1;
+      const last = i === n || ny === 1, from = y;
       y = last ? y0 + dy : y0 + dy * (i / n);
-      const hit = overlapsTiles(x, y, w, h, isSolid, tileSize, skin);
+      let hit = overlapsSolid(x, y, w, h, isSolid, isOneWay, tileSize, skin);
       if (hit && dy > 0) { y = Math.floor((y + h) / tileSize) * tileSize - h; out.bottom = true; }
       else if (hit) { y = (Math.floor(y / tileSize) + 1) * tileSize; out.top = true; }
+      else if (dy > 0 && isOneWay !== null) {
+        const top = crossedOneWay(x, from, y, w, h, isSolid, isOneWay, tileSize, skin);
+        if (top !== null) { y = top - h; out.bottom = true; hit = true; }
+      }
       if (hit || last) movingY = false;
     }
   }

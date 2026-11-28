@@ -112,13 +112,15 @@ export class GravityShiftSim extends FixedStepSimulation {
   private movement(p: ParameterValues): PlatformerParams {
     if (this.movementCache.from === p && this.movementCache.value) return this.movementCache.value;
     this.movementCache.from = p;
+    const gravity = num(p, 'movement.gravity', 1500);
     return (this.movementCache.value = {
       maxSpeed: num(p, 'movement.maxSpeed', 240),
       acceleration: num(p, 'movement.acceleration', 1800),
       deceleration: num(p, 'movement.deceleration', 2200),
       airControl: num(p, 'movement.airControl', 0.8),
       jumpVelocity: num(p, 'movement.jumpVelocity', 520),
-      gravity: num(p, 'movement.gravity', 1500),
+      gravity,
+      fallGravity: num(p, 'movement.fallGravity', gravity),
       maxFallSpeed: num(p, 'movement.maxFallSpeed', 720),
       coyoteTicks: msToTicks(num(p, 'movement.coyoteTimeMs', 80), this.tickRateHz),
       bufferTicks: Math.max(1, msToTicks(num(p, 'movement.jumpBufferMs', 100), this.tickRateHz)),
