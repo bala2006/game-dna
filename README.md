@@ -2,73 +2,60 @@
 
 [![CI](https://github.com/bala2006/game-dna/actions/workflows/ci.yml/badge.svg)](https://github.com/bala2006/game-dna/actions/workflows/ci.yml)
 
-GameDNA turns Kiro into a specialist game developer for Phaser games. It is a Kiro Power with a local MCP server that gives Kiro game-design skills, procedural art and sound, the ability to watch and replay a running game, and playable A/B/C experiments where **you** choose the result. Kiro then applies your choice to normal game source and verifies that the game's protected rules still hold.
+GameDNA gives Kiro scoped game-development knowledge, tested game code and specialist agents. Kiro does all reasoning and code changes. GameDNA is not a game engine, a separate coding agent or a model service. It has no server and no model API.
 
-Built for **Kiroween 2026** (Skeleton Crew category) on two reusable foundations:
-
-- `packages/starter`, the lean 2D skeleton behind two Phaser games, `apps/gravity-shift` and `apps/neon-survivor`.
-- `packages/kit`, the **GameDNA Kit**: tested code for 3D browser games (input on every device, camera views, cars and people at real proportions, terrain and roads, a lit three.js stage, a fixed-step loop). Two different three.js games, `apps/ridgeline-racer` and `apps/trail-walk`, are built only on it. See [packages/kit/README.md](packages/kit/README.md).
+GameDNA 2.0 supports Phaser 3.90.0 and three.js 0.170.0. Four demo games test it: two Phaser games and two three.js games built on the GameDNA Kit. Other engines are reported as unsupported.
 
 ![Gravity Shift](docs/images/gravity-shift.png)
-
-## The refinement loop
-
-```mermaid
-flowchart TD
-  A["You describe what should feel better"] --> B["Kiro proposes 2-3 variants (gd_create_experiment)"]
-  B --> C["GameDNA measures them in the real game (gd_compare_experiment)"]
-  C --> D["You play them side by side in the workbench and choose"]
-  D --> E["Kiro applies the patch to src/game/tuning.json (gd_prepare_change)"]
-  E --> F["GameDNA reruns protected checks and tests (gd_verify)"]
-  F --> G["Decision recorded in .gamedna/decisions.json"]
-```
-
-![Workbench comparing four jump variants](docs/images/workbench-compare.png)
 
 ## What is in the box
 
 | Path | What it is |
 |---|---|
-| `power/` | The Kiro Power: `plugin.json`, `mcp.json`, 20 skills (`gamedna-mode`, the entry point that routes each step to one skill, plus game direction, art direction, world building, level design, character design, vehicle design, controls and input, camera, motion and physics, game feel, game mechanics, feedback and UI, light and color, pacing and guidance, polish and detail, technical art, three.js, playtesting and refinement) the bundled server, and `kit/`, a copy of the GameDNA Kit source for games outside this repository |
-| `packages/mcp` | 15 MCP tools: project status, style packs, design validation, asset generation, sessions, observation, scenarios, experiments, selection, change preparation, verification, reports |
-| `packages/core` | Schemas, deterministic scenario runner, assertions, trace comparison, metrics, experiments and decisions |
-| `packages/assets` | Three style packs and seeded generators for sprites, tiles, backgrounds, icons, particles and sound effects |
-| `packages/phaser-adapter` | Development-only bridge (`window.__GAMEDNA__`), never in production builds |
-| `packages/starter` | The shared lean 2D game skeleton: fixed-step simulation base and Phaser scene glue |
-| `packages/kit` | The GameDNA Kit for 3D games: `random`, `loop`, `input`, `camera`, `vehicle`, `character`, `world` and `stage` modules |
-| `packages/workbench` | Local comparison UI |
-| `apps/gravity-shift` | Gravity-reversing puzzle platformer, layered-minimal style |
-| `apps/neon-survivor` | Top-down wave survival, neon-arcade style |
-| `apps/ridgeline-racer` | three.js circuit racer: four camera views, keyboard, mouse, gamepad and touch pedals, three laps, an automatic driver |
-| `apps/trail-walk` | three.js walk-and-collect game: third and first person, jump and run, eight markers to find |
+| `power/` | The Kiro Power: 25 skills in `power/skills/`, a copy of the Kit source in `power/kit/`, and `power/plugin.json`. It has no server. |
+| `integration/kiro/` | The Director agent, nine specialist agents, the always-on steering file and the installer. |
+| `packages/kit` | The GameDNA Kit: 24 tested modules for three.js games, covering input, camera, vehicles, characters, terrain, stages, collision, controllers, behavior trees, steering, pathfinding, events, saves, inventory, rooms, pooling, feedback, budgets and disposal. |
+| `packages/starter` | The shared 2D skeleton for the Phaser games: fixed-step simulation base, settings and Phaser scene glue. |
+| `packages/core` | The deterministic scenario runner, assertions, traces, metrics and schemas. |
+| `packages/assets` | Style packs and seeded generators for sprites, tiles, backgrounds, particles and sound. |
+| `apps/gravity-shift`, `apps/neon-survivor` | Phaser demo games. |
+| `apps/ridgeline-racer`, `apps/trail-walk` | three.js demo games built on the Kit. |
+| `evaluations/` | The skill-selection dataset (495 cases), its scorer and results, and the delegation and quality records. |
+| `docs/` | Architecture, install guide, capability catalog, evaluation, originality, dependency inventory and third-party notices. |
 
-![Neon Survivor](docs/images/neon-survivor.png)
+## Install into a game project
 
-![Three style packs](docs/images/style-packs.png)
+```bash
+npm run install:kiro -- --target ../my-game --dry-run
+npm run install:kiro -- --target ../my-game
+```
 
-## Quick start
+The installer never overwrites a file it did not install. Full instructions, flags and Kiro surface setup are in [docs/INSTALL.md](docs/INSTALL.md).
+
+## Develop
 
 ```bash
 npm install
 npx playwright install chromium
-npm test            # 232 unit, property and scenario tests
-npm run test:e2e    # browser end-to-end tests of the MCP server and all four games (after npm run build)
-npm run build       # workbench, Power bundle, all four games, bridge check
-npm run dev -w gravity-shift   # http://127.0.0.1:5173
-npm run dev -w neon-survivor   # http://127.0.0.1:5174
-npm run dev -w ridgeline-racer # http://127.0.0.1:5175
-npm run dev -w trail-walk      # http://127.0.0.1:5176
+npm test                        # 409 tests in 45 files
+npm run typecheck
+npm run check:docs              # docs/rules.md formatting
+npm run check:knowledge         # skills, agents and compiled samples
+npm run check:eval              # evaluation dataset
+npm run build                   # Power kit copy and all four games
+npm run test:e2e                # browser tests; run npm run build first
+npm run dev -w gravity-shift    # http://127.0.0.1:5173
+npm run dev -w neon-survivor    # http://127.0.0.1:5174
+npm run dev -w ridgeline-racer  # http://127.0.0.1:5175
+npm run dev -w trail-walk       # http://127.0.0.1:5176
 ```
 
-Open the folder in Kiro: `.kiro/settings/mcp.json` starts the GameDNA server. Then ask, for example, "Use GameDNA to make Gravity Shift's jump feel better and let me choose." Full instructions: [docs/INSTALL.md](docs/INSTALL.md).
+## Design
 
-## Design choices
-
-- **TypeScript on Node 22** for the whole stack, after comparing Rust, Go, Python and Bun. One language lets the same scenario runner execute in Vitest, in the browser and in the server. 
-- **Deterministic fixed-step simulations.** Game rules are plain TypeScript classes; Phaser only draws them. Scenarios replay exactly, and five identical-seed runs match exactly.
-- **One browser round trip per scenario.** The adapter runs all ticks in the page.
-- **You stay in control.** Experiments never touch your files. Only a recorded user choice can be applied, and a changed baseline makes the choice stale.
-- **Honest results.** Every check reports passed, failed, not tested, unsupported or unstable. A tool failure is never a pass.
+- **Knowledge with boundaries.** Each skill owns one topic and names its neighbors. Engine-specific detail lives in `references/` and loads only when a task needs it.
+- **Tested game code.** Skills point at Kit modules that have unit tests. `npm run check:knowledge` fails when a skill names a module, export or reference that does not exist.
+- **Specialists with scope.** The Director delegates to nine specialists through a packet format. A scope check reports writes outside a packet's owned paths.
+- **Deterministic rules.** Game rules live in fixed-step simulation classes that use a seeded random generator and never read the wall clock.
 
 ## Continuous integration
 
@@ -76,17 +63,17 @@ Every pull request runs `.github/workflows/ci.yml`:
 
 | Job | What it checks |
 |---|---|
-| Typecheck, docs and unit tests (Node 22 and 24) | `tsc`, the `docs/rules.md` checker, 113 Vitest and fast-check tests |
-| Build | Workbench, Power bundle and both games; fails if the dev bridge reaches `dist/` or if the committed `power/server/` is stale |
-| Browser end-to-end | Bundled MCP server over stdio, real dev server and Chromium, workbench choice, verified decision, production builds; then the MCP latency benchmark (fails if warmed p95 reaches 250 ms) |
+| Typecheck, docs, knowledge and unit tests (Node 22 and 24) | `tsc`, the docs rules, the knowledge validator, the evaluation dataset check, and the unit, property and scenario tests |
+| Build and Power Kit freshness | The four games build, and the committed `power/kit/` matches `packages/kit` |
+| Browser end-to-end (all four games, Chromium) | Playwright tests of the four games in Chromium |
 
-## Kiro usage
+## Status
 
-The spec that drove this build is in `.kiro/specs/gamedna-mvp/`, with steering in `.kiro/steering/` and hooks in `.kiro/hooks/`. Each game has its own spec in `apps/*/.kiro/specs/game/`.
+[docs/CAPABILITIES.md](docs/CAPABILITIES.md) lists what GameDNA 2.0 verifies, what is implemented but not fully verified, what is experimental, and what is planned.
 
 ## Project documents
 
-[PRD](docs/GameDNA_PRD_v1.1_Kiroween.md) · [Install](docs/INSTALL.md) · [Originality](docs/ORIGINALITY.md) · [Dependencies](docs/DEPENDENCY_INVENTORY.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md) · [Docs rules](docs/rules.md)
+[PRD (superseded by 2.0)](docs/GameDNA_PRD_v1.1_Kiroween.md) · [Architecture](docs/ARCHITECTURE.md) · [Install](docs/INSTALL.md) · [Capabilities](docs/CAPABILITIES.md) · [Evaluation](docs/EVALUATION.md) · [Originality](docs/ORIGINALITY.md) · [Dependencies](docs/DEPENDENCY_INVENTORY.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md) · [Docs rules](docs/rules.md)
 
 ## License
 

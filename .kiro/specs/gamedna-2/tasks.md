@@ -16,5 +16,5 @@ Requirements: `requirements.md`. Design: `design.md`. A task is checked only whe
 - [x] 12. Knowledge validator in CI (Req 7)
 - [x] 13. Evaluation dataset, scorer, prompt builder and a recorded run (Req 8)
 - [x] 14. Benchmark protocol and rubric (Req 8.4); configuration 2 and the blind review not yet run
-- [ ] 15. README, install guide, capability catalog, originality and dependency docs, CI (Req 9)
+- [x] 15. README, install guide, capability catalog, originality and dependency docs, CI (Req 9)
 - [ ] 16. Push the branch and open the pull request (Req 9.1)

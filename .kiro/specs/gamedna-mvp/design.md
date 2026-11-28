@@ -1,5 +1,7 @@
 # Design: GameDNA MVP (v0.1)
 
+> Superseded. GameDNA 2.0 replaces this 1.x spec. See `.kiro/specs/gamedna-2/` and `docs/ARCHITECTURE.md`. Kept as history.
+
 Requirements: `.kiro/specs/gamedna-mvp/requirements.md`. Product brief: `docs/GameDNA_PRD_v1.1_Kiroween.md`.
 
 ## 1. Technology decision

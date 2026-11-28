@@ -4,6 +4,9 @@
 >
 > An installable game-development Power and local MCP toolset that equips Kiro with professional game-design knowledge, procedural asset production, runtime observability, playable experiments and evidence-driven refinement — using the developer's existing Kiro subscription.
 
+> [!NOTE]
+> Historical product document for GameDNA 1.x. GameDNA 2.0 replaces the scope described here. For the current design, read `docs/ARCHITECTURE.md` and `.kiro/specs/gamedna-2/`.
+
 Reading key for this document:
 
 | Symbol | Meaning |

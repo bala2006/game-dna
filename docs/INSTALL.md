@@ -1,6 +1,6 @@
 # <span style="color:#B84D73">🧬 GameDNA installation guide</span>
 
-This guide installs GameDNA, connects it to Kiro and runs the two demo games.
+This guide installs GameDNA into a game project, connects it to Kiro, and runs the four demo games.
 
 Reading key for this document:
 
@@ -15,85 +15,114 @@ Reading key for this document:
 |---|---|---|
 | Node.js | 22.12 or later (LTS) | `node --version` |
 | npm | 10 or later | `npm --version` |
-| Git | any recent | `git --version` |
-| Kiro IDE | current release with Powers | Powers panel is visible |
-| Chromium for Playwright | installed by step 2 | `npx playwright --version` |
+| Git | any recent version | `git --version` |
+| Kiro IDE or Kiro CLI | a release with Powers and custom agents | Kiro opens the project and lists the Powers |
+| Chromium for Playwright | only for the browser tests | `npx playwright --version` |
 
 GameDNA needs no API key, model account or cloud service beyond your normal Kiro sign-in.
 
-## <span style="color:#B84D73">📦 2. Install and build</span>
+## <span style="color:#B84D73">📦 2. Install into a game project</span>
 
-The flowchart below shows the install steps from this section in order.
+The installer copies skills and agents into a game project. It writes only files that GameDNA installs, and it never overwrites a file that GameDNA did not install.
+
+The flowchart below shows the decisions the installer makes for each file.
 
 ```mermaid
 flowchart TD
-  A["Clone the repository"] --> B["npm install"]
-  B --> C["npx playwright install chromium"]
-  C --> D["npm test"]
-  D --> E{"All tests pass?"}
-  E -->|"No"| F["Read the failing test output"]
-  F --> B
-  E -->|"Yes"| G["npm run build"]
+  A["File to install"] --> B{"Already in the project?"}
+  B -->|"No"| C["Create it and record its hash"]
+  B -->|"Yes"| D{"Same content as the new version?"}
+  D -->|"Yes"| E["Leave it unchanged"]
+  D -->|"No"| F{"Recorded as installed by GameDNA?"}
+  F -->|"No"| G["Skip it and report a conflict"]
+  F -->|"Yes"| H{"Edited since installation?"}
+  H -->|"No"| I["Update it"]
+  H -->|"Yes"| J["Keep the edit unless --force is given"]
   classDef kiro fill:#6B2038,stroke:#6B2038,color:#FAF7F2
   classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
   classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
-  class A,B,C,D,E,F gd
-  class G game
+  class A,B,D,F,H gd
+  class C,E,G,I,J game
 ```
+
+Run the installer from the GameDNA repository. Dry run first to see what would change:
 
 ```bash
-git clone https://github.com/bala2006/game-dna.git
-cd game-dna
-npm install
-npx playwright install chromium
-npm test
-npm run build
+npm run install:kiro -- --target ../my-game --dry-run
+npm run install:kiro -- --target ../my-game
 ```
 
-Optional: `npm run test:e2e` runs the browser end-to-end tests after `npm run build`.
+| Flag | Effect |
+|---|---|
+| `--target <project>` | Required. The game project folder. |
+| `--dry-run` | Prints what would be created or updated. Writes nothing. |
+| `--force` | Also updates files that you edited after installation. Files that GameDNA did not install are still never overwritten. |
+| `--no-agents` | Installs the skills only. Skips `.kiro/agents/` and the steering file. |
+| `--kit` | Also copies the Kit source into `src/kit/`. |
+| `--json` | Prints the report as JSON. |
+| `--uninstall` | Removes installed files that you did not edit. Edited and foreign files stay. |
 
-`npm run build` builds the workbench, bundles the MCP server into `power/server/gamedna-mcp.mjs`, builds both games and checks that the development bridge is absent from each production build.
+The installer writes these files to the target:
 
-## <span style="color:#B84D73">⚡ 3. Activate the Power in Kiro</span>
+- `.kiro/skills/`: the 25 skills, including `gamedna-director/scripts/fingerprint.mjs`.
+- `.kiro/agents/`: the Director and the nine specialist agents, unless `--no-agents` is given.
+- `.kiro/steering/gamedna.md`: an always-on steering file that points the main agent at the Director.
+- `.kiro/gamedna-install.json`: the hash of every installed file. Uninstall and update use it.
+- `src/kit/`: only with `--kit`.
 
-The flowchart below shows the two ways to connect GameDNA, as described in this section.
+If the target already holds a file that GameDNA did not install, the installer skips that file, installs everything else, and exits with code 1. It lists each skipped file. Rename or move your file, then run the installer again.
 
-```mermaid
-flowchart TD
-  A["Open the repository in Kiro"] --> B{"Working on this repository?"}
-  B -->|"Yes"| C["Workspace MCP config in .kiro/settings/mcp.json starts gamedna"]
-  B -->|"No, another game"| D["Powers panel: Add Custom Power from the power folder or GitHub"]
-  C --> E["Ask Kiro: run gd_project_status on apps/gravity-shift"]
-  D --> E
-  classDef kiro fill:#6B2038,stroke:#6B2038,color:#FAF7F2
-  classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
-  classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
-  class A,C,D,E kiro
-  class B gd
+### <span style="color:#9A7B5F">2.1 Uninstall</span>
+
+```bash
+npm run install:kiro -- --target ../my-game --uninstall
 ```
 
-- **This repository.** `.kiro/settings/mcp.json` already registers the `gamedna` server with `node power/server/gamedna-mcp.mjs`. Open the folder in Kiro and the server starts.
-- **Your own game.** In Kiro, open the Powers panel, choose **Add Custom Power**, then **Import power from a folder** and select `power/`, or **Import power from GitHub** with the repository URL. The manifest is `power/plugin.json`; the server is declared in `power/mcp.json`.
-- **Workspace root.** The server resolves project paths against `GAMEDNA_WORKSPACE`, then the first MCP root Kiro provides, then its working directory. Set `GAMEDNA_WORKSPACE` in the server `env` if Kiro starts it from a different folder.
+Uninstall removes only the files that match their recorded hash. Add `--force` to remove edited files as well. Files that GameDNA did not install are never removed.
 
-Ask Kiro "Use GameDNA to check the status of apps/gravity-shift". A working install returns the engine version `3.90.0`, the constraints and the scenario list.
+### <span style="color:#9A7B5F">2.2 Check the fingerprint</span>
+
+After installing, run the project fingerprint from the game folder. It reports the engine, its version and the GameDNA modules it finds:
+
+```bash
+node .kiro/skills/gamedna-director/scripts/fingerprint.mjs
+```
+
+## <span style="color:#B84D73">⚡ 3. Activate GameDNA in Kiro</span>
+
+Choose the route that matches your Kiro surface. Both routes need the installer in section 2, except the Power route, which carries skills only.
+
+| Surface | Route | Notes |
+|---|---|---|
+| Kiro IDE or Kiro CLI | Select the `gamedna-director` custom agent from `.kiro/agents/` | Not yet run for GameDNA 2.0. See `docs/CAPABILITIES.md`. |
+| Kiro Web | The steering file `.kiro/steering/gamedna.md` tells the main agent to use the Director skill | Kiro Web runs custom agents only as sub-agents. Start a new session after installing, because Kiro Web may not discover skills added during a session. |
+| Powers panel | Import `power/` as a custom Power: **Add Custom Power**, then **Import power from a folder**, then select `power/` | The Power carries the 25 skills and the Kit source. It has no agents, so use the installer for agents. Not yet run for GameDNA 2.0. |
+
+After activation, ask Kiro to run the GameDNA fingerprint for the project. The fingerprint script prints the engine and its version, for example `engine: three 0.170.0`.
 
 ## <span style="color:#B84D73">🕹️ 4. Run the demo games</span>
 
-| Game | Dev server | Production build | Controls |
-|---|---|---|---|
-| Gravity Shift | `npm run dev -w gravity-shift` on port 5173 | `apps/gravity-shift/dist` | Arrows or A/D move, Space jumps, Shift or G reverses gravity, R restarts, P pauses, V toggles reduced motion, M mutes |
-| Neon Survivor | `npm run dev -w neon-survivor` on port 5174 | `apps/neon-survivor/dist` | Arrows or WASD move, Space or J pulse-attacks, R restarts, P pauses, V toggles reduced motion, M mutes |
+Install the root dependencies once with `npm install`, then start one game:
 
-Each `dist/` folder is a static site. Serve it with any static host, for example `npm run preview -w gravity-shift`. Production builds do not contain the GameDNA bridge and do not need Kiro, the MCP server or the workbench.
+| Game | Dev command | Dev port | Production build |
+|---|---|---|---|
+| Gravity Shift | `npm run dev -w gravity-shift` | 5173 | `apps/gravity-shift/dist` |
+| Neon Survivor | `npm run dev -w neon-survivor` | 5174 | `apps/neon-survivor/dist` |
+| Ridgeline Racer | `npm run dev -w ridgeline-racer` | 5175 | `apps/ridgeline-racer/dist` |
+| Trail Walk | `npm run dev -w trail-walk` | 5176 | `apps/trail-walk/dist` |
+
+Gravity Shift: arrows or A and D move, Space jumps, Shift or G reverses gravity, R restarts, P pauses, V toggles reduced motion, M mutes.
+
+Neon Survivor: arrows or WASD move, Space or J pulse-attacks, R restarts, P pauses, V toggles reduced motion, M mutes.
+
+Each `dist/` folder is a static site. Serve it with any static file server. The production builds contain no development bridge and do not need Kiro or GameDNA.
 
 ## <span style="color:#B84D73">🛠️ 5. Troubleshooting</span>
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `npm install` fails with `Cannot read properties of null (reading 'edgesOut')` | npm peer resolution bug with optional Vitest peers | The repository `.npmrc` sets `legacy-peer-deps=true`. Keep that file. |
-| `SESSION_NOT_READY: Playwright is not installed` | Chromium or Playwright missing in the game project | `npm i -D playwright@1.65.1` in the game, then `npx playwright install chromium`. Headless runs work without it. |
-| `ADAPTER_MISSING` after a session starts | The page is a production build or the bridge is not wired | Use the dev command and follow `power/skills/playtesting/SKILL.md` step 2. |
-| `PERMISSION_DENIED: outside the project root` | `projectPath` points outside the workspace | Use a path relative to the workspace root, or set `GAMEDNA_WORKSPACE`. |
-| Workbench shows "assets are not built" | The workbench was not bundled | `npm run build:workbench && npm run build:power`. |
-| Linux Chromium fails to start | Missing system libraries | `npx playwright install-deps chromium` (needs administrator rights). |
+| The installer reports `not overwritten (exists, not installed by GameDNA)` | The target already has a file with that path | Rename or move your file, then run the installer again. |
+| The installer exits with code 1 | At least one file was skipped as a conflict | Read the list of skipped files. Everything else was installed. |
+| Kiro Web lists no GameDNA skills | Kiro Web may not discover skills added during a session | Start a new session after installing. |
+| `npm install` fails with `Cannot read properties of null (reading 'edgesOut')` | An npm peer resolution bug with optional Vitest peers | Keep the repository `.npmrc`, which sets `legacy-peer-deps=true`. |
+| Linux Chromium fails to start | Missing system libraries | Run `npx playwright install-deps chromium`. It needs administrator rights. |
