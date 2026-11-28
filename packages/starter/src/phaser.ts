@@ -14,14 +14,24 @@ export type UiMode = 'title' | 'playing' | 'paused';
  * all game rules stay in the simulation, so scenario runs and live play execute the same code.
  */
 export abstract class SimScene<S extends FixedStepSimulation> extends Phaser.Scene {
-  sim!: S;
-  readonly clock = new FixedStepClock(60);
+  private simulation!: S;
+  private clock!: FixedStepClock;
   uiMode: UiMode = 'title';
   settings!: ComfortSettings;
   private keyMap: Array<{ logical: string; keys: Phaser.Input.Keyboard.Key[] }> = [];
   private keyState = new Map<string, boolean>();
 
   protected abstract readonly gameId: string;
+
+  get sim(): S {
+    return this.simulation;
+  }
+
+  /** Assigning the simulation sets the clock rate from its `tickRateHz`. */
+  set sim(value: S) {
+    this.simulation = value;
+    this.clock = new FixedStepClock(value.tickRateHz);
+  }
 
   protected initComfort(): void {
     this.settings = loadSettings(this.gameId);
@@ -64,13 +74,16 @@ export abstract class SimScene<S extends FixedStepSimulation> extends Phaser.Sce
     } else {
       this.clock.reset();
     }
-    this.renderState(delta);
+    this.renderState(delta, this.clock.alpha);
   }
 
   /** React to simulation events with audio-visual feedback. */
   protected abstract onSimEvents(events: RawEvent[]): void;
-  /** Draw the current simulation state. Must not change the simulation. */
-  protected abstract renderState(deltaMs: number): void;
+  /**
+   * Draw the current simulation state. Must not change the simulation. `alpha` in [0, 1) is the share
+   * of the next tick already elapsed, for interpolating between the last two states. It is 0 while paused.
+   */
+  protected abstract renderState(deltaMs: number, alpha: number): void;
 }
 
 export interface BootOptions {
@@ -93,6 +106,8 @@ export function bootGame(o: BootOptions): Phaser.Game {
     antialias: !o.pixelArt,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     audio: { disableWebAudio: false },
+    // Phaser allows one touch pointer by default. Three lets three fingers touch at once.
+    input: { gamepad: true, activePointers: 3 },
     banner: false,
     scene: o.scene,
   });
