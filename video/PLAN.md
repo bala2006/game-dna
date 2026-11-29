@@ -2,15 +2,6 @@
 
 Working plan for the Kiroween 2026 demo video. Delete or move it before the final submission if it should not ship in the repository.
 
-> [!NOTE]
-> **Delivered on 2026-11-29.** The finished video, builds and results are in `video/README.md`. The delivered cut differs from this plan in three ways:
->
-> - **No delegation.** The GameDNA builds followed the Director skill without delegating (`install.mjs --kit --no-agents`).
-> - **No five-test harness.** It was not run. The video compares recorded footage of the two builds instead, plus one measured defect (the invisible walker) and code metrics.
-> - **Lantern Keeper cut.** The Lantern Keeper and wall-clock scenes were dropped.
->
-> The network blocker below no longer applies.
-
 ## Goal
 
 A Vox-style video, under 3:00, that shows the difference between ordinary Kiro and Kiro with GameDNA on two 3D browser games: a circuit racer and a third-person walking game. Every number on screen comes from a run we can point to.

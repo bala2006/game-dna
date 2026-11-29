@@ -1,3 +1,0 @@
-715b884 2026-11-29 09:20:17 +0000 Empty project
-16d5813 2026-11-29 09:29:52 +0000 Core simulation: seeded track, car physics, barriers, race rules, autopilot, tests
-e4894f2 2026-11-29 10:25:38 +0000 Renderer, input (keyboard/mouse/gamepad/touch), synthesized audio, HUD and finish card, dev API

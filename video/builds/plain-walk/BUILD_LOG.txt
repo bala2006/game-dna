@@ -1,4 +1,0 @@
-387671f 2026-11-29 09:20:17 +0000 Empty project
-d72450b 2026-11-29 09:27:58 +0000 Simulation: seeded world, collisions, player movement, game rules, tests
-27b81bc 2026-11-29 09:32:45 +0000 Trail Walk: three.js scene, runtime textures, character, input devices, HUD, dev hook
-e4d13be 2026-11-29 09:36:36 +0000 Input/finish polish, README
