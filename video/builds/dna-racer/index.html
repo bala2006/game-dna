@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <title>Ridgeline Racer</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #8fa3b8; }
+      body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #f4f1ea; -webkit-user-select: none; user-select: none; }
+      canvas { display: block; touch-action: none; }
+      .hud { position: fixed; pointer-events: none; z-index: 10; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); font-variant-numeric: tabular-nums; }
+      #hud-left { top: calc(16px + env(safe-area-inset-top, 0px)); left: calc(18px + env(safe-area-inset-left, 0px)); font-size: 17px; line-height: 1.4;
+        background: rgba(12, 14, 18, .32); padding: 6px 12px; border-radius: 10px; }
+      #hud-left .k { display: inline-block; width: 3.4em; font-size: 12px; letter-spacing: .12em; opacity: .8; }
+      #hud-left .lap b { font-size: 22px; }
+      #hud-left .small { font-size: 14px; opacity: .9; }
+      #hud-right { top: calc(16px + env(safe-area-inset-top, 0px)); right: calc(18px + env(safe-area-inset-right, 0px)); font-size: 12px; letter-spacing: .14em; opacity: .85; }
+      #hud-view { top: calc(18px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); font-size: 16px; letter-spacing: .14em; text-transform: uppercase;
+        background: rgba(12, 14, 18, .4); padding: 4px 14px; border-radius: 999px; display: none; }
+      #hud-banner { top: 24%; left: 50%; transform: translateX(-50%); font-size: 30px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; display: none;
+        background: rgba(12, 14, 18, .38); padding: 8px 22px; border-radius: 12px; }
+      #hud-banner[data-kind='count'] { font-size: 84px; background: none; padding: 0; }
+      #hud-banner[data-kind='good'] { color: #b9f3ff; }
+      #hud-banner[data-kind='warn'] { color: #ffd0c4; background: rgba(140, 24, 14, .55); }
+      #hud-speed { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+      #hud-speed b { font-size: 46px; font-weight: 800; display: inline-block; min-width: 2.2ch; text-align: right; }
+      #hud-speed .unit { font-size: 14px; margin-left: 6px; opacity: .85; }
+      #hud-speed .gear { display: inline-block; margin-left: 12px; font-size: 18px; font-weight: 700; border: 2px solid rgba(244, 241, 234, .7); border-radius: 6px; padding: 0 7px; }
+      #hud-hint { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: calc(18px + env(safe-area-inset-left, 0px)); max-width: 34vw; font-size: 14px; line-height: 1.35; opacity: .9; }
+      .overlay { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(8, 10, 14, .45); }
+      .overlay .card { background: rgba(18, 20, 26, .92); border: 1px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 22px 30px; text-align: center; min-width: 260px; font-variant-numeric: tabular-nums; }
+      .overlay h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; }
+      .overlay p { margin: 8px 0; font-size: 16px; }
+      .overlay .total { font-size: 38px; font-weight: 800; color: #b9f3ff; }
+      .overlay table { margin: 6px auto 4px; border-collapse: collapse; font-size: 16px; }
+      .overlay td { padding: 2px 10px; }
+      .overlay button { margin-top: 12px; font: 600 16px system-ui, sans-serif; color: #10141a; background: #f4f1ea; border: 0; border-radius: 10px; padding: 12px 18px; min-height: 48px; cursor: pointer; }
+      .overlay button:focus-visible { outline: 3px solid #3fd0e0; outline-offset: 2px; }
+      #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; letter-spacing: .12em; z-index: 40; background: #24303c; }
+      /* Touch: keep the readout block clear of the pause button at top 124 px. */
+      @media (pointer: coarse) { #hud-left { font-size: 15px; line-height: 1.25; } #hud-left .lap b { font-size: 20px; } }
+    </style>
+  </head>
+  <body aria-label="Ridgeline Racer. Controls are listed at the bottom left of the screen.">
+    <div id="loading">GENERATING TRACK…</div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
