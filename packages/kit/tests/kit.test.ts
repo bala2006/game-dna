@@ -6,12 +6,12 @@ import { describe, expect, it } from 'vitest';
 import * as core from '@gamedna/core/prng';
 import { FixedStepClock as StarterClock } from '@gamedna/starter';
 import { VIEW_PRESETS, createCameraRig } from '../src/camera.js';
-import { BODY_RATIOS, PROPORTION_STYLES, animateHumanoid, buildHumanoid, gaitStride, humanoidLayout, type ProportionStyle } from '../src/character.js';
+import { BODY_RATIOS, PROPORTION_STYLES, advanceGait, animateHumanoid, applyPose, buildHumanoid, gaitPose, gaitStride, humanoidLayout, type ProportionStyle } from '../src/character.js';
 import { BINDINGS, TOUCH_LAYOUTS, auditTouchLayout, createRawState, promptLabel, radialDeadzone, resolveFrame, resolveLook, touchLayoutRects } from '../src/input.js';
 import { FixedStepClock } from '../src/loop.js';
 import { createNoise, createRng, deriveSeed } from '../src/random.js';
 import { CAR_PRESETS, buildCar, carLayout, measureCar, type CarPreset } from '../src/vehicle.js';
-import { createHeightField, createPathIndex, pathFrames, ribbonGeometry, scatter, type GroundPoint } from '../src/world.js';
+import { createHeightField, createPathIndex, heightfieldGeometry, pathFrames, ribbonGeometry, scatter, type GroundPoint } from '../src/world.js';
 
 describe('random', () => {
   it('imports only its own modules and three, so power/kit can ship it verbatim', () => {
@@ -208,6 +208,31 @@ describe('character', () => {
     for (const [name, frames] of Object.entries(contact)) expect(frames / 1920, ` touches the ground`).toBeGreaterThan(minContact);
     expect(worst).toBeLessThan(0.02);
   });
+
+  it('plants both feet on a slope when given the ground height, and keeps the flat default', () => {
+    const lay = humanoidLayout({ height: 1.75 }), speed = 1.4, dt = 1 / 240, k = 0.12;
+    const ground = (forward: number) => k * forward;
+    expect(gaitPose(lay, 0.3, speed, 1)).toEqual(gaitPose(lay, 0.3, speed, 1, () => 0));
+    const rig = buildHumanoid(lay), heel = new THREE.Vector3(), toe = new THREE.Vector3();
+    let phase = 0, lowest = Infinity, touching = 0, footFrames = 0;
+    for (let i = 0; i < 1200; i++) {
+      phase = advanceGait(phase, lay, speed, dt);
+      applyPose(rig, gaitPose(lay, phase, speed, i * dt, ground));
+      rig.root.updateMatrixWorld(true);
+      if (i < 240) continue;
+      for (const s of ['L', 'R'] as const) {
+        const ankle = rig.joints[`ankle${s}`];
+        ankle.localToWorld(heel.set(0, -lay.y.ankle, -lay.footLength * 0.2));
+        ankle.localToWorld(toe.set(0, -lay.y.ankle, lay.footLength * 0.8));
+        const gap = Math.min(heel.y - ground(heel.z), toe.y - ground(toe.z));
+        lowest = Math.min(lowest, gap);
+        if (gap < 0.004) touching++;
+        footFrames++;
+      }
+    }
+    expect(lowest).toBeGreaterThan(-0.005);
+    expect(touching / footFrames).toBeGreaterThan(0.15);
+  });
 });
 describe('camera', () => {
   const target = () => {
@@ -256,6 +281,8 @@ describe('world', () => {
 
   it('measures distance to a path and places points along and beside it', () => {
     expect(createPathIndex(square).nearest(0, -40).distance).toBeCloseTo(10, 6);
+    expect(createPathIndex([], { closed: false }).nearest(0, 0).distance).toBe(Infinity);
+    expect(createPathIndex([], { closed: true }).nearest(0, 0).distance).toBe(Infinity);
     const frames = pathFrames(square);
     expect(frames.total).toBeCloseTo(400, 6);
     const left = frames.offset(50, 5);
@@ -265,6 +292,36 @@ describe('world', () => {
     expect(mid.x).toBeCloseTo(50, 6);
     expect(mid.z).toBeCloseTo(0, 6);
     expect(frames.at(550).x).toBeCloseTo(frames.at(150).x, 6);
+  });
+
+  it('nearest matches a brute-force scan at every distance, and is fast over a terrain grid', () => {
+    const loop: GroundPoint[] = [];
+    for (let i = 0; i < 900; i++) {
+      const a = (i / 900) * Math.PI * 2;
+      loop.push({ x: Math.cos(a) * 203 * (1 + 0.1 * Math.sin(3 * a)), z: Math.sin(a) * 150 * (1 + 0.15 * Math.cos(2 * a)) });
+    }
+    const index = createPathIndex(loop, { closed: true, cell: 24 });
+    const brute = (x: number, z: number) => {
+      let best = { distance: Infinity, index: 0, t: 0 };
+      for (let i = 0; i < loop.length; i++) {
+        const a = loop[i] as GroundPoint, b = loop[(i + 1) % loop.length] as GroundPoint;
+        const dx = b.x - a.x, dz = b.z - a.z, len2 = dx * dx + dz * dz || 1;
+        const t = Math.min(1, Math.max(0, ((x - a.x) * dx + (z - a.z) * dz) / len2));
+        const d = Math.hypot(a.x + dx * t - x, a.z + dz * t - z);
+        if (d < best.distance) best = { distance: d, index: i, t };
+      }
+      return best;
+    };
+    const rng = createRng(31);
+    for (let i = 0; i < 1500; i++) {
+      const x = rng.range(-1300, 1300), z = rng.range(-1300, 1300);
+      expect(index.nearest(x, z)).toEqual(brute(x, z));
+    }
+    for (const p of loop.slice(0, 40)) expect(index.nearest(p.x + 0.3, p.z - 0.2)).toEqual(brute(p.x + 0.3, p.z - 0.2));
+
+    const started = performance.now();
+    for (let i = 0; i <= 220; i++) for (let j = 0; j <= 220; j++) index.nearest(-1300 + (i * 2600) / 220, -1300 + (j * 2600) / 220);
+    expect(performance.now() - started).toBeLessThan(1000);
   });
 
   it('keeps the ground flat along the path and hilly away from it', () => {
@@ -281,6 +338,68 @@ describe('world', () => {
       expect(a.x).toBeGreaterThan(20);
       for (const b of pts.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThanOrEqual(4);
     }
+  });
+
+  it('takes an octave count for the hill fractal, defaulting to 5', () => {
+    const noise = createNoise(9), hills = { amplitude: 30, scale: 120 };
+    const dflt = createHeightField({ noise, hills, floor: -100 });
+    const five = createHeightField({ noise, hills, floor: -100, octaves: 5 });
+    const one = createHeightField({ noise, hills, floor: -100, octaves: 1 });
+    let differs = false;
+    for (let i = 0; i < 60; i++) {
+      const x = i * 13.7 - 300, z = i * 7.1 - 200;
+      expect(five(x, z)).toBe(dflt(x, z));
+      expect(one(x, z)).toBeCloseTo((noise.fbm(x / 120, z / 120, 21, 1) - 0.45) * 60, 9);
+      if (one(x, z) !== dflt(x, z)) differs = true;
+    }
+    expect(differs).toBe(true);
+  });
+
+  it('places a heightfield chunk by offset, and neighbouring chunks agree on their shared edge', () => {
+    const height = createHeightField({ noise: createNoise(4), hills: { amplitude: 30, scale: 90 }, floor: -100 });
+    const left = heightfieldGeometry({ size: 100, segments: 20, height });
+    const right = heightfieldGeometry({ size: 100, segments: 20, height, offset: { x: 100, z: 0 } });
+    const whole = heightfieldGeometry({ size: 200, segments: 40, height });
+    const vertexMap = (g: THREE.BufferGeometry) => {
+      const p = g.getAttribute('position'), n = g.getAttribute('normal'), m = new Map<string, { y: number; n: THREE.Vector3 }>();
+      for (let i = 0; i < p.count; i++) m.set(`${p.getX(i).toFixed(6)},${p.getZ(i).toFixed(6)}`, { y: p.getY(i), n: new THREE.Vector3(n.getX(i), n.getY(i), n.getZ(i)) });
+      return m;
+    };
+    const L = vertexMap(left), R = vertexMap(right), W = vertexMap(whole);
+    const lx = [...L.keys()].map((k) => Number(k.split(',')[0]));
+    expect(Math.min(...lx)).toBeCloseTo(-50, 6);
+    expect(Math.max(...lx)).toBeCloseTo(50, 6);
+    const plain = new THREE.PlaneGeometry(100, 100, 20, 20).rotateX(-Math.PI / 2), pp = plain.getAttribute('position');
+    for (let i = 0; i < pp.count; i++) pp.setY(i, height(pp.getX(i), pp.getZ(i)));
+    plain.computeVertexNormals();
+    const P = vertexMap(plain);
+    for (const [key, v] of L) {
+      if (!key.startsWith('50.000000,') && !key.endsWith(',50.000000') && !key.endsWith(',-50.000000') && !key.startsWith('-50.000000,')) {
+        expect(v.n.distanceTo(P.get(key)!.n), `interior ${key}`).toBeLessThan(1e-6);
+      }
+    }
+    const edge = [...L.keys()].filter((k) => k.startsWith('50.000000,'));
+    expect(edge).toHaveLength(21);
+    for (const key of edge) {
+      const a = L.get(key)!, b = R.get(key)!, c = W.get(key)!;
+      expect(b.y, `height ${key}`).toBeCloseTo(a.y, 9);
+      expect(b.n.distanceTo(a.n), `normal ${key}`).toBeLessThan(1e-6);
+      expect(a.n.distanceTo(c.n), `whole-mesh normal ${key}`).toBeLessThan(1e-6);
+    }
+    const xs = [...R.keys()].map((k) => Number(k.split(',')[0]));
+    expect(Math.min(...xs)).toBeCloseTo(50, 6);
+    expect(Math.max(...xs)).toBeCloseTo(150, 6);
+  });
+
+  it('reports how many points a crowded area could not place', () => {
+    let missing = -1;
+    const pts = scatter({ rng: createRng(3), count: 2000, bounds: [0, 0, 20, 20], spacing: 4, onShortfall: (m) => { missing = m; } });
+    expect(pts.length).toBeLessThan(2000);
+    expect(missing).toBe(2000 - pts.length);
+    let called = false;
+    const easy = scatter({ rng: createRng(3), count: 10, bounds: [0, 0, 100, 100], spacing: 4, onShortfall: () => { called = true; } });
+    expect(easy).toHaveLength(10);
+    expect(called).toBe(false);
   });
 
   it('builds a ribbon with one quad per kept segment', () => {

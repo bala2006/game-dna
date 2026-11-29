@@ -6,5 +6,5 @@
 - [x] 4. Seeded fault `fault.duplicateDamage` and a test proving `score-once` detects it
 - [x] 5. Procedural neon-arcade assets from `scripts/generate-assets.ts`
 - [x] 6. Phaser scene with title, pause, waves banner, game over, victory, sparks, reduced motion and mute
-- [x] 7. Dev-only GameDNA bridge and production bridge check
-- [ ] 8. Flagship experiment (subtle / punchy combat feedback) run with a real user selection
+- [x] 7. Dev-only GameDNA bridge and production bridge check (removed in GameDNA 2.0)
+- ~~8. Flagship experiment (subtle / punchy combat feedback) run with a real user selection~~ Cancelled: the experiment engine was removed in GameDNA 2.0.

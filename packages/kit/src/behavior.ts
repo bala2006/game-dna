@@ -22,6 +22,8 @@ export interface BtRun<B> {
   blackboard: B;
   /** Ticks run so far. `tickTree` increments it after each tick. */
   tick: number;
+  /** Simulated time, including the tick now running. `tickTree` adds its `dt` before the tree runs. */
+  time: number;
   /** Node memory: running child index, repeat counts, cooldown expiry. Keyed by node identity. */
   readonly memory: Map<BtNode<B>, number>;
 }
@@ -37,10 +39,14 @@ export interface BtNode<B> {
 }
 
 /** Creates the per-agent run state for a blackboard. */
-export const createBtRun = <B>(blackboard: B): BtRun<B> => ({ blackboard, tick: 0, memory: new Map() });
+export const createBtRun = <B>(blackboard: B): BtRun<B> => ({ blackboard, tick: 0, time: 0, memory: new Map() });
 
-/** Runs `root` for one tick and advances `run.tick`. */
-export function tickTree<B>(root: BtNode<B>, run: BtRun<B>): Status {
+/**
+ * Runs `root` for one tick and advances `run.tick`. `dt` is the simulated time this tick covers; the default of 1
+ * makes one tick one unit of time, which is what `cooldown` counts in.
+ */
+export function tickTree<B>(root: BtNode<B>, run: BtRun<B>, dt = 1): Status {
+  run.time += dt;
   const status = root.run(run);
   run.tick++;
   return status;
@@ -78,9 +84,10 @@ export const sequence = <B>(...children: BtNode<B>[]): BtNode<B> => composite('s
 export const selector = <B>(...children: BtNode<B>[]): BtNode<B> => composite('selector', children, 'success');
 
 /**
- * Runs all children each tick. `all`: succeeds when every child has succeeded, fails as soon as one fails.
- * `any`: succeeds as soon as one succeeds, fails when every child has failed. Settled children are not re-run;
- * still-running children are halted when the node finishes. At most 31 children.
+ * Runs each child until it settles, then leaves it alone. `all`: succeeds when every child has succeeded, fails as soon as one fails.
+ * `any`: succeeds as soon as one succeeds, fails when every child has failed. A settled child is not re-run, so a guard that
+ * settled is not re-checked and a one-shot child is not restarted. Still-running children are halted when the node finishes.
+ * At most 31 children.
  */
 export function parallel<B>(policy: 'all' | 'any', ...children: BtNode<B>[]): BtNode<B> {
   if (children.length > 31) throw new RangeError('parallel supports at most 31 children');
@@ -121,12 +128,15 @@ export function repeat<B>(times: number, child: BtNode<B>): BtNode<B> {
   });
 }
 
-/** After the child succeeds, fails without running it for the next `ticks` ticks. Halting keeps the cooldown. */
-export function cooldown<B>(ticks: number, child: BtNode<B>): BtNode<B> {
+/**
+ * After the child succeeds, fails without running it for the next `duration` time units (ticks, when `tickTree`
+ * gets no `dt`). Halting keeps the cooldown.
+ */
+export function cooldown<B>(duration: number, child: BtNode<B>): BtNode<B> {
   return node('cooldown', [child], (r, self) => {
-    if (r.tick < (r.memory.get(self) ?? -Infinity)) return 'failure';
+    if (r.time <= (r.memory.get(self) ?? -Infinity)) return 'failure';
     const s = child.run(r);
-    if (s === 'success') r.memory.set(self, r.tick + 1 + ticks);
+    if (s === 'success') r.memory.set(self, r.time + duration);
     return s;
   }, (r) => child.halt(r));
 }

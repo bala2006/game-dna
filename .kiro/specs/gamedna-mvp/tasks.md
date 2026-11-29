@@ -1,5 +1,7 @@
 # Tasks: GameDNA MVP (v0.1)
 
+> Superseded. GameDNA 2.0 replaces this 1.x spec. See `.kiro/specs/gamedna-2/` and `docs/ARCHITECTURE.md`. Kept as history.
+
 Requirements: `requirements.md`. Design: `design.md`. Checked items are implemented and covered by `npm test` unless noted.
 
 - [x] 1. Monorepo foundation written by hand: npm workspaces, strict TypeScript, Vitest, `.npmrc`, MIT license (Req 4)

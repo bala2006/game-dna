@@ -1,5 +1,7 @@
 # Requirements: GameDNA MVP (v0.1)
 
+> Superseded. GameDNA 2.0 replaces this 1.x spec. See `.kiro/specs/gamedna-2/` and `docs/ARCHITECTURE.md`. Kept as history.
+
 Source brief: `docs/GameDNA_PRD_v1.1_Kiroween.md`. Each requirement below names the PRD IDs it covers. Acceptance criteria use EARS phrasing. This spec covers the P0 hackathon MVP; P1 and P2 items are out of scope unless marked.
 
 ## Introduction

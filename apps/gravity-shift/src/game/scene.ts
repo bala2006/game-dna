@@ -196,9 +196,14 @@ export class GravityScene extends SimScene<GravityShiftSim> {
     if (this.builtLevel !== sim.level.def.id) this.buildLevel();
     this.squash = Math.max(0, this.squash - deltaMs / 400);
     const s = this.squash;
+    // The origin sits on the foot edge (bottom under normal gravity, top when flipped), so the squash
+    // compresses toward the floor instead of lifting the feet off it.
+    const sign = sim.gravitySign;
+    const halfHeight = (this.player.height * PLAYER_SCALE) / 2;
     this.player
-      .setPosition(sim.x + PLAYER_W / 2, sim.y + PLAYER_H / 2)
-      .setFlipY(sim.gravitySign === -1)
+      .setOrigin(0.5, sign === 1 ? 1 : 0)
+      .setPosition(sim.x + PLAYER_W / 2, sim.y + PLAYER_H / 2 + sign * halfHeight)
+      .setFlipY(sign === -1)
       .setScale(PLAYER_SCALE * (1 + s), PLAYER_SCALE * (1 - s))
       .setAlpha(sim.alive ? 1 : 0.25);
     for (const [id, img] of this.keySprites) img.setVisible(!sim.collected.has(id));

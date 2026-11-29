@@ -295,3 +295,44 @@ describe('spatial hash', () => {
     expect(hash.query(0, 0, 30, 10).sort()).toEqual([1, 2]);
   });
 });
+
+describe('one-way tiles (opt-in)', () => {
+  const T = 32;
+  // Walls, floor and a ceiling as in the tile mover tests. A one-way platform fills row 5, columns 4 to 7.
+  const room: TileSolid = (c, r) => c <= 0 || c >= 11 || r <= 0 || r >= 7 || (r === 5 && c >= 4 && c <= 7);
+  const platform: TileSolid = (c, r) => r === 5 && c >= 4 && c <= 7;
+  const box = (x: number, y: number): Aabb => ({ x, y, w: 20, h: 26 });
+
+  it('lets a body rise through a one-way tile from below', () => {
+    const m = createTileMove();
+    moveAndCollideTiles(box(165, 6 * T + 5), 0, -60, room, T, m, undefined, platform);
+    expect(m).toMatchObject({ y: 6 * T + 5 - 60, top: false });
+  });
+
+  it('stops a body falling onto a one-way tile from above, also at high speed', () => {
+    const m = createTileMove();
+    moveAndCollideTiles(box(165, 5 * T - 30), 0, 60, room, T, m, undefined, platform);
+    expect(m).toMatchObject({ y: 5 * T - 26, bottom: true });
+    moveAndCollideTiles(box(165, 5 * T - 26), 0, 1, room, T, m, undefined, platform);
+    expect(m).toMatchObject({ y: 5 * T - 26, bottom: true });
+  });
+
+  it('passes sideways through a one-way tile at its height', () => {
+    const m = createTileMove();
+    moveAndCollideTiles(box(3 * T + 5, 5 * T + 2), 5 * T, 0, room, T, m, undefined, platform);
+    expect(m).toMatchObject({ x: 3 * T + 5 + 5 * T, right: false });
+  });
+
+  it('lets a body that is already inside a one-way tile fall out through its bottom', () => {
+    const m = createTileMove();
+    moveAndCollideTiles(box(165, 170), 0, 10, room, T, m, undefined, platform);
+    expect(m).toMatchObject({ y: 180, bottom: false, top: false });
+  });
+
+  it('treats a null one-way predicate as the default mover', () => {
+    fc.assert(fc.property(fc.double({ min: 40, max: 300, noNaN: true }), fc.double({ min: 40, max: 200, noNaN: true }), fc.double({ min: -80, max: 80, noNaN: true }), fc.double({ min: -80, max: 80, noNaN: true }), (x, y, dx, dy) => {
+      const omitted = moveAndCollideTiles(box(x, y), dx, dy, room, T, createTileMove());
+      expect(moveAndCollideTiles(box(x, y), dx, dy, room, T, createTileMove(), undefined, null)).toEqual(omitted);
+    }), { numRuns: 300 });
+  });
+});

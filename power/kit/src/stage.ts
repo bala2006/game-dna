@@ -14,6 +14,37 @@ export function hsv(h: number, s: number, v: number): THREE.Color {
   return new THREE.Color().setRGB(f(5), f(3), f(1), THREE.SRGBColorSpace);
 }
 
+const dot = (a: Point3, b: Point3): number => a.x * b.x + a.y * b.y + a.z * b.z;
+const cross = (a: Point3, b: Point3): Point3 => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+const unit = (a: Point3): Point3 => { const l = Math.hypot(a.x, a.y, a.z); return { x: a.x / l, y: a.y / l, z: a.z / l }; };
+const plus = (a: Point3, b: Point3): Point3 => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
+
+/**
+ * Sun position and aim for one frame. The shadow camera looks from the light position, so its texel grid is fixed to
+ * the light's own view plane through that position. Moving the light within that plane onto the grid keeps shadow
+ * edges still while the focus moves. The target moves by the same offset, so the aim keeps its direction.
+ */
+export function shadowFrame({ focus, ahead, sunDirection, distance, texel }: {
+  focus: Point3;
+  ahead: Point3;
+  /** Unit vector from the focus toward the sun. */
+  sunDirection: Point3;
+  distance: number;
+  /** Meters per shadow-map texel at the light. */
+  texel: number;
+}): { light: Point3; target: Point3 } {
+  const light = plus(focus, { x: sunDirection.x * distance, y: sunDirection.y * distance, z: sunDirection.z * distance });
+  const fwd = unit({ x: ahead.x - light.x, y: ahead.y - light.y, z: ahead.z - light.z });
+  // The camera's right and up axes for a lookAt with world up, as three.js builds them.
+  const side = cross(fwd, { x: 0, y: 1, z: 0 });
+  const right = Math.hypot(side.x, side.y, side.z) < 1e-9 ? { x: 1, y: 0, z: 0 } : unit(side);
+  const up = cross(right, fwd);
+  const snap = (v: number) => Math.round(v / texel) * texel - v;
+  const shiftRight = snap(dot(light, right)), shiftUp = snap(dot(light, up));
+  const shift = { x: right.x * shiftRight + up.x * shiftUp, y: right.y * shiftRight + up.y * shiftUp, z: right.z * shiftRight + up.z * shiftUp };
+  return { light: plus(light, shift), target: plus(ahead, shift) };
+}
+
 export interface SurfaceSample {
   /** Height for the normal map, any scale. */
   h: number;
@@ -194,6 +225,7 @@ export function createStage({
   const sun = track(new THREE.DirectionalLight(new THREE.Color(sunColor).lerp(new THREE.Color(1, 1, 1), 0.5), sunIntensity));
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(low ? 1024 : 2048);
+  const shadowTexel = (2 * shadowExtent) / sun.shadow.mapSize.x;
   Object.assign(sun.shadow.camera, { left: -shadowExtent, right: shadowExtent, top: shadowExtent, bottom: -shadowExtent, near: 1, far: 320 });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
@@ -232,8 +264,9 @@ export function createStage({
       sky.position.copy(camera.position);
       sky.scale.setScalar(Math.min(1, (camera.far * 0.9) / skyRadius));
       timeUniform.value += dt;
-      sun.position.set(focus.x + sunDirection.x * sunDistance, focus.y + sunDirection.y * sunDistance, focus.z + sunDirection.z * sunDistance);
-      sun.target.position.set(ahead.x, ahead.y, ahead.z);
+      const frame = shadowFrame({ focus, ahead, sunDirection, distance: sunDistance, texel: shadowTexel });
+      sun.position.set(frame.light.x, frame.light.y, frame.light.z);
+      sun.target.position.set(frame.target.x, frame.target.y, frame.target.z);
       if (composer) composer.render();
       else renderer.render(scene, camera);
     },

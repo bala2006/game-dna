@@ -7,5 +7,5 @@
 - [x] 5. Seeded fault `fault.coyoteAfterJump` and a test proving `double-jump-coyote` detects it
 - [x] 6. Procedural layered-minimal assets from `scripts/generate-assets.ts`
 - [x] 7. Phaser scene with title, pause, win, hints, dust, squash, reduced motion and mute
-- [x] 8. Dev-only GameDNA bridge and production bridge check
-- [ ] 9. Flagship experiment (snappy / forgiving / floaty) run with a real user selection; record the result in `.gamedna/decisions.json`
+- [x] 8. Dev-only GameDNA bridge and production bridge check (removed in GameDNA 2.0)
+- ~~9. Flagship experiment (snappy / forgiving / floaty) run with a real user selection; record the result in `.gamedna/decisions.json`~~ Cancelled: the experiment engine was removed in GameDNA 2.0.

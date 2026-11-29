@@ -16,50 +16,62 @@ export interface PathIndex {
   nearest(x: number, z: number): PathHit;
 }
 
-/** Spatial index over a polyline: fast distance from any ground point to the path. */
-export function createPathIndex(points: readonly GroundPoint[], { closed = true, cell = 24 } = {}): PathIndex {
-  type Seg = readonly [number, number, number, number];
-  const segs: Seg[] = [], grid = new Map<string, number[]>();
-  const n = closed ? points.length : points.length - 1;
+/**
+ * Exact nearest point on a polyline. Segments are grouped into a bounding-volume tree over runs of
+ * consecutive segments, so a far point costs about as much as a near one. Ties go to the lower segment
+ * index, which matches a linear scan. `cell` is still accepted so existing calls compile; it has no effect.
+ */
+export function createPathIndex(points: readonly GroundPoint[], { closed = true }: { closed?: boolean; cell?: number } = {}): PathIndex {
+  const n = Math.max(0, closed ? points.length : points.length - 1), LEAF = 8;
+  const ax = new Float64Array(n), az = new Float64Array(n), bx = new Float64Array(n), bz = new Float64Array(n);
   for (let i = 0; i < n; i++) {
     const a = points[i] as GroundPoint, b = points[(i + 1) % points.length] as GroundPoint;
-    segs.push([a.x, a.z, b.x, b.z]);
+    ax[i] = a.x; az[i] = a.z; bx[i] = b.x; bz[i] = b.z;
   }
-  const key = (cx: number, cz: number) => `${cx},${cz}`;
-  segs.forEach(([ax, az, bx, bz], i) => {
-    for (let cx = Math.floor(Math.min(ax, bx) / cell); cx <= Math.floor(Math.max(ax, bx) / cell); cx++)
-      for (let cz = Math.floor(Math.min(az, bz) / cell); cz <= Math.floor(Math.max(az, bz) / cell); cz++) {
-        const k = key(cx, cz), list = grid.get(k);
-        if (list) list.push(i);
-        else grid.set(k, [i]);
-      }
-  });
-  const segDist = ([ax, az, bx, bz]: Seg, x: number, z: number) => {
-    const dx = bx - ax, dz = bz - az, len2 = dx * dx + dz * dz || 1;
-    const t = clamp(((x - ax) * dx + (z - az) * dz) / len2, 0, 1);
-    return { d: Math.hypot(ax + dx * t - x, az + dz * t - z), t };
+  const cap = 2 * n + 2;
+  const box = new Float64Array(4 * cap), from = new Int32Array(cap), to = new Int32Array(cap), left = new Int32Array(cap), right = new Int32Array(cap);
+  let nodes = 0;
+  const build = (lo: number, hi: number): number => {
+    const id = nodes++;
+    let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+    for (let i = lo; i < hi; i++) {
+      x0 = Math.min(x0, ax[i]!, bx[i]!); x1 = Math.max(x1, ax[i]!, bx[i]!);
+      z0 = Math.min(z0, az[i]!, bz[i]!); z1 = Math.max(z1, az[i]!, bz[i]!);
+    }
+    box[4 * id] = x0; box[4 * id + 1] = z0; box[4 * id + 2] = x1; box[4 * id + 3] = z1;
+    from[id] = lo; to[id] = hi;
+    if (hi - lo <= LEAF) { left[id] = -1; return id; }
+    const mid = (lo + hi) >> 1;
+    left[id] = build(lo, mid);
+    right[id] = build(mid, hi);
+    return id;
   };
-  const bruteForce = (x: number, z: number): PathHit => {
-    let best: PathHit = { distance: Infinity, index: 0, t: 0 };
-    segs.forEach((s, i) => { const r = segDist(s, x, z); if (r.d < best.distance) best = { distance: r.d, index: i, t: r.t }; });
-    return best;
-  };
-  function nearest(x: number, z: number, maxRings = 4): PathHit {
-    const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
-    let best: PathHit = { distance: Infinity, index: 0, t: 0 };
-    for (let ring = 0; ring <= maxRings; ring++) {
-      for (let i = -ring; i <= ring; i++) for (let j = -ring; j <= ring; j++) {
-        if (Math.max(Math.abs(i), Math.abs(j)) !== ring) continue;
-        for (const si of grid.get(key(cx + i, cz + j)) ?? []) {
-          const r = segDist(segs[si] as Seg, x, z);
-          if (r.d < best.distance) best = { distance: r.d, index: si, t: r.t };
+  build(0, n);
+  const gap = (id: number, x: number, z: number): number =>
+    Math.hypot(Math.max(box[4 * id]! - x, 0, x - box[4 * id + 2]!), Math.max(box[4 * id + 1]! - z, 0, z - box[4 * id + 3]!));
+  const stack = new Int32Array(64);
+  return {
+    nearest(x, z) {
+      let distance = Infinity, index = 0, t = 0, top = 1;
+      stack[0] = 0;
+      while (top > 0) {
+        const id = stack[--top]!;
+        if (gap(id, x, z) > distance + 1e-9) continue;
+        if (left[id]! < 0) {
+          for (let i = from[id]!; i < to[id]!; i++) {
+            const dx = bx[i]! - ax[i]!, dz = bz[i]! - az[i]!, len2 = dx * dx + dz * dz || 1;
+            const u = clamp(((x - ax[i]!) * dx + (z - az[i]!) * dz) / len2, 0, 1);
+            const d = Math.hypot(ax[i]! + dx * u - x, az[i]! + dz * u - z);
+            if (d < distance || (d === distance && i < index)) { distance = d; index = i; t = u; }
+          }
+        } else {
+          const l = left[id]!, r = right[id]!;
+          if (gap(l, x, z) <= gap(r, x, z)) { stack[top++] = r; stack[top++] = l; } else { stack[top++] = l; stack[top++] = r; }
         }
       }
-      if (best.distance <= ring * cell) return best;
-    }
-    return best.distance <= maxRings * cell ? best : bruteForce(x, z);
-  }
-  return { nearest: (x, z) => nearest(x, z) };
+      return { distance, index, t };
+    },
+  };
 }
 
 /** Tangents and distances along a path, so features can be placed beside it. */
@@ -150,7 +162,7 @@ export type HeightFn = (x: number, z: number) => number;
  * Pure height function: fractal hills, flat along a path and blended back over `blend` meters,
  * plus an optional ring of far ranges for the horizon.
  */
-export function createHeightField({ noise, path = null, flatWidth = 10, blend = 40, hills = { amplitude: 30, scale: 220 }, ranges = null, floor = -2 }: {
+export function createHeightField({ noise, path = null, flatWidth = 10, blend = 40, hills = { amplitude: 30, scale: 220 }, ranges = null, floor = -2, octaves = 5 }: {
   noise: Noise;
   path?: PathIndex | null;
   flatWidth?: number;
@@ -158,20 +170,26 @@ export function createHeightField({ noise, path = null, flatWidth = 10, blend = 
   hills?: { amplitude: number; scale: number };
   ranges?: { inner: number; outer: number; height: number; scale: number; cx?: number; cz?: number; stretch?: number } | null;
   floor?: number;
+  /** Octaves of the hill and range fractals (default 5). */
+  octaves?: number;
 }): HeightFn {
   return (x, z) => {
     const keep = path ? smoothstep(flatWidth, flatWidth + blend, path.nearest(x, z).distance) : 1;
-    let y = (noise.fbm(x / hills.scale, z / hills.scale, 21, 5) - 0.45) * 2 * hills.amplitude * keep;
+    let y = (noise.fbm(x / hills.scale, z / hills.scale, 21, octaves) - 0.45) * 2 * hills.amplitude * keep;
     if (ranges) {
       const r = Math.hypot((x - (ranges.cx ?? 0)) / (ranges.stretch ?? 1), z - (ranges.cz ?? 0));
-      y += smoothstep(ranges.inner, ranges.outer, r) * (0.35 + noise.fbm(x / ranges.scale, z / ranges.scale, 33, 5)) * ranges.height;
+      y += smoothstep(ranges.inner, ranges.outer, r) * (0.35 + noise.fbm(x / ranges.scale, z / ranges.scale, 33, octaves)) * ranges.height;
     }
     return Math.max(floor, y);
   };
 }
 
-/** Poisson-disc style placement: no two points closer than `spacing`, and only where `accept` agrees. */
-export function scatter({ rng, count, bounds, spacing = 1, accept = () => true, maxTries = count * 30 }: {
+/**
+ * Poisson-disc style placement: no two points closer than `spacing`, and only where `accept` agrees.
+ * When fewer than `count` points fit, `onShortfall` gets the number missing. Random placement jams near 0.7 points
+ * per spacing squared, so a crowded area stops short.
+ */
+export function scatter({ rng, count, bounds, spacing = 1, accept = () => true, maxTries = count * 30, onShortfall }: {
   rng: Rng;
   count: number;
   /** `[minX, minZ, maxX, maxZ]`. */
@@ -179,6 +197,7 @@ export function scatter({ rng, count, bounds, spacing = 1, accept = () => true, 
   spacing?: number;
   accept?: (x: number, z: number) => boolean;
   maxTries?: number;
+  onShortfall?: (missing: number) => void;
 }): GroundPoint[] {
   const [minX, minZ, maxX, maxZ] = bounds, cell = spacing / Math.SQRT2, grid = new Map<string, GroundPoint>(), out: GroundPoint[] = [];
   for (let tries = 0; tries < maxTries && out.length < count; tries++) {
@@ -194,11 +213,15 @@ export function scatter({ rng, count, bounds, spacing = 1, accept = () => true, 
     grid.set(`${gx},${gz}`, p);
     out.push(p);
   }
+  if (out.length < count) onShortfall?.(count - out.length);
   return out;
 }
 
-/** A square of terrain centered on the origin, displaced by `height`, with optional vertex color by rule. */
-export function heightfieldGeometry({ size, segments, height, color = null, uvTile = 8 }: {
+/**
+ * A square of terrain centered on `offset` (default: the origin), displaced by `height`, with optional vertex color by rule.
+ * Normals come from one extra ring of samples beyond each edge, so chunks with the same spacing share edge normals.
+ */
+export function heightfieldGeometry({ size, segments, height, color = null, uvTile = 8, offset = { x: 0, z: 0 } }: {
   size: number;
   segments: number;
   height: HeightFn;
@@ -206,17 +229,29 @@ export function heightfieldGeometry({ size, segments, height, color = null, uvTi
   color?: ((x: number, y: number, z: number, up: number) => THREE.Color) | null;
   /** Meters per texture repeat. */
   uvTile?: number;
+  /** Chunk center in world x and z, in meters. Positions are world coordinates. */
+  offset?: { x: number; z: number };
 }): THREE.BufferGeometry {
+  const s = size / segments, half = size / 2, stride = segments + 3;
+  const ring = new THREE.PlaneGeometry(size + 2 * s, size + 2 * s, segments + 2, segments + 2).rotateX(-Math.PI / 2);
+  const rp = ring.getAttribute('position');
+  for (let i = 0; i < rp.count; i++) rp.setY(i, height(offset.x + rp.getX(i), offset.z + rp.getZ(i)));
+  ring.computeVertexNormals();
+  const rn = ring.getAttribute('normal');
+
   const g = new THREE.PlaneGeometry(size, size, segments, segments).rotateX(-Math.PI / 2);
-  const p = g.getAttribute('position'), uv = g.getAttribute('uv');
-  for (let i = 0; i < p.count; i++) p.setY(i, height(p.getX(i), p.getZ(i)));
-  g.computeVertexNormals();
+  const p = g.getAttribute('position'), n = g.getAttribute('normal'), uv = g.getAttribute('uv');
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), r = (Math.round((z + half) / s) + 1) * stride + Math.round((x + half) / s) + 1;
+    p.setXYZ(i, offset.x + x, height(offset.x + x, offset.z + z), offset.z + z);
+    n.setXYZ(i, rn.getX(r), rn.getY(r), rn.getZ(r));
+  }
   if (color) {
-    const nrm = g.getAttribute('normal'), c: number[] = [];
-    for (let i = 0; i < p.count; i++) { const col = color(p.getX(i), p.getY(i), p.getZ(i), nrm.getY(i)); c.push(col.r, col.g, col.b); }
+    const c: number[] = [];
+    for (let i = 0; i < p.count; i++) { const col = color(p.getX(i), p.getY(i), p.getZ(i), n.getY(i)); c.push(col.r, col.g, col.b); }
     g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
   }
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (size / uvTile), uv.getY(i) * (size / uvTile));
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * size + offset.x) / uvTile, (uv.getY(i) * size - offset.z) / uvTile);
   return g;
 }
 

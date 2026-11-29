@@ -23,6 +23,8 @@ export interface PlatformerParams {
   airControl: number;
   jumpVelocity: number;
   gravity: number;
+  /** Gravity while the body moves along `gravitySign`, which is falling. Unset: `gravity`. Rising always uses `gravity`. */
+  fallGravity?: number;
   maxFallSpeed: number;
   /** Ticks after walking off a ledge during which a jump still works. */
   coyoteTicks: number;
@@ -105,10 +107,11 @@ export function platformerControl(b: PlatformerBody, input: PlatformerInput, p: 
   return out;
 }
 
-/** Tick phase 2: gravity along `gravitySign` and the fall-speed cap. */
+/** Tick phase 2: gravity along `gravitySign`, using `fallGravity` while moving along it, and the fall-speed cap. */
 export function platformerGravity(b: PlatformerBody, p: PlatformerParams, dt: number): void {
   const gs = b.gravitySign;
-  b.vy += gs * p.gravity * dt;
+  const g = p.fallGravity !== undefined && b.vy * gs > 0 ? p.fallGravity : p.gravity;
+  b.vy += gs * g * dt;
   if (b.vy * gs > p.maxFallSpeed) b.vy = gs * p.maxFallSpeed;
 }
 
@@ -166,10 +169,26 @@ export interface GroundTuning {
   jump: number;
   /** m/s². */
   gravity: number;
+  /** Steepest walkable uphill slope, radians. Unset: no slope limit. A move that climbs more steeply is cancelled for that tick. */
+  maxSlope?: number;
+  /** Rise, m, that is climbed in one tick at any slope. Matters only with `maxSlope`. */
+  stepHeight?: number;
+  /** Drop, m, that the body follows down. A steeper drop leaves the ground. Unset: the body always follows the ground. */
+  snapDown?: number;
+  /** Seconds after walking off a ledge during which a jump still works. Needs `snapDown`, since a body only walks off a ledge when it leaves the ground. */
+  coyoteTime?: number;
+  /** Seconds a jump press is remembered until the body can jump. Unset: a press counts only on the tick it happens. */
+  jumpBuffer?: number;
 }
 
-/** On-foot body. `y` is the feet height; `facing` is a heading in radians. */
-export interface GroundBody { x: number; y: number; z: number; vx: number; vy: number; vz: number; facing: number; grounded: boolean }
+/** On-foot body. `y` is the feet height; `facing` is a heading in radians. `coyote` and `buffer` are timers written by `stepGround`. */
+export interface GroundBody {
+  x: number; y: number; z: number; vx: number; vy: number; vz: number; facing: number; grounded: boolean;
+  /** Coyote seconds left. */
+  coyote?: number;
+  /** Buffered jump seconds left. */
+  buffer?: number;
+}
 
 /** Per-tick on-foot input. `cameraYaw` is the heading the camera looks along. */
 export interface GroundInput {
@@ -193,12 +212,26 @@ export type GroundCollide = (p: PointXZ) => void;
 
 const probe: PointXZ = { x: 0, z: 0 };
 
+/** Timers count down in floats, so anything under this counts as expired: 0.1 - 6 / 60 is not exactly zero. */
+const TIMER_EPS = 1e-9;
+const countDown = (timer: number, dt: number): number => (timer - dt > TIMER_EPS ? timer - dt : 0);
+
+/** Whether a grounded body may move its feet to (x, z). Rises up to `stepHeight` always pass, taller rises pass only at `maxSlope`. */
+function walkable(b: GroundBody, x: number, z: number, t: GroundTuning, height: GroundHeight): boolean {
+  if (t.maxSlope === undefined) return true;
+  const rise = height(x, z) - b.y;
+  if (rise <= 0 || (t.stepHeight !== undefined && rise <= t.stepHeight)) return true;
+  return rise <= Math.tan(t.maxSlope) * Math.hypot(x - b.x, z - b.z);
+}
+
 /**
  * One on-foot tick: camera-relative acceleration, optional obstacle push-out, velocity from the actual
- * displacement, jump and gravity, snapping to `height` while grounded, and turn smoothing.
+ * displacement, jump and gravity, snapping to `height` while grounded, and turn smoothing. The walk limits,
+ * snap-down, coyote time and jump buffer act only when their tuning is set.
  */
 export function stepGround(b: GroundBody, input: GroundInput, t: GroundTuning, dt: number, height: GroundHeight, collide: GroundCollide | null, out: GroundStep): GroundStep {
   out.jumped = out.landed = false;
+  const wasGrounded = b.grounded;
   const mag = Math.min(1, Math.hypot(input.moveX, input.moveY));
   const yaw = input.cameraYaw, fx = Math.sin(yaw), fz = Math.cos(yaw), rx = -Math.cos(yaw), rz = Math.sin(yaw);
   const dx = fx * input.moveY + rx * input.moveX, dz = fz * input.moveY + rz * input.moveX, dl = Math.hypot(dx, dz) || 1;
@@ -211,7 +244,9 @@ export function stepGround(b: GroundBody, input: GroundInput, t: GroundTuning, d
   probe.x = b.x + b.vx * dt;
   probe.z = b.z + b.vz * dt;
   if (collide) collide(probe);
-  const nx = probe.x, nz = probe.z, cap = t.sprint * t.overspeed;
+  let nx = probe.x, nz = probe.z;
+  if (b.grounded && !walkable(b, nx, nz, t, height)) { nx = b.x; nz = b.z; }
+  const cap = t.sprint * t.overspeed;
   b.vx = (nx - b.x) / dt;
   b.vz = (nz - b.z) / dt;
   if (Math.hypot(b.vx, b.vz) > cap) { const k = cap / Math.hypot(b.vx, b.vz); b.vx *= k; b.vz *= k; }
@@ -219,12 +254,18 @@ export function stepGround(b: GroundBody, input: GroundInput, t: GroundTuning, d
   b.z = nz;
 
   const ground = height(b.x, b.z);
-  if (b.grounded && input.jump) { b.vy = t.jump; b.grounded = false; out.jumped = true; }
+  if (input.jump) b.buffer = t.jumpBuffer ?? 0;
+  if ((b.grounded || (b.coyote ?? 0) > 0) && (input.jump || (b.buffer ?? 0) > 0)) {
+    b.vy = t.jump; b.grounded = false; out.jumped = true; b.buffer = 0; b.coyote = 0;
+  }
+  if (b.grounded && t.snapDown !== undefined && b.y - ground > t.snapDown) b.grounded = false;
   if (!b.grounded) {
     b.vy -= t.gravity * dt;
     b.y += b.vy * dt;
     if (b.y <= ground) { b.y = ground; b.vy = 0; b.grounded = true; out.landed = true; }
   } else b.y = ground;
+  b.coyote = b.grounded ? 0 : wasGrounded && !out.jumped ? (t.coyoteTime ?? 0) : countDown(b.coyote ?? 0, dt);
+  b.buffer = countDown(b.buffer ?? 0, dt);
 
   if (input.faceCamera) b.facing = yaw;
   else if (Math.hypot(b.vx, b.vz) > t.turnMinSpeed) b.facing += wrapAngle(Math.atan2(b.vx, b.vz) - b.facing) * ease(dt, t.turnTau);
