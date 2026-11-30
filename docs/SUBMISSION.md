@@ -180,7 +180,7 @@ Submissions close on 4 December 2026 at 2:00 PM PT.
 | Two or more applications | Done | Four games in `apps/` |
 | Install documentation | Done | `docs/INSTALL.md` |
 | Originality and third-party license audit | Done, with entrant confirmations open | `docs/ORIGINALITY.md` section 4. The entrant confirms the skill sources, reviews the first-party code, confirms Remotion eligibility and rechecks the rules |
-| Working public game demo URLs | Done | Section 2; published by `.github/workflows/pages.yml` |
+| Working public game demo URLs | Done | Section 2. Live since 30 November 2026 from the `gh-pages` branch; all six pages loaded in Chromium with no errors. `.github/workflows/pages.yml` republishes the site on every push to `main` |
 | Public YouTube video under 3 minutes | Entrant step | Upload `video/gamedna-demo.mp4` (2:26) as public, then set `youtubeId` in `site/data/config.json` |
 | Devpost project title and tagline | Done | Section 2 |
 | Detailed project description | Done | Section 1 |
