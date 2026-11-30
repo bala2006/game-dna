@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script src="../../harness.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#101319" />
+    <title>Apex Sprint</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #101319; color: #f5f3ee; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+      canvas { display: block; touch-action: none; }
+      .hud { position: fixed; pointer-events: none; z-index: 10; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); font-variant-numeric: tabular-nums; }
+      .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; opacity: .82; }
+      #hud-left { left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); min-width: 150px; }
+      #hud-left .row { display: flex; align-items: baseline; gap: 8px; }
+      #lap { font-size: 30px; font-weight: 800; line-height: 1.1; }
+      #lap small { font-size: 18px; opacity: .75; }
+      #time { font-size: 22px; font-weight: 700; color: #ffb648; line-height: 1.25; }
+      #hud-right { right: calc(16px + env(safe-area-inset-right, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); text-align: right; min-width: 140px; }
+      #hud-right .row { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+      #hud-right .best-row #best { color: #d9b8ff; }
+      #track-id { font-size: 12px; opacity: .7; letter-spacing: .08em; }
+      body.touch #hud-right { right: calc(96px + env(safe-area-inset-right, 0px)); }
+      #speed { left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); text-align: center; min-width: 120px; }
+      #speed-value { font-size: 44px; font-weight: 800; line-height: 1; }
+      #speed .label { margin-top: 2px; }
+      #banner { left: 50%; top: 26%; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; }
+      #banner-main { font-size: 64px; font-weight: 900; letter-spacing: .04em; line-height: 1.05; }
+      #banner-sub { font-size: 20px; font-weight: 700; margin-top: 6px; }
+      #banner.warn #banner-main { color: #ff6a4d; }
+      #banner.best #banner-main { color: #d9b8ff; }
+      #split { left: 50%; top: 38%; transform: translateX(-50%); font-size: 22px; font-weight: 800; padding: 2px 12px; border-radius: 8px; background: rgba(10, 12, 18, .45); }
+      #split.ahead { color: #7cf0a4; }
+      #split.behind { color: #ff8f73; }
+      #view-name { left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); font-size: 16px; font-weight: 700; letter-spacing: .12em; padding: 4px 12px; border-radius: 999px; background: rgba(10, 12, 18, .5); }
+      #hint { left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 15px; font-weight: 600; max-width: 58vw; line-height: 1.35; padding: 6px 10px; border-radius: 8px; background: rgba(10, 12, 18, .45); }
+      body.touch #hint { left: 50%; bottom: auto; top: calc(50px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); max-width: 62vw; text-align: center; font-size: 14px; white-space: nowrap; }
+      body.touch #banner { top: 40%; }
+      body.touch #split { top: 54%; }
+      #steer-hint { left: calc(15vw + env(safe-area-inset-left, 0px)); bottom: calc(60px + env(safe-area-inset-bottom, 0px)); font-size: 14px; font-weight: 700; letter-spacing: .2em; opacity: .55; display: none; }
+      body.touch #steer-hint { display: block; }
+      #rotate { left: 50%; top: 60%; transform: translateX(-50%); font-size: 16px; display: none; padding: 6px 12px; border-radius: 8px; background: rgba(10, 12, 18, .55); }
+      @media (orientation: portrait) and (max-width: 600px) { #rotate { display: block; } }
+      .hidden { display: none !important; }
+      .overlay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(8, 10, 15, .62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+      .card { min-width: min(420px, 88vw); max-width: 92vw; max-height: 92vh; overflow: auto; padding: 22px 26px; border-radius: 16px; background: rgba(22, 26, 36, .94); box-shadow: 0 12px 40px rgba(0, 0, 0, .45); text-align: center; font-variant-numeric: tabular-nums; }
+      .card h1 { margin: 0 0 4px; font-size: 34px; letter-spacing: .06em; }
+      .card .total { font-size: 40px; font-weight: 800; color: #ffb648; margin: 4px 0 10px; }
+      .card table { margin: 0 auto 10px; border-collapse: collapse; font-size: 18px; }
+      .card td { padding: 3px 12px; text-align: left; }
+      .card td.t { text-align: right; font-weight: 700; }
+      .card tr.best td { color: #d9b8ff; }
+      .card p { margin: 6px 0; font-size: 15px; opacity: .9; line-height: 1.45; }
+      .card .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+      .card button { min-width: 140px; min-height: 52px; padding: 10px 18px; font: 700 17px system-ui, sans-serif; color: #101319; background: #ffb648; border: 0; border-radius: 12px; cursor: pointer; }
+      .card button.secondary { background: #e6e4de; }
+      .card button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      #loading { z-index: 40; background: #101319; flex-direction: column; font-size: 18px; letter-spacing: .1em; }
+      #loading b { font-size: 40px; letter-spacing: .08em; margin-bottom: 10px; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DV5gs2BN.js"></script>
+  </head>
+  <body>
+    <div id="hud-left" class="hud">
+      <div class="row"><span class="label">LAP</span><span id="lap">1<small>/3</small></span></div>
+      <div id="time">0:00.000</div>
+    </div>
+    <div id="hud-right" class="hud">
+      <div class="row best-row"><span class="label">BEST</span><span id="best">-:--.---</span></div>
+      <div class="row"><span class="label">LAST</span><span id="last">-:--.---</span></div>
+      <div id="track-id"></div>
+    </div>
+    <div id="speed" class="hud"><div id="speed-value">0</div><div class="label">KM/H</div></div>
+    <div id="banner" class="hud" aria-live="polite"><div id="banner-main"></div><div id="banner-sub"></div></div>
+    <div id="split" class="hud hidden"></div>
+    <div id="view-name" class="hud hidden"></div>
+    <div id="hint" class="hud"></div>
+    <div id="steer-hint" class="hud">&lt; STEER &gt;</div>
+    <div id="rotate" class="hud">Turn your phone sideways for the best view</div>
+
+    <div id="finish" class="overlay hidden" role="dialog" aria-label="Race results">
+      <div class="card">
+        <h1>FINISHED</h1>
+        <div class="total" id="finish-total"></div>
+        <table id="finish-laps"></table>
+        <p id="finish-record"></p>
+        <p id="finish-seed"></p>
+        <div class="buttons">
+          <button id="btn-again" type="button">Race again</button>
+          <button id="btn-new" type="button" class="secondary">New track</button>
+        </div>
+        <p id="finish-keys"></p>
+      </div>
+    </div>
+
+    <div id="pause" class="overlay hidden" role="dialog" aria-label="Paused">
+      <div class="card">
+        <h1>PAUSED</h1>
+        <div class="buttons">
+          <button id="btn-resume" type="button">Resume</button>
+          <button id="btn-restart" type="button" class="secondary">Restart</button>
+          <button id="btn-pause-new" type="button" class="secondary">New track</button>
+          <button id="btn-mute" type="button" class="secondary">Sound: on</button>
+        </div>
+        <p id="pause-keys"></p>
+      </div>
+    </div>
+
+    <div id="loading" class="overlay"><b>APEX SPRINT</b>Building the circuit…</div>
+  </body>
+</html>

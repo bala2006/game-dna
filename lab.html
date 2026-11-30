@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test it yourself: the GameDNA lab</title>
+<meta name="description" content="Two builds of the same game, one by Kiro alone and one by Kiro with GameDNA. Run the player-facing checks on both in your browser.">
+<link rel="canonical" href="https://bala2006.github.io/game-dna/lab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GameDNA">
+<meta property="og:title" content="Test it yourself: the GameDNA lab">
+<meta property="og:description" content="Same request, two builds. Run the checks on both in your browser.">
+<meta property="og:url" content="https://bala2006.github.io/game-dna/lab.html">
+<meta name="theme-color" content="#EBE5DC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="GameDNA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="#171310"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#D2251D" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#F1D01A" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#F7F3EB" stroke-width="1.8" stroke-linecap="round"/></svg>
+      GameDNA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="./#video">Demo</a></li>
+        <li><a href="./#test">The test</a></li>
+        <li><a href="./#play">Games</a></li>
+        <li><a href="./#kiro">Built with Kiro</a></li>
+        <li><a href="./#install">Install</a></li>
+        <li><a href="lab.html" aria-current="page">Lab</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="lab-hero" aria-labelledby="lab-title">
+    <div class="wrap">
+      <p class="kicker kicker--red">Test it yourself</p>
+      <h1 id="lab-title">Same request. Two builds. <mark>You</mark> run the checks.</h1>
+      <p class="lede">Each game below was built twice from the same request: once by Kiro alone and once by Kiro with GameDNA installed. The checks test problems players run into, and were written before either build existed. Run them here, on both builds at once.</p>
+      <div class="heads-up">
+        <strong>Heads-up</strong>
+        <p>Live checks are heavy: each one drives two 3D games at the same time. They work best in a desktop browser. On a phone, read the recorded results.</p>
+      </div>
+      <div class="tabs" id="lab-tabs" role="tablist" aria-label="Benchmark games"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="lab-panel" role="tabpanel" aria-busy="false">
+    <div class="wrap">
+      <p class="pitch" id="lab-pitch"></p>
+
+      <div class="toolbar">
+        <button class="switch" type="button" id="free-play" aria-pressed="false" aria-describedby="free-play-help">
+          <span class="knob" aria-hidden="true"></span>
+          Free play: <span id="free-play-state">Off</span>
+        </button>
+        <button class="btn" type="button" id="run-all">Run all live checks</button>
+        <p class="status-line" id="lab-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="visually-hidden" id="free-play-help">Reloads both games without the lab hooks so you can play them in real time. Live checks pause while free play is on.</p>
+
+      <div class="stage">
+        <article class="frame paper tape tilt-l" aria-labelledby="label-kiro">
+          <div class="sheet">
+            <div class="frame-head">
+              <h2 id="label-kiro" class="label-kiro-head">Kiro alone</h2>
+              <span class="build-name" id="build-kiro"></span>
+            </div>
+            <div class="screen" id="screen-kiro"></div>
+            <ul class="build-stats" id="stats-kiro" hidden></ul>
+          </div>
+        </article>
+        <article class="frame paper tape tilt-r" aria-labelledby="label-dna">
+          <div class="sheet sheet--alt">
+            <div class="frame-head">
+              <h2 id="label-dna">Kiro + <mark>GameDNA</mark></h2>
+              <span class="build-name" id="build-dna"></span>
+            </div>
+            <div class="screen" id="screen-dna"></div>
+            <ul class="build-stats" id="stats-dna" hidden></ul>
+          </div>
+        </article>
+      </div>
+      <p class="focus-hint">Click a game to give it the keyboard, then click outside it to take the keyboard back. <span id="free-play-note" hidden>Free play is on: both games run in real time, so you can play them side by side.</span></p>
+
+      <div class="lab-checks">
+        <h2>The checks</h2>
+        <p>Recorded results come from the benchmark run in headless Chromium. A live run repeats the check in this browser, on both builds at the same time.</p>
+        <ol class="lab-list" id="lab-list"></ol>
+      </div>
+
+      <noscript><p class="lab-foot">The lab needs JavaScript.</p></noscript>
+      <p class="lab-foot">The requests, the checks and the harness are in <a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">evaluations/real-world/</a> on GitHub.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="closing">
+      <p>Kiro writes the code. GameDNA gives it the <span class="hl">instincts</span> of a game studio.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALL.md">Install guide</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">Real-world test</a></li>
+      <li><a href="./">Home</a></li>
+    </ul>
+    <p class="legal">GameDNA is open source under the <a href="https://github.com/bala2006/game-dna/blob/main/LICENSE">MIT license</a>. By Moole Bala Chandra Sekhar Reddy, for Kiroween 2026, Skeleton Crew category.</p>
+  </div>
+</footer>
+</body>
+</html>

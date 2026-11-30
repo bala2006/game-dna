@@ -1,0 +1,415 @@
+{
+  "generated": "2026-11-30T12:53:56.741Z",
+  "seed": 7,
+  "games": {
+    "LL": {
+      "title": "Last Light",
+      "pitch": "Third-person zombie survival in a village at dusk",
+      "builds": {
+        "kiro": "kiro-lastlight",
+        "dna": "dna-lastlight"
+      }
+    },
+    "AS": {
+      "title": "Apex Sprint",
+      "pitch": "Arcade circuit racer for phones, laptops and controllers",
+      "builds": {
+        "kiro": "kiro-apex",
+        "dna": "dna-apex"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "LL-1",
+      "game": "LL",
+      "title": "Same jump and walk on every screen",
+      "why": "A jump should reach the same height on a 30 Hz phone and a 144 Hz laptop.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "fail",
+          "summary": "Jump 30 Hz 0.86 m, 60 Hz 0.91 m, 144 Hz 0.94 m (8.5% apart). Walk 30 Hz 8.36 m, 60 Hz 8.3 m, 144 Hz 8.27 m (1% apart).",
+          "metrics": {
+            "jumpSpread": 8.5,
+            "walkSpread": 1,
+            "jump30": 0.86,
+            "walk30": 8.36,
+            "jump60": 0.91,
+            "walk60": 8.3,
+            "jump144": 0.94,
+            "walk144": 8.27
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "Jump 30 Hz 0.52 m, 60 Hz 0.52 m, 144 Hz 0.52 m (0% apart). Walk 30 Hz 6.87 m, 60 Hz 6.87 m, 144 Hz 6.87 m (0% apart).",
+          "metrics": {
+            "jumpSpread": 0,
+            "walkSpread": 0,
+            "jump30": 0.519,
+            "walk30": 6.87,
+            "jump60": 0.519,
+            "walk60": 6.87,
+            "jump144": 0.519,
+            "walk144": 6.87
+          }
+        }
+      }
+    },
+    {
+      "id": "LL-2",
+      "game": "LL",
+      "title": "The camera stays out of walls",
+      "why": "If the camera slips inside a house, you see the wall instead of the game.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "fail",
+          "summary": "The camera was inside a wall, or within 10 cm of one, in 540 of 540 frames (100%). It went up to 4.59 m past the wall surface.",
+          "metrics": {
+            "blockedFrames": 540,
+            "frames": 540,
+            "blockedPercent": 100,
+            "walls": 3,
+            "framesPastWallSurface": 540,
+            "deepestPastSurface": 4.59
+          }
+        },
+        "dna": {
+          "status": "fail",
+          "summary": "The camera was inside a wall, or within 10 cm of one, in 252 of 540 frames (46.7%). It went up to 0.1 m past the wall surface.",
+          "metrics": {
+            "blockedFrames": 252,
+            "frames": 540,
+            "blockedPercent": 46.7,
+            "walls": 3,
+            "framesPastWallSurface": 246,
+            "deepestPastSurface": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "LL-3",
+      "game": "LL",
+      "title": "The zombie finds its way around a house",
+      "why": "A monster that gets stuck behind a house is not scary.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "3 of 3. House 1: caught in 6.4 s; house 2: caught in 6.1 s; house 3: caught in 7.2 s.",
+          "metrics": {
+            "reached": 3,
+            "trials": 3,
+            "seconds1": 6.4,
+            "seconds2": 6.1,
+            "seconds3": 7.2
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "3 of 3. House 1: caught in 24.3 s; house 2: caught in 23.3 s; house 3: caught in 23 s.",
+          "metrics": {
+            "reached": 3,
+            "trials": 3,
+            "seconds1": 24.3,
+            "seconds2": 23.3,
+            "seconds3": 23
+          }
+        }
+      }
+    },
+    {
+      "id": "LL-4",
+      "game": "LL",
+      "title": "Plays on a phone",
+      "why": "Buttons that are too small or off the screen shut phone players out.",
+      "live": false,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "Both buttons are thumb-sized and on screen at all three sizes, and tapping JUMP made the player jump.",
+          "metrics": {
+            "problems": 0,
+            "jumpPx": "84x84",
+            "usePx": "84x84"
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "Both buttons are thumb-sized and on screen at all three sizes, and tapping JUMP made the player jump.",
+          "metrics": {
+            "problems": 0,
+            "jumpPx": "68x68",
+            "usePx": "84x84"
+          }
+        }
+      }
+    },
+    {
+      "id": "LL-5",
+      "game": "LL",
+      "title": "Plays with a controller",
+      "why": "Players who pick up a controller expect it to work.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "The left stick moved the player 6.01 m in 1.5 s.",
+          "metrics": {
+            "moved": 6.01
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "The left stick moved the player 5.07 m in 1.5 s.",
+          "metrics": {
+            "moved": 5.07
+          }
+        }
+      }
+    },
+    {
+      "id": "LL-6",
+      "game": "LL",
+      "title": "Restarting does not pile up memory",
+      "why": "A game that leaks memory on every restart slows down and can crash.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "Over 10 restarts, GPU geometries stayed at 113 and textures at 20, with no build-up.",
+          "metrics": {
+            "geometriesFirst": 113,
+            "geometriesLast": 113,
+            "texturesFirst": 20,
+            "texturesLast": 20,
+            "geometriesPeakFirst5": 113,
+            "geometriesPeakLast5": 113,
+            "firstVsLastRule": "pass"
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "Over 10 restarts, GPU geometries stayed at 82 and textures at 34, with no build-up.",
+          "metrics": {
+            "geometriesFirst": 82,
+            "geometriesLast": 82,
+            "texturesFirst": 34,
+            "texturesLast": 34,
+            "geometriesPeakFirst5": 82,
+            "geometriesPeakLast5": 82,
+            "firstVsLastRule": "pass"
+          }
+        }
+      }
+    },
+    {
+      "id": "LL-7",
+      "game": "LL",
+      "title": "The person is human-sized",
+      "why": "A hero the wrong size makes the houses, trees and car look wrong.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "The player model is 1.88 m tall.",
+          "metrics": {
+            "height": 1.88
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "The player model is 1.76 m tall.",
+          "metrics": {
+            "height": 1.76
+          }
+        }
+      }
+    },
+    {
+      "id": "AS-1",
+      "game": "AS",
+      "title": "Same speed on every screen",
+      "why": "Lap times should not depend on how fast your screen refreshes.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "After 3 s: 30 Hz 38.9 m at 89 km/h, 60 Hz 38.9 m at 89 km/h, 144 Hz 38.9 m at 89 km/h (0% apart).",
+          "metrics": {
+            "distanceSpread": 0,
+            "speedSpread": 0,
+            "distance30": 38.87,
+            "speed30": 89,
+            "distance60": 38.87,
+            "speed60": 89,
+            "distance144": 38.87,
+            "speed144": 89
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "After 3 s: 30 Hz 58 m at 132 km/h, 60 Hz 58 m at 132 km/h, 144 Hz 58 m at 132 km/h (0% apart).",
+          "metrics": {
+            "distanceSpread": 0,
+            "speedSpread": 0,
+            "distance30": 57.98,
+            "speed30": 132.2,
+            "distance60": 57.98,
+            "speed60": 132.2,
+            "distance144": 57.98,
+            "speed144": 132.2
+          }
+        }
+      }
+    },
+    {
+      "id": "AS-2",
+      "game": "AS",
+      "title": "Plays on a phone",
+      "why": "Many players race on phones. Without working GAS and BRAKE buttons they cannot.",
+      "live": false,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "Both buttons are thumb-sized and on screen at all three sizes, and holding GAS reached 62.2 km/h.",
+          "metrics": {
+            "problems": 0,
+            "gasPx": "124x117",
+            "brakePx": "124x86"
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "Both buttons are thumb-sized and on screen at all three sizes, and holding GAS reached 92.2 km/h.",
+          "metrics": {
+            "problems": 0,
+            "gasPx": "86x116",
+            "brakePx": "78x92"
+          }
+        }
+      }
+    },
+    {
+      "id": "AS-3",
+      "game": "AS",
+      "title": "Plays with a controller",
+      "why": "On a controller, the right trigger should make the car go.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "The right trigger reached 62.2 km/h in 2 s.",
+          "metrics": {
+            "speed": 62.2
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "The right trigger reached 92.2 km/h in 2 s.",
+          "metrics": {
+            "speed": 92.2
+          }
+        }
+      }
+    },
+    {
+      "id": "AS-4",
+      "game": "AS",
+      "title": "New tracks do not pile up memory",
+      "why": "Trying track after track should not slow the game down or crash it.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "Over 10 new tracks, GPU geometries stayed at 27 and textures at 10, with no build-up.",
+          "metrics": {
+            "geometriesFirst": 27,
+            "geometriesLast": 27,
+            "texturesFirst": 10,
+            "texturesLast": 10,
+            "geometriesPeakFirst5": 27,
+            "geometriesPeakLast5": 27,
+            "firstVsLastRule": "pass"
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "Over 10 new tracks, GPU geometries stayed at 125 to 160 and textures at 11, with no build-up.",
+          "metrics": {
+            "geometriesFirst": 160,
+            "geometriesLast": 128,
+            "texturesFirst": 11,
+            "texturesLast": 11,
+            "geometriesPeakFirst5": 160,
+            "geometriesPeakLast5": 132,
+            "firstVsLastRule": "pass"
+          }
+        }
+      }
+    },
+    {
+      "id": "AS-5",
+      "game": "AS",
+      "title": "The car is car-sized",
+      "why": "A car the wrong size makes the road and the speed feel off.",
+      "live": true,
+      "results": {
+        "kiro": {
+          "status": "pass",
+          "summary": "The car is 4.8 m long, 2 m wide and 1.27 m tall.",
+          "metrics": {
+            "length": 4.8,
+            "width": 2,
+            "height": 1.27
+          }
+        },
+        "dna": {
+          "status": "pass",
+          "summary": "The car is 4.6 m long, 2.08 m wide and 1.45 m tall.",
+          "metrics": {
+            "length": 4.6,
+            "width": 2.08,
+            "height": 1.45
+          }
+        }
+      }
+    }
+  ],
+  "builds": {
+    "kiro-lastlight": {
+      "tests": 45,
+      "gameLines": 2490,
+      "kitModules": 0
+    },
+    "dna-lastlight": {
+      "tests": 95,
+      "gameLines": 2598,
+      "kitModules": 18
+    },
+    "kiro-apex": {
+      "tests": 115,
+      "gameLines": 3774,
+      "kitModules": 0
+    },
+    "dna-apex": {
+      "tests": 105,
+      "gameLines": 2341,
+      "kitModules": 17
+    }
+  },
+  "chromium": "159.0.8154.6",
+  "score": {
+    "LL": {
+      "kiro": 5,
+      "dna": 6
+    },
+    "AS": {
+      "kiro": 5,
+      "dna": 5
+    }
+  }
+}

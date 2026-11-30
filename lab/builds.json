@@ -1,0 +1,8 @@
+{
+  "builds": [
+    "dna-apex",
+    "dna-lastlight",
+    "kiro-apex",
+    "kiro-lastlight"
+  ]
+}
