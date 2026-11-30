@@ -1,6 +1,6 @@
 # <span style="color:#B84D73">🧬 GameDNA third-party notices</span>
 
-GameDNA's own code is MIT licensed (see `LICENSE`). This file lists third-party code that GameDNA redistributes and the notices it requires. It was checked against the game builds on 28 November 2026.
+GameDNA's own code is MIT licensed (see `LICENSE`). This file lists third-party code that GameDNA redistributes, the notices it requires, and the third-party material used for the Kiroween submission outside the games. It was checked against fresh game builds from `npm run build:apps` on 30 November 2026.
 
 Reading key for this document:
 
@@ -11,14 +11,55 @@ Reading key for this document:
 
 ## <span style="color:#B84D73">⚖️ 1. License notices</span>
 
-| Package | License | Copyright holder | Redistributed in |
-|---|---|---|---|
-| Phaser 3.90.0 | MIT | Richard Davey, Phaser Studio Inc. | `apps/gravity-shift/dist` and `apps/neon-survivor/dist` |
-| three.js 0.170.0 | MIT | three.js authors, copyright 2010-2024 | `apps/ridgeline-racer/dist` and `apps/trail-walk/dist` |
+The four games in `apps/*` are the only builds GameDNA ships. The table lists every third-party component found inside their JavaScript bundles. Section 2 explains how each one was found.
 
-The MIT license requires the copyright notice and license text to travel with redistributed copies. Each game build writes the full license text of its engine to `dist/THIRD_PARTY_LICENSES.txt`.
+| Component | Version | License | Copyright holder | Redistributed in | In `dist/THIRD_PARTY_LICENSES.txt` |
+|---|---|---|---|---|---|
+| Phaser | 3.90.0 | MIT | Richard Davey, Phaser Studio Inc., 2024 | `apps/gravity-shift/dist` and `apps/neon-survivor/dist` | Yes |
+| Matter.js, inside Phaser | 0.20.0 | MIT | Liam Brummitt and contributors | Both Phaser games | No |
+| eventemitter3, inside Phaser | Inlined by Phaser, which declares `^5.0.1`. 5.0.4 is installed | MIT | Arnout Kazemier, 2014 | Both Phaser games | No |
+| Earcut, inside Phaser | 2.2.4 | ISC | Mapbox, 2016 | Both Phaser games | No |
+| poly-decomp, inside Phaser | Not stated in Phaser's source | MIT | Stefan Hedman, 2013 | Both Phaser games | No |
+| RBush, forked as Phaser's `RTree` | Not stated in Phaser's source | MIT | Vladimir Agafonkin | Both Phaser games | No |
+| three.js, including the `three/addons` files the games import | 0.170.0 | MIT | three.js authors, 2010-2024 | `apps/ridgeline-racer/dist` and `apps/trail-walk/dist` | Yes |
+| Vite module preload polyfill, 710 to 738 bytes minified | 7.3.8 | MIT | VoidZero Inc. and Vite contributors, 2019-present | All four games | No |
 
-Playwright, Vite, Vitest, TypeScript, tsx and Zod are not redistributed. They run only during development and testing. The game builds contain no Zod code and no development bridge.
+The MIT and ISC licenses require the copyright notice and the permission notice to travel with redistributed copies. Each game build writes the full license text of its engine to `dist/THIRD_PARTY_LICENSES.txt`. The minified bundles keep no license comments, so the notices in Phaser's source files do not reach the build.
+
+> [!WARNING]
+> `dist/THIRD_PARTY_LICENSES.txt` lists only the engine. The six components marked "No" have no notice in the shipped builds yet. Section 1.1 holds their notice texts. The fix belongs in the build scripts in `apps/*/package.json` or `scripts/copy-licenses.mjs`, which this audit did not edit. `docs/ORIGINALITY.md` section 4 tracks it.
+
+Playwright, Vitest, TypeScript, tsx, fast-check and Zod are not redistributed. They run only during development and testing. Vite runs at build time, and only its module preload polyfill reaches the bundles. The game builds contain no Zod code and no development bridge. The Phaser games contain no three.js code, and the three.js games contain no Phaser code.
+
+### <span style="color:#9A7B5F">1.1 Notice texts</span>
+
+The MIT components use the MIT permission text that is in `LICENSE` and in each build's `THIRD_PARTY_LICENSES.txt`. Their copyright lines, with the file each line was read from:
+
+- Matter.js: "Copyright (c) Liam Brummitt and contributors." (`node_modules/phaser/src/physics/matter-js/lib/license.js`)
+- eventemitter3: "Copyright (c) 2014 Arnout Kazemier" (`node_modules/eventemitter3/LICENSE`)
+- poly-decomp: "Copyright (c) 2013 Stefan Hedman" ([poly-decomp.js LICENSE](https://github.com/schteppe/poly-decomp.js/blob/master/LICENSE)). Phaser's `src/physics/matter-js/poly-decomp/index.js` names the same author and the MIT license.
+- RBush: Phaser's `src/structs/RTree.js` names Vladimir Agafonkin as author, says it is forked from `mourner/rbush` and labels the file MIT. The upstream [rbush LICENSE](https://github.com/mourner/rbush/blob/main/LICENSE) is MIT.
+- Vite: "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors" (`node_modules/vite/LICENSE.md`)
+
+Earcut 2.2.4 uses the ISC license. This is the text in `node_modules/phaser/src/geom/polygon/Earcut.js`:
+
+```text
+ISC License
+
+Copyright (c) 2016, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+```
 
 ## <span style="color:#B84D73">🗜️ 2. Bundled code</span>
 
@@ -37,3 +78,30 @@ flowchart TD
 ```
 
 The license text comes from each package's installed copy, so a version change in `package-lock.json` changes the file. Rebuild the game with `npm run build` after any engine upgrade.
+
+Each build has one JavaScript bundle in `dist/assets/`. The sizes are the ones Vite reported on 30 November 2026.
+
+| Build | Bundle size | Third-party code found |
+|---|---|---|
+| `apps/gravity-shift/dist` | 1,229.39 kB | Phaser with Matter.js, eventemitter3, Earcut, poly-decomp and RBush; Vite polyfill |
+| `apps/neon-survivor/dist` | 1,226.96 kB | Phaser with Matter.js, eventemitter3, Earcut, poly-decomp and RBush; Vite polyfill |
+| `apps/ridgeline-racer/dist` | 599.57 kB | three.js; Vite polyfill |
+| `apps/trail-walk/dist` | 580.60 kB | three.js; Vite polyfill |
+
+Vite resolves `phaser` to `node_modules/phaser/dist/phaser.esm.js` (the `module` field in Phaser's `package.json`). That file is prebuilt and has no imports. It already contains eventemitter3, Matter.js, poly-decomp, Earcut and RBush, so these reach both Phaser bundles. The bundles contain Matter.js warning strings (`Matter.Engine.update`, `Matter.Runner`), poly-decomp's `quickDecomp` and `makeCCW`, and eventemitter3's `prefixed` property. Phaser's `src/polyfills/AudioContextMonkeyPatch.js` (Apache-2.0, Chris Wilson) is not part of `phaser.esm.js`, and no string from it appears in the bundles.
+
+The three.js games import `three` and these `three/addons` files: `EffectComposer`, `RenderPass`, `ShaderPass`, `OutputPass` and `UnrealBloomPass` (from `packages/kit/src/stage.ts`), and `BufferGeometryUtils` (from each game's `src/scenery.ts`). The addons ship in the `three` package under its MIT license, and none of them carries a separate license header.
+
+Every bundle starts with Vite's module preload polyfill, a function that Vite adds by default. It is 710 bytes in the three.js bundles and 738 bytes in the Phaser bundles, where the minifier picked longer variable names. Its source is the `polyfill` function in `node_modules/vite/dist/node/chunks/config.js`.
+
+## <span style="color:#B84D73">⚖️ 3. Material outside the game builds</span>
+
+These items are part of the Kiroween submission. None of them is shipped inside the four games. `docs/DEPENDENCY_INVENTORY.md` section 3 lists their versions and sources.
+
+| Item | Third-party material | License | Notice needed |
+|---|---|---|---|
+| Project website in `site/`, published with GitHub Pages | Google Fonts Playfair Display, Anton, Courier Prime and Inter, loaded from `fonts.googleapis.com` | SIL Open Font License 1.1 | None while the site links to Google Fonts. The font files are not in this repository. If the site ever hosts the files itself, it must ship each family's `OFL.txt` with them |
+| The four demo games, hosted on the website | The components in section 1 | As in section 1 | Each hosted game keeps its `THIRD_PARTY_LICENSES.txt`, plus the missing notices from section 1 |
+| Four benchmark game builds made by Kiro, hosted on the website | three.js 0.170.0 | MIT | Each hosted build needs three.js's copyright and license text beside it |
+| Benchmark harness in `evaluations/real-world/` | Playwright 1.65.1, a root devDependency | Apache-2.0 | None. Playwright runs locally and is not redistributed |
+| Demo video on branch `video/demo` | Rendered with Remotion 4.0.541. Narration made with Kokoro-82M, OpenVoice V2 and Resemble Perth. Encoded with FFmpeg | See `docs/DEPENDENCY_INVENTORY.md` section 3.3 | None for the tools: they were run only to make the video and are not distributed. The MP4 holds rendered pictures and sound, not their code |

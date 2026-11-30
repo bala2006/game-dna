@@ -8,6 +8,35 @@ GameDNA 2.0 supports Phaser 3.90.0 and three.js 0.170.0. Four demo games test it
 
 ![Gravity Shift](docs/images/gravity-shift.png)
 
+## Try it
+
+| What | Where |
+|---|---|
+| Project website | <https://bala2006.github.io/game-dna/> |
+| Test lab: the same request built by Kiro alone and by Kiro with GameDNA, with the player checks running in your browser | <https://bala2006.github.io/game-dna/lab.html> |
+| Gravity Shift (Phaser) | <https://bala2006.github.io/game-dna/play/gravity-shift/> |
+| Neon Survivor (Phaser) | <https://bala2006.github.io/game-dna/play/neon-survivor/> |
+| Ridgeline Racer (three.js) | <https://bala2006.github.io/game-dna/play/ridgeline-racer/> |
+| Trail Walk (three.js) | <https://bala2006.github.io/game-dna/play/trail-walk/> |
+| Demo video (2:26) | `video/gamedna-demo.mp4` on the [`video/demo`](https://github.com/bala2006/game-dna/tree/video/demo) branch |
+
+`.github/workflows/pages.yml` builds the site from `site/` and the four games and publishes it to the `gh-pages` branch on every push to `main`. To build it locally: `npm run build:apps && npm run build:site`, then serve `_site/`.
+
+## Real-world benchmark
+
+Two requests a person might type, a zombie survival game and a racer for phones, laptops and controllers, were each built twice by Kiro: alone, and with GameDNA. Twelve player checks, written before either build existed, ran on all four builds.
+
+| | Kiro alone | Kiro + GameDNA |
+|---|---|---|
+| Last Light checks passed | 5 of 7 | 6 of 7 |
+| Apex Sprint checks passed | 5 of 5 | 5 of 5 |
+| Jump height at 30, 60 and 144 Hz | 0.86, 0.91, 0.94 m | 0.52 m on all three |
+| Camera past the wall surface, at most | 4.59 m | 0.1 m (still fails the strict 10 cm check) |
+| Racer game code lines | 3,774 | 2,341 (38% fewer, 17 Kit modules) |
+| Zombie game tests | 45 | 95 |
+
+Details, every result and how to rerun the checks: [evaluations/real-world/README.md](evaluations/real-world/README.md).
+
 ## What is in the box
 
 | Path | What it is |
@@ -20,7 +49,8 @@ GameDNA 2.0 supports Phaser 3.90.0 and three.js 0.170.0. Four demo games test it
 | `packages/assets` | Style packs and seeded generators for sprites, tiles, backgrounds, particles and sound. |
 | `apps/gravity-shift`, `apps/neon-survivor` | Phaser demo games. |
 | `apps/ridgeline-racer`, `apps/trail-walk` | three.js demo games built on the Kit. |
-| `evaluations/` | The skill-selection dataset (495 cases), its scorer and results, and the delegation and quality records. |
+| `evaluations/` | The skill-selection dataset (495 cases), its scorer and results, the delegation and quality records, and the real-world benchmark (`evaluations/real-world/`). |
+| `site/` | The project website and test lab, published with GitHub Pages. `scripts/build-site.mjs` builds it into `_site/`. |
 | `docs/` | Architecture, install guide, capability catalog, evaluation, originality, dependency inventory and third-party notices. |
 
 ## Install into a game project
@@ -73,7 +103,7 @@ Every pull request runs `.github/workflows/ci.yml`:
 
 ## Project documents
 
-[PRD (superseded by 2.0)](docs/GameDNA_PRD_v1.1_Kiroween.md) · [Architecture](docs/ARCHITECTURE.md) · [Install](docs/INSTALL.md) · [Capabilities](docs/CAPABILITIES.md) · [Evaluation](docs/EVALUATION.md) · [Originality](docs/ORIGINALITY.md) · [Dependencies](docs/DEPENDENCY_INVENTORY.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md) · [Docs rules](docs/rules.md)
+[PRD (superseded by 2.0)](docs/GameDNA_PRD_v1.1_Kiroween.md) · [Architecture](docs/ARCHITECTURE.md) · [Install](docs/INSTALL.md) · [Capabilities](docs/CAPABILITIES.md) · [Evaluation](docs/EVALUATION.md) · [Originality](docs/ORIGINALITY.md) · [Submission](docs/SUBMISSION.md) · [Dependencies](docs/DEPENDENCY_INVENTORY.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md) · [Docs rules](docs/rules.md)
 
 ## License
 

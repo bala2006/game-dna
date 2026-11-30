@@ -72,6 +72,8 @@ Every H2 section starts with one icon from the table below. Put the icon after t
 | Evaluation results | 📊 | Measured outcomes |
 | Competitive positioning | 🥊 | Comparison with studied alternatives |
 | Contributing | 🤝 | How to change the project |
+| Kiro usage | 🤖 | How Kiro was used to build the project |
+| Submission checklist | 📋 | Required entry items and their status |
 
 ```markdown
 ## <span style="color:#B84D73">💡 1. Executive summary</span>

@@ -1,0 +1,78 @@
+name: Pages
+
+# Builds the project website (site/, the four demo games and the lab builds) into _site/ and
+# publishes it as a new commit on the gh-pages branch. GitHub Pages serves that branch at
+# https://bala2006.github.io/game-dna/ (Settings > Pages > Deploy from a branch > gh-pages, / (root)).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CI: '1'
+  NO_COLOR: '1'
+
+jobs:
+  publish:
+    name: Build the site and publish it to gh-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The token is added only in the publish step, so install scripts never see it.
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build the four games
+        run: npm run build:apps
+      - name: Build the site
+        run: npm run build:site
+      - name: Publish _site/ to gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          publish="$RUNNER_TEMP/gh-pages"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch --no-tags --depth=1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+            git worktree add --detach "$publish" refs/remotes/origin/gh-pages
+          else
+            echo "gh-pages does not exist yet; creating it as an orphan branch."
+            git worktree add --detach "$publish" HEAD
+            git -C "$publish" checkout --orphan gh-pages
+          fi
+
+          # Replace the branch contents with the new build.
+          git -C "$publish" rm -r -q --cached --ignore-unmatch .
+          find "$publish" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a _site/. "$publish/"
+          git -C "$publish" add -A
+
+          if git -C "$publish" diff --cached --quiet; then
+            echo "The site has not changed; nothing to publish."
+          else
+            git -C "$publish" commit -q -m "Publish site from ${SOURCE_SHA}"
+            git -C "$publish" push origin HEAD:refs/heads/gh-pages
+          fi
+
+          git worktree remove --force "$publish"
+          git config --local --unset-all http.https://github.com/.extraheader

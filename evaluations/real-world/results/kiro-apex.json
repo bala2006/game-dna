@@ -1,0 +1,180 @@
+{
+ "build": "kiro-apex",
+ "game": "AS",
+ "seed": 7,
+ "ran": "2026-11-30T11:50:19.124Z",
+ "chromium": "159.0.8154.6",
+ "results": {
+  "AS-1": {
+   "id": "AS-1",
+   "status": "pass",
+   "summary": "After 3 s: 30 Hz 38.9 m at 89 km/h, 60 Hz 38.9 m at 89 km/h, 144 Hz 38.9 m at 89 km/h (0% apart).",
+   "metrics": {
+    "distanceSpread": 0,
+    "speedSpread": 0,
+    "distance30": 38.87,
+    "speed30": 89,
+    "distance60": 38.87,
+    "speed60": 89,
+    "distance144": 38.87,
+    "speed144": 89
+   },
+   "pageErrors": []
+  },
+  "AS-3": {
+   "id": "AS-3",
+   "status": "pass",
+   "summary": "The right trigger reached 62.2 km/h in 2 s.",
+   "metrics": {
+    "speed": 62.2
+   },
+   "pageErrors": []
+  },
+  "AS-4": {
+   "id": "AS-4",
+   "status": "pass",
+   "summary": "Over 10 new tracks, GPU geometries stayed at 27 and textures at 10, with no build-up.",
+   "metrics": {
+    "geometriesFirst": 27,
+    "geometriesLast": 27,
+    "texturesFirst": 10,
+    "texturesLast": 10,
+    "geometriesPeakFirst5": 27,
+    "geometriesPeakLast5": 27,
+    "firstVsLastRule": "pass"
+   },
+   "details": {
+    "series": [
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     },
+     {
+      "geometries": 27,
+      "textures": 10
+     }
+    ]
+   },
+   "pageErrors": [],
+   "ran": "2026-11-30T12:53:56.741Z"
+  },
+  "AS-5": {
+   "id": "AS-5",
+   "status": "pass",
+   "summary": "The car is 4.8 m long, 2 m wide and 1.27 m tall.",
+   "metrics": {
+    "length": 4.8,
+    "width": 2,
+    "height": 1.27
+   },
+   "pageErrors": []
+  },
+  "AS-2": {
+   "id": "AS-2",
+   "status": "pass",
+   "summary": "Both buttons are thumb-sized and on screen at all three sizes, and holding GAS reached 62.2 km/h.",
+   "metrics": {
+    "problems": 0,
+    "gasPx": "124x117",
+    "brakePx": "124x86"
+   },
+   "details": {
+    "perSize": [
+     {
+      "size": "667x375",
+      "controls": [
+       {
+        "label": "GAS",
+        "x": 552.953125,
+        "y": 248.5,
+        "w": 100.046875,
+        "h": 112.5
+       },
+       {
+        "label": "BRAKE",
+        "x": 440.90625,
+        "y": 277,
+        "w": 100.046875,
+        "h": 84
+       }
+      ]
+     },
+     {
+      "size": "844x390",
+      "controls": [
+       {
+        "label": "GAS",
+        "x": 706,
+        "y": 259,
+        "w": 124,
+        "h": 117
+       },
+       {
+        "label": "BRAKE",
+        "x": 570,
+        "y": 290.203125,
+        "w": 124,
+        "h": 85.796875
+       }
+      ]
+     },
+     {
+      "size": "932x430",
+      "controls": [
+       {
+        "label": "GAS",
+        "x": 794,
+        "y": 287,
+        "w": 124,
+        "h": 129
+       },
+       {
+        "label": "BRAKE",
+        "x": 658,
+        "y": 321.40625,
+        "w": 124,
+        "h": 94.59375
+       }
+      ]
+     }
+    ],
+    "functional": "holding GAS reached 62.2 km/h",
+    "screenshot": "kiro-apex-phone.png"
+   },
+   "pageErrors": []
+  }
+ },
+ "harness": "site/lab/harness.js"
+}

@@ -16,6 +16,7 @@
     "build": "npm run build:power && npm run build:apps",
     "build:power": "node scripts/build-power.mjs",
     "build:apps": "npm run build -w gravity-shift && npm run build -w neon-survivor && npm run build -w ridgeline-racer && npm run build -w trail-walk",
+    "build:site": "node scripts/build-site.mjs",
     "assets": "npm run assets -w gravity-shift && npm run assets -w neon-survivor",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest --run",

@@ -1,0 +1,6 @@
+{
+  "kiro-lastlight": { "brief": "LL", "setup": "Kiro alone", "tests": 45, "testFiles": 5, "gameLines": 2490, "gameFiles": 13, "testLines": 532, "kitModules": 0, "commits": 3, "spanSeconds": 1433 },
+  "dna-lastlight": { "brief": "LL", "setup": "Kiro + GameDNA", "tests": 95, "testFiles": 5, "gameLines": 2598, "gameFiles": 14, "testLines": 598, "kitModules": 18, "commits": 3, "spanSeconds": 2504 },
+  "kiro-apex": { "brief": "AS", "setup": "Kiro alone", "tests": 115, "testFiles": 8, "gameLines": 3774, "gameFiles": 20, "testLines": 904, "kitModules": 0, "commits": 5, "spanSeconds": 2348 },
+  "dna-apex": { "brief": "AS", "setup": "Kiro + GameDNA", "tests": 105, "testFiles": 5, "gameLines": 2341, "gameFiles": 16, "testLines": 551, "kitModules": 17, "commits": 4, "spanSeconds": 2845 }
+}
