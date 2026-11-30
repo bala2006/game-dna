@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#111418" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Apex Sprint: a 3D arcade time-trial racer. Three laps, one clock." />
+    <title>Apex Sprint</title>
+    <script type="module" crossorigin src="./assets/index-CUv4v4Ir.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-CWN9Oy-1.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CPTctxJl.css">
+  </head>
+  <body>
+    <canvas id="game" aria-label="Apex Sprint 3D view"></canvas>
+
+    <div id="hud" class="hud">
+      <div class="panel timing">
+        <div class="row"><span class="lbl">LAP</span><span id="hud-lap" class="val">1/3</span></div>
+        <div class="row"><span class="lbl">TIME</span><span id="hud-laptime" class="val mono">0:00.000</span></div>
+        <div class="row"><span class="lbl">BEST</span><span id="hud-best" class="val mono">-:--.---</span></div>
+      </div>
+
+      <div class="panel speedo">
+        <span id="hud-speed" class="speed mono">0</span>
+        <span class="unit">km/h</span>
+        <span id="hud-gear" class="gear">N</span>
+      </div>
+
+      <canvas id="minimap" class="minimap" aria-hidden="true"></canvas>
+      <div id="hud-seed" class="seed"></div>
+
+      <div id="hud-center" class="center"></div>
+      <div id="hud-banner" class="banner"></div>
+      <div id="hud-wrongway" class="wrongway">WRONG WAY</div>
+      <div id="hud-toast" class="toast"></div>
+
+      <div id="help" class="help">
+        <b>Arrows / WASD</b> drive · <b>C</b> camera · <b>R</b> restart · <b>N</b> new track · <b>M</b> sound<br />
+        Controller: <b>RT/A</b> gas · <b>LT/B</b> brake · <b>Y</b> camera · <b>Start</b> restart · <b>Back</b> new track
+      </div>
+    </div>
+
+    <div class="topbar">
+      <button id="btn-cam" class="icon" type="button" aria-label="Change camera (C)" title="Camera (C)">CAM</button>
+      <button id="btn-restart" class="icon" type="button" aria-label="Restart race (R)" title="Restart (R)">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor" /></svg>
+      </button>
+      <button id="btn-new" class="icon" type="button" aria-label="New random track (N)" title="New track (N)">NEW</button>
+      <button id="btn-mute" class="icon" type="button" aria-label="Toggle sound (M)" title="Sound (M)">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+
+    <div id="touch" class="touch hidden">
+      <div id="steer-pad" class="steer-pad" aria-label="Steering">
+        <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1 2 5l5 4z" fill="currentColor" /></svg>
+        <span id="steer-knob" class="knob"></span>
+        <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l5 4-5 4z" fill="currentColor" /></svg>
+      </div>
+      <div class="pedals">
+        <button id="btn-brake" class="pedal brake" type="button">BRAKE</button>
+        <button id="btn-gas" class="pedal gas" type="button">GAS</button>
+      </div>
+    </div>
+
+    <div id="finish" class="finish" role="dialog" aria-labelledby="finish-title">
+      <div class="card">
+        <h1 id="finish-title">FINISH</h1>
+        <div class="total"><span>TOTAL</span><b id="finish-total" class="mono">0:00.000</b></div>
+        <ol id="finish-laps" class="laps"></ol>
+        <div class="bestlap"><span>BEST LAP</span><b id="finish-best" class="mono">-:--.---</b></div>
+        <div id="finish-record" class="record"></div>
+        <div class="buttons">
+          <button id="finish-again" type="button" class="primary">RACE AGAIN</button>
+          <button id="finish-new" type="button">NEW TRACK</button>
+        </div>
+        <div class="hint">R / Enter / Start: race again · N / Back: new track</div>
+        <div id="finish-seed" class="finish-seed"></div>
+      </div>
+    </div>
+
+    <div id="nogl" class="nogl">
+      WebGL is not available on this device, so the 3D view cannot be shown.
+    </div>
+
+  </body>
+</html>
