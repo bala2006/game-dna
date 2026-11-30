@@ -1,0 +1,5 @@
+f42a6f9 2026-11-30 09:29:56 +0000 Empty project
+7f1c41a 2026-11-30 09:46:23 +0000 Core simulation: seeded track, car physics, race rules, input mapping, tests
+62f1756 2026-11-30 09:55:57 +0000 Rendering, audio, HUD, touch/keyboard/gamepad controls and game loop
+71a0659 2026-11-30 10:04:28 +0000 Glance off barriers, SVG icons, real-time catch-up on slow devices, cockpit view tweaks
+dab709e 2026-11-30 10:09:04 +0000 Texture/camera tests, portrait tweaks, README

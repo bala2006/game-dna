@@ -1,0 +1,72 @@
+{
+  "profileVersion": 1,
+  "kind": "app",
+  "app": ".",
+  "inputsHash": "sha256:02705f440a0c4d1ecf36ae38844aad28",
+  "engine": {
+    "id": "three",
+    "version": "0.170.0",
+    "support": "tested"
+  },
+  "engines": [
+    {
+      "id": "three",
+      "package": "three",
+      "version": "0.170.0",
+      "versionSource": "installed",
+      "dimension": "3d",
+      "support": "tested",
+      "usage": "imported",
+      "evidence": [
+        "package.json dependencies.three",
+        "node_modules/three/package.json",
+        "src/actors.ts:5"
+      ]
+    }
+  ],
+  "language": {
+    "id": "typescript",
+    "typescript": "5.9.3"
+  },
+  "buildTools": [
+    {
+      "tool": "vite",
+      "version": "7.3.8"
+    }
+  ],
+  "dimension": "3d",
+  "rendering": [
+    "three-webgl",
+    "post-processing",
+    "shadows"
+  ],
+  "physics": [],
+  "inputDevices": [
+    "keyboard",
+    "mouse",
+    "gamepad"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "architecture": [
+    "fixed-step-loop"
+  ],
+  "gamednaModules": [
+    "vendored-kit:src/kit"
+  ],
+  "contracts": [
+    ".gamedna/contract.md",
+    "src/contracts.ts"
+  ],
+  "entryPoints": [
+    "index.html -> ./src/main.ts"
+  ],
+  "sourceFiles": 41,
+  "lockfile": "package-lock.json",
+  "declared": {
+    "genre": null,
+    "targetFps": null,
+    "targetHardware": null
+  }
+}

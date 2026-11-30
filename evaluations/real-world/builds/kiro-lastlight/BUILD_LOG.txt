@@ -1,0 +1,3 @@
+447c89c 2026-11-30 09:29:56 +0000 Empty project
+d159f7f 2026-11-30 09:46:47 +0000 Add deterministic core: rng, layout, collision, nav, game sim + tests
+d1a2fed 2026-11-30 09:53:49 +0000 Add three.js renderer, input (kbd/mouse/gamepad/touch), audio, HUD, dev hooks
