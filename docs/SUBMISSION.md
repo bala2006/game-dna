@@ -108,6 +108,8 @@ The real-world benchmark is in `evaluations/real-world/`. Its README has every r
 | `kiro-apex` | Kiro alone | 5 of 5 | 115 | 3,774 | 0 |
 | `dna-apex` | Kiro + GameDNA | 5 of 5 | 105 | 2,341 | 17 |
 
+The `dna-*` builds were made with GameDNA 2.0 (`install.mjs --kit --no-agents`) on 30 November 2026. They have not been rebuilt for GameDNA 3.0, which needs a live Kiro session.
+
 The bar chart below shows the checks passed per build, from the table above.
 
 ```mermaid
