@@ -98,3 +98,11 @@ describe('module packaging', () => {
     }
   });
 });
+
+
+describe('routing regression cases', () => {
+  it.each([["Add a smooth third-person camera that avoids walls","camera-systems"],["Improve the drifting and braking of the car","vehicle-dynamics"],["Make enemies patrol and chase the player when they see them","enemy-ai"],["Limit the number of sound effects playing at once","audio-design"],["Reduce frame spikes when many objects spawn","performance-budgets"]])('prioritizes the relevant skill for %s', (request, expected) => {
+    const skills = JSON.parse(readFileSync(path.join(lib, 'registry', 'skills.json'), 'utf8')).skills;
+    expect(rankEntries(skills, request)[0]?.entry.id).toBe(expected);
+  });
+});

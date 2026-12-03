@@ -12,3 +12,6 @@ coverage/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Temporary isolated Kit compile projects
+.gamedna-flat-*/

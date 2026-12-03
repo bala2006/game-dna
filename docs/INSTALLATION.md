@@ -2,6 +2,8 @@
 
 GameDNA installs as files. It needs no account, no API key, no server and no background process. The installer is one Node.js script that works on Windows, macOS and Linux, and needs no administrator rights.
 
+**Recommended: install through your agent.** Copy the [one-prompt setup instructions](../INSTALL_FOR_AGENTS.md) into your coding agent. It should identify the host, choose the supported scope, download the official library, run the installer and verify the result. No manual terminal steps are needed when its permissions allow. The commands below are the manual alternative.
+
 Reading key:
 
 | Symbol | Meaning |
@@ -23,6 +25,7 @@ Run these from the repository root. The examples use `./my-game` as a project fo
 
 | Goal | PowerShell and macOS/Linux command |
 |---|---|
+| Kiro, global skill and agents | `node scripts/install.mjs --host kiro --global` |
 | Kiro, in one project | `node scripts/install.mjs --host kiro --project ./my-game` |
 | Codex, for the user | `node scripts/install.mjs --host codex --global` |
 | Claude Code, for the user | `node scripts/install.mjs --host claude-code --global` |
@@ -39,10 +42,12 @@ The 2.0 command still works: `npm run install:kiro -- --target ../my-game`. It r
 
 | Host | Skill folder | Agent files | Scope |
 |---|---|---|---|
-| Kiro | `.kiro/skills/gamedna/` | `.kiro/agents/*.json` | Project only |
+| Kiro | `.kiro/skills/gamedna/` | `.kiro/agents/*.json` | Project or user (IDE/CLI; Web uses project files) |
 | Codex | `.agents/skills/gamedna/` | `.codex/agents/*.toml` | Project or user |
 | Claude Code | `.claude/skills/gamedna/` | `.claude/agents/*.md` | Project or user |
 | Generic | `<target>/gamedna/` | None | Any folder |
+
+Kiro IDE and CLI support global custom agents in `~/.kiro/agents/` as well as global skills. The installer registers all 12 roles in either scope by default; use `--no-agents` to install the skill alone. Kiro Web uses project agents. The Director exposes only the named GameDNA subagent selectors, and the generated roles reference the root skill by name. Live activation and delegation remain unverified. Do not install both the Power and the skill.
 
 For user-level installs the base folder is your home folder. Use `--home <dir>` to choose another base.
 

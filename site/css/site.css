@@ -457,3 +457,10 @@ pre .p { color: var(--yellow); user-select: none; }
   .sheet { clip-path: none; border: 1px solid CanvasText; }
   .chip, .tag, .pill { border: 1px solid CanvasText; }
 }
+
+/* Agent-first installation: keep the prompt readable on narrow screens. */
+.agent-install-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.agent-install-prompt code { white-space: inherit; }
+.install-agent-help { margin-block: 1rem; }
+.manual-install { margin-block: 1.5rem; }
+.manual-install > summary { cursor: pointer; font-weight: 600; margin-bottom: 1rem; }

@@ -43,4 +43,4 @@ Each module's tests are listed in its `metadata.json`, split into `tests` (in th
 - The three modules that once mixed logic with engine or browser code now keep the engine part in an adapter file: `character/rig.ts`, `input/device.ts` and `loop/browser.ts`.
 - `input` and `loop` depend on browser APIs for their helpers. The core functions are pure.
 - Camera shake is part of the feedback module. Combat covers health and damage only. Audio covers the voice limiter only.
-- Fixtures exist for eleven modules: `kit/random`, `kit/fsm`, `kit/budget`, `kit/inventory`, `kit/feedback`, `kit/collision`, `kit/character`, `kit/loop`, `kit/health`, `kit/voices` and `kit/shots`. The Python port runs only the last three. Other modules name the fixture they need in their guide before they are ported.
+- All 32 modules have shared fixtures. Python covers 28 modules (108 passed, 9 skipped); C# covers five (24 passed). The portability evaluation README records the exact coverage and skips.

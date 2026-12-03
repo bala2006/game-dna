@@ -1,5 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
+import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -46,8 +45,10 @@ describe('generated distributions', () => {
     for (const f of files) {
       const agent = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
       expect(agent.name).toBe(f.replace(/\.json$/, ''));
-      expect(agent.resources).toEqual(['skill://.kiro/skills/gamedna/SKILL.md']);
+      expect(agent.resources).toEqual(['skill://gamedna']);
       expect(agent.includePowers).toBe(false);
+      const delegates = agent.tools.filter((t: string) => t.startsWith('subagent/'));
+      expect(delegates.length).toBe(agent.name === 'director' ? 11 : 0);
       expect(agent.prompt).toContain('GameDNA');
     }
   });
@@ -85,7 +86,7 @@ describe('registry paths in the distribution', () => {
       paths.push(m.implementation, m.guide, ...m.tests);
     }
     for (const a of read('registry/agents.json').agents) paths.push(a.path);
-    expect(paths.length).toBeGreaterThanOrEqual(22 + 24 * 2 + 12); // skills, module implementations and guides, agents
+    expect(paths.length).toBeGreaterThanOrEqual(22 + 32 * 2 + 12); // skills, module implementations and guides, agents
     for (const p of paths) expect(existsSync(path.join(skillDist, p)), p).toBe(true);
   });
 
@@ -99,12 +100,16 @@ describe('registry paths in the distribution', () => {
 
 describe('flattened Kit copy', () => {
   it('typechecks on its own, as a game would copy it into src/kit', () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'gamedna-flat-'));
+    // Keep the scratch project on the checkout drive so TypeScript and its dependencies resolve on Windows too.
+    const dir = mkdtempSync(path.join(repo, '.gamedna-flat-'));
     try {
+      cpSync(path.join(repo, 'distributions/kit/src'), path.join(dir, 'src/kit'), { recursive: true });
+      const inputs = listFiles(path.join(dir, 'src/kit')).filter((file: string) => file.endsWith('.ts'));
+      expect(inputs.length).toBeGreaterThanOrEqual(32);
       writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify({
-        extends: path.join(repo, 'tsconfig.json'),
+        extends: '../tsconfig.json',
         compilerOptions: { noEmit: true, types: [] },
-        include: [path.join(repo, 'distributions/kit/src/**/*.ts')],
+        include: ['src/kit/**/*.ts'],
       }));
       const r = spawnSync(process.execPath, [path.join(repo, 'node_modules/typescript/bin/tsc'), '-p', path.join(dir, 'tsconfig.json')], { encoding: 'utf8' });
       expect(r.status, `${r.stdout}${r.stderr}`).toBe(0);
@@ -112,4 +117,39 @@ describe('flattened Kit copy', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   }, 120_000);
+});
+
+
+describe('redistributed first-party license', () => {
+  it('ships the full MIT notice with independently copied skill and Kit artifacts', () => {
+    const files = buildDistributions(repo);
+    const license = String(files.get('distributions/agent-skill/gamedna/LICENSE'));
+    expect(license).toContain('Permission is hereby granted');
+    for (const p of ['distributions/kit/src/LICENSE', 'distributions/kiro-power/LICENSE', 'distributions/kiro-power/skills/gamedna/LICENSE', 'distributions/kiro-power/kit/src/LICENSE']) {
+      expect(String(files.get(p))).toBe(license);
+    }
+  });
+});
+
+
+describe('GameDNA 3.0 release contract', () => {
+  it('matches the manifest, package, registry and generated host distributions', () => {
+    const read = (file: string) => JSON.parse(readFileSync(path.join(repo, file), 'utf8'));
+    const lib = read('library/gamedna/library.json');
+    const index = read('library/gamedna/registry/index.json');
+    const modules = read('library/gamedna/registry/modules.json').modules;
+    expect(lib.version).toMatch(/^3\.0\.0(?:-|$)/);
+    expect(read('package.json').version).toBe(lib.version);
+    expect(read('packages/kit/package.json').version).toBe(lib.version);
+    expect(read('distributions/kiro-power/plugin.json').version).toBe(lib.version);
+    expect(read('distributions/agent-skill/gamedna/library.json').version).toBe(lib.version);
+    expect(index.version).toBe(lib.version);
+    expect(index.counts).toMatchObject({ skills: 22, modules: 32, agents: 12, engines: 6, categories: 12 });
+    expect(existsSync(path.resolve(repo, 'library/gamedna', lib.$schema))).toBe(true);
+    expect(modules).toHaveLength(index.counts.modules);
+    for (const module of modules) {
+      expect(module.fixtures, module.id).toBeTruthy();
+      expect(existsSync(path.join(skillDist, module.fixtures)), module.id).toBe(true);
+    }
+  });
 });

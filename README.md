@@ -1,4 +1,6 @@
-# GameDNA
+# GameDNA 3.0
+
+Current release candidate: `3.0.0-rc.1`. See [submission readiness](docs/SUBMISSION.md) for the remaining live verification and entrant steps.
 
 GameDNA gives your coding agent game development knowledge, reusable game code and specialist roles. Install it once. Keep using your agent as usual. When you ask for game work, the agent finds GameDNA and uses it.
 
@@ -20,7 +22,7 @@ Coding agents know a lot of general programming and very little about game-speci
 
 | Host | Install | Automatic activation |
 |---|---|---|
-| Kiro | `--host kiro --project` | Documented skill discovery, plus JSON custom agents |
+| Kiro | `--host kiro --global` or `--project` | Documented skill discovery, plus JSON custom agents |
 | OpenAI Codex | `--host codex --global` or `--project` | Documented skill discovery, plus TOML custom agents |
 | Claude Code | `--host claude-code --global` or `--project` | Documented skill discovery, plus Markdown subagents |
 | Any tool that reads files | `--host generic --target` | Not known. Load `gamedna/SKILL.md` by hand. |
@@ -38,11 +40,22 @@ Automatic activation depends on each host. This repository has not yet run a liv
 | Unreal Engine | `unknown` | Guidance only |
 | Custom or no engine | `portable-reference` | Algorithm fixtures |
 
-## Install
+## Install with one prompt (recommended)
+
+Copy this prompt into Kiro, Codex, Claude Code or your preferred coding agent. The agent identifies the host, obtains the official library, installs the root skill and supported specialist profiles, and verifies the installation using its native tools. No manual terminal commands are required when the agent has access and permissions.
+
+```text
+Install GameDNA from https://github.com/bala2006/game-dna for the coding agent I am using. Read INSTALL_FOR_AGENTS.md in the repository and carry out the setup automatically. Prefer a global installation for this host, including its supported specialist agents. If global installation is unavailable, use the supported project scope. Preserve my existing settings, verify the installation, and tell me when it is ready. Do not just give me terminal commands or create a game yet.
+```
+
+See the [agent installation instructions](INSTALL_FOR_AGENTS.md). A host may need a restart or permission approval. Global installation is preferred where supported; cloud-only or unsupported hosts may require project installation or manual skill loading.
+
+## Manual installation (alternative)
 
 Requires Node.js 22.12 or later. Works on Windows, macOS and Linux, without administrator rights.
 
 ```bash
+node scripts/install.mjs --host kiro --global
 node scripts/install.mjs --host kiro --project ./my-game
 node scripts/install.mjs --host codex --global
 node scripts/install.mjs --host claude-code --global
@@ -86,7 +99,7 @@ flowchart TD
   class B,C,D,E,F,G gd
 ```
 
-The root skill's description states the intended triggers. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". No activation test runs yet, so these triggers are not verified in any host.
+The root skill's description states the intended triggers. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". No live activation test runs yet, so these triggers are not verified in any host.
 
 ## Progressive loading
 
@@ -122,7 +135,7 @@ Twelve roles exist: Director, Producer and ten specialists. Each specialist has 
 
 ## Reusable TypeScript code
 
-The 27 reference modules in `library/gamedna/modules/` cover math, the core loop and events, AI, navigation, collision, vehicles, characters, cameras and shots, feedback, input, inventory, saves, world generation, rendering, combat health and audio voice limits. Each module folder has a guide, metadata and the implementation. Engine and browser code sits in adapter files beside the pure implementation. Fourteen modules also have a colocated test. The `@gamedna/kit/<name>` package paths stay the same. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
+The 32 reference modules in `library/gamedna/modules/` cover math, the core loop and events, AI, navigation, collision, vehicles, characters, cameras and shots, feedback, input, inventory, saves, world generation, rendering, combat health and audio voice limits. Each module folder has a guide, metadata and the implementation. Engine and browser code sits in adapter files beside the pure implementation. Fourteen modules also have a colocated test. The `@gamedna/kit/<name>` package paths stay the same. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
 
 ## Cross-language adaptation
 
@@ -171,8 +184,8 @@ GameDNA is designed to activate for requests like these, read the contract, run 
 
 Verified in this repository:
 
-- 477 unit and integration tests pass, including the installer in temporary folders for every host layout and the flattened Kit compiled on its own.
-- 22 of 22 shared fixture cases pass in Python (`evaluations/portability/python/`).
+- The unit and integration suite passes in recorded CI, including the installer in temporary folders for every host layout and the flattened Kit compiled on its own.
+- Python: 108 shared fixture cases passed, 0 failed, 9 skipped. C#: 24 cases passed in five ported modules. These are language-level tests, not native engine tests.
 - The activation dataset is well formed (33 cases). Its checker runs no host.
 - The documentation link check passes, and the catalog is generated from the registry.
 - Typecheck passes.
@@ -184,14 +197,14 @@ Verified in this repository:
 Not verified, and not run:
 
 - Live activation in Kiro, Codex or Claude Code. Installed files are checked on disk only.
-- The 3.0 activation, context-efficiency and portability evaluations. Their protocols are in `evaluations/`.
+- Live 3.0 activation, delegation, game-quality comparisons and actual host-token measurements. The portability fixtures above have run; the native-engine ports have not.
 - Any engine other than Phaser and three.js.
 
 ## Limitations
 
-- Camera shake lives in the feedback module, not a separate camera module. Mixing, music layers and voice limits beyond the voice limiter are not built. Combat covers health and damage only, not hit detection or abilities.
-- Live activation in Kiro, Codex and Claude Code, the context and portability evaluations, and native Unity, Godot and Unreal runs are not done. `docs/COMPATIBILITY.md` lists each one.
-- The 2.0 skill-selection results measured the 2.0 layout. Recall and combined selection were below their targets in 2.0 (see `PENDING.md`).
+- Camera shake has its own module as well as feedback helpers. Mixing, music layers and voice limits beyond the voice limiter are not built. Combat covers health and damage only, not hit detection or abilities.
+- Live activation in Kiro, Codex and Claude Code, live context measurements, and native Unity, Godot and Unreal runs are not done. `docs/COMPATIBILITY.md` lists each one.
+- The 2.0 skill-selection results measured the 2.0 layout. Recall and combined selection were below their targets in 2.0 (see `docs/archive/PENDING_2.0.md`).
 - Engine profiles for Unity, Godot and Unreal Engine are guidance only.
 - The Kiro Power and the Kiro skill install both list GameDNA. Install only one.
 

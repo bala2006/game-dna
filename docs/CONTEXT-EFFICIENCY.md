@@ -39,13 +39,6 @@ The comparison in `docs/EVALUATION.md` has four arms: a host without GameDNA, bu
 
 ## <span style="color:#B84D73">📊 4. Recorded estimates</span>
 
-`evaluations/context-efficiency/measure.mjs` estimates the knowledge text each arm would hold, for five sample tasks. The estimates are characters divided by four of the files each arm would read. They are not host token counts.
+The 3 December 2026 estimate is a historical pre-fix record. Three of five tasks selected the wrong primary skill, so those estimates must not be used as current evidence. The corrected estimator verifies the expected skill for each sample and counts the selected guide for each specialist instead of its first unrelated guide.
 
-| Measure | Estimated tokens |
-|---|---|
-| Bulk arm: every guide, profile, genre, role and procedure | About 117,000 |
-| Dynamic arm, per task: root, index, one category file, the query result and one guide | About 3,900 to 4,600 |
-
-The dynamic arm is much smaller than the bulk arm because the root and the registry are small and only one guide loads. The delegated arm is higher than the dynamic arm for the same task, because each specialist's role file and packet add to the total. The per-agent context is close to the dynamic arm.
-
-The keyword ranking chose the wrong top skill for some sample tasks (for example, it ranked procedural assets first for an enemy request). That is a limit of the deterministic lookup. The host agent makes the final relevance decision, and the estimate counts only what the lookup returned.
+Run `npm run measure:context` to produce a new estimate after validating the routing regression cases. Character counts divided by four estimate library knowledge text only; they are not model usage or real host token savings.

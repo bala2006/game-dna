@@ -74,6 +74,11 @@ export function buildDistributions(root = ROOT) {
     out.set(dist, TEXT.test(rel) ? GUIDE(data.toString('utf8')) : data);
   }
 
+  // Include the complete first-party license in each independently copied artifact.
+  const license = readFileSync(path.join(root, 'LICENSE'));
+  out.set(`${SKILL_ROOT_DIST}/LICENSE`, license);
+  out.set('distributions/kit/src/LICENSE', license);
+
   // 2a. Flat Kit copy: one file per module export, with imports rewritten to sibling file names, so a
   // game can copy the folder as src/kit/ without the library tree.
   for (const [rel, text] of kitFlat(root)) out.set(`distributions/kit/src/${rel}`, text);
@@ -95,12 +100,15 @@ export function buildDistributions(root = ROOT) {
   }
   for (const [rel, text] of kitFlat(root)) out.set(`distributions/kiro-power/kit/src/${rel}`, text);
 
+  out.set('distributions/kiro-power/LICENSE', license);
+  out.set('distributions/kiro-power/kit/src/LICENSE', license);
+
   // 3. Host agents, rendered from the canonical roles.
   const roles = loadRoles(root);
   for (const role of roles) {
     if (!role.id) throw new Error('a role definition has no id');
     const kiroPrompt = rolePrompt(role, { libraryLocations: kiro.libraryLocations });
-    out.set(`distributions/kiro/agents/${role.id}${kiro.agentExtension}`, kiro.renderAgent(role, kiroPrompt, { skillUri: 'skill://.kiro/skills/gamedna/SKILL.md' }));
+    out.set(`distributions/kiro/agents/${role.id}${kiro.agentExtension}`, kiro.renderAgent(role, kiroPrompt, { skillUri: 'skill://gamedna', roleIds: roles.map((r) => r.id) }));
     const codexPrompt = rolePrompt(role, { libraryLocations: codex.libraryLocations });
     out.set(`distributions/codex/agents/${role.id}${codex.agentExtension}`, codex.renderAgent(role, codexPrompt));
     const claudePrompt = rolePrompt(role, { libraryLocations: claude.libraryLocations });

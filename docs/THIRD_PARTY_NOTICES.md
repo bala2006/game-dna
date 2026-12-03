@@ -19,18 +19,17 @@ The four games in `examples/*` are the only builds GameDNA ships. The table list
 | Component | Version | License | Copyright holder | Redistributed in | In `dist/THIRD_PARTY_LICENSES.txt` |
 |---|---|---|---|---|---|
 | Phaser | 3.90.0 | MIT | Richard Davey, Phaser Studio Inc., 2024 | `examples/gravity-shift/dist` and `examples/neon-survivor/dist` | Yes |
-| Matter.js, inside Phaser | 0.20.0 | MIT | Liam Brummitt and contributors | Both Phaser games | No |
-| eventemitter3, inside Phaser | Inlined by Phaser, which declares `^5.0.1`. 5.0.4 is installed | MIT | Arnout Kazemier, 2014 | Both Phaser games | No |
-| Earcut, inside Phaser | 2.2.4 | ISC | Mapbox, 2016 | Both Phaser games | No |
-| poly-decomp, inside Phaser | Not stated in Phaser's source | MIT | Stefan Hedman, 2013 | Both Phaser games | No |
-| RBush, forked as Phaser's `RTree` | Not stated in Phaser's source | MIT | Vladimir Agafonkin | Both Phaser games | No |
+| Matter.js, inside Phaser | 0.20.0 | MIT | Liam Brummitt and contributors | Both Phaser games | Yes (build script) |
+| eventemitter3, inside Phaser | Inlined by Phaser, which declares `^5.0.1`. 5.0.4 is installed | MIT | Arnout Kazemier, 2014 | Both Phaser games | Yes (build script) |
+| Earcut, inside Phaser | 2.2.4 | ISC | Mapbox, 2016 | Both Phaser games | Yes (build script) |
+| poly-decomp, inside Phaser | Not stated in Phaser's source | MIT | Stefan Hedman, 2013 | Both Phaser games | Yes (build script) |
+| RBush, forked as Phaser's `RTree` | Not stated in Phaser's source | MIT | Vladimir Agafonkin | Both Phaser games | Yes (build script) |
 | three.js, including the `three/addons` files the games import | 0.170.0 | MIT | three.js authors, 2010-2024 | `examples/ridgeline-racer/dist` and `examples/trail-walk/dist` | Yes |
-| Vite module preload polyfill, 710 to 738 bytes minified | 7.3.8 | MIT | VoidZero Inc. and Vite contributors, 2019-present | All four games | No |
+| Vite module preload polyfill, 710 to 738 bytes minified | 7.3.8 | MIT | VoidZero Inc. and Vite contributors, 2019-present | All four games | Yes (build script) |
 
-The MIT and ISC licenses require the copyright notice and the permission notice to travel with redistributed copies. Each game build writes the full license text of its engine to `dist/THIRD_PARTY_LICENSES.txt`. The minified bundles keep no license comments, so the notices in Phaser's source files do not reach the build.
+The MIT and ISC licenses require the copyright notice and the permission notice to travel with redistributed copies. Each game build writes the first-party MIT license and the full license text of its engine, Vite and applicable bundled dependencies to `dist/THIRD_PARTY_LICENSES.txt`. The minified bundles keep no license comments, so the notices in Phaser's source files do not reach the build.
 
-> [!WARNING]
-> `dist/THIRD_PARTY_LICENSES.txt` lists only the engine. The six components marked "No" have no notice in the shipped builds yet. Section 1.1 holds their notice texts. The fix belongs in the build scripts in `examples/*/package.json` or `scripts/copy-licenses.mjs`, which this audit did not edit. `docs/ORIGINALITY.md` section 4 tracks it.
+The earlier audit found missing notices. The current Phaser build scripts include eventemitter3, Vite and the bundled notices; the three.js builds include Vite. The release candidate adds the full first-party MIT license to generated notices and skill/Kit distributions. Verify fresh artifacts in CI.
 
 Playwright, Vitest, TypeScript, tsx, fast-check and Zod are not redistributed. They run only during development and testing. Vite runs at build time, and only its module preload polyfill reaches the bundles. The game builds contain no Zod code and no development bridge. The Phaser games contain no three.js code, and the three.js games contain no Phaser code.
 
