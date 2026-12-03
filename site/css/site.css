@@ -457,3 +457,110 @@ pre .p { color: var(--yellow); user-select: none; }
   .sheet { clip-path: none; border: 1px solid CanvasText; }
   .chip, .tag, .pill { border: 1px solid CanvasText; }
 }
+
+/* Kiroween 2026 theme, layered on the paper look above. Plum night, pumpkin and moon accents, a torn
+   "3.0" tag, a highlighter tagline and bone banners. Pumpkin-ink (#9A4A14) is for text on the card colour
+   (above 6:1). The brighter colours are for shapes, tags and large display type only. */
+:root {
+  --night: #2B1B3A;
+  --plum: #5A3A73;
+  --pumpkin: #E8772E;
+  --pumpkin-ink: #9A4A14;
+  --moon: #F6C744;
+  --bone: #FBF6EA;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(90, 58, 115, 0.2) 0, rgba(90, 58, 115, 0) 36%),
+    radial-gradient(circle at 100% 100%, rgba(90, 58, 115, 0.18) 0, rgba(90, 58, 115, 0) 40%),
+    radial-gradient(circle at 100% 0%, rgba(232, 119, 46, 0.12) 0, rgba(232, 119, 46, 0) 28%);
+}
+
+.hero { position: relative; overflow: hidden; }
+.hero .wrap { position: relative; z-index: 1; }
+
+.halloween { position: absolute; z-index: 0; pointer-events: none; margin: 0; }
+.halloween svg { width: 100%; height: auto; }
+.halloween.moon { top: 3%; left: clamp(-10px, 1vw, 16px); width: clamp(90px, 13vw, 160px); }
+.halloween.pumpkin { bottom: 4%; left: clamp(-6px, 0.6vw, 10px); width: clamp(80px, 11vw, 130px); }
+
+.hero h1 .ver {
+  display: inline-block;
+  margin-left: 0.14em;
+  padding: 0.04em 0.34em 0.08em;
+  font-family: var(--f-num);
+  font-size: 0.5em;
+  line-height: 1.1;
+  vertical-align: 0.68em;
+  color: var(--bone);
+  background: var(--pumpkin);
+  transform: rotate(-4deg);
+  clip-path: polygon(0 6%, 6% 0, 12% 6%, 20% 0, 28% 6%, 36% 0, 44% 6%, 52% 0, 60% 6%, 68% 0, 76% 6%, 84% 0, 92% 6%, 100% 0, 100% 94%, 92% 100%, 84% 94%, 76% 100%, 68% 94%, 60% 100%, 52% 94%, 44% 100%, 36% 94%, 28% 100%, 20% 94%, 12% 100%, 6% 94%, 0 100%);
+}
+
+.tagline {
+  display: inline-block;
+  margin: 18px auto 0;
+  padding: 0.3em 0.9em 0.42em;
+  font-family: var(--f-head);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  color: var(--ink);
+  background: linear-gradient(transparent 12%, var(--yellow) 12%, var(--yellow) 88%, transparent 88%);
+  transform: rotate(-1.2deg);
+}
+
+.kiroween-band {
+  background: var(--night);
+  color: var(--bone);
+  padding: 20px var(--gutter);
+  text-align: center;
+  border-top: 6px solid var(--pumpkin);
+}
+.kiroween-band p {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--f-num);
+  font-size: clamp(1rem, 2.4vw, 1.4rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.bone {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 12px;
+  border-radius: 8px;
+  background: var(--bone);
+}
+.bone::before, .bone::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bone);
+}
+.bone::before { left: -5px; }
+.bone::after { right: -5px; }
+
+@media (max-width: 640px) {
+  .halloween.pumpkin, .halloween.moon { display: none; }
+  .kiroween-band p { gap: 10px; }
+  .bone { width: 28px; }
+}
+
+.lab-hero { position: relative; overflow: hidden; }
+.lab-hero .wrap { position: relative; z-index: 1; }
+.lab-hero .halloween.moon { top: 2%; right: clamp(-16px, 2vw, 40px); left: auto; width: clamp(90px, 12vw, 150px); }

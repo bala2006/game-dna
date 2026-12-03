@@ -47,9 +47,33 @@
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
+    <div class="halloween moon" aria-hidden="true">
+      <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="100" r="92" fill="#F6C744"/>
+        <circle cx="132" cy="76" r="15" fill="#E9B83A" opacity=".55"/>
+        <circle cx="66" cy="134" r="10" fill="#E9B83A" opacity=".55"/>
+        <g fill="#2B1B3A">
+          <path d="M120 40 q6 -8 12 0 q6 -8 12 0 q-6 6 -12 1 q-6 5 -12 -1z"/>
+          <path d="M150 62 q5 -7 10 0 q5 -7 10 0 q-5 5 -10 1 q-5 4 -10 -1z"/>
+          <path d="M104 22 q4 -6 8 0 q4 -6 8 0 q-4 4 -8 1 q-4 3 -8 -1z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="halloween pumpkin" aria-hidden="true">
+      <svg viewBox="0 0 200 180" aria-hidden="true" focusable="false">
+        <rect x="92" y="10" width="16" height="32" rx="5" fill="#6B4A1F"/>
+        <path d="M100 40 C30 20 10 110 40 150 C65 175 135 175 160 150 C190 110 170 20 100 40Z" fill="#E8772E"/>
+        <path d="M100 44 C70 52 62 150 80 166" fill="none" stroke="#B8561A" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+        <path d="M100 44 C130 52 138 150 120 166" fill="none" stroke="#B8561A" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+        <path d="M58 88 L78 72 L94 90Z" fill="#2B1B3A"/>
+        <path d="M142 88 L122 72 L106 90Z" fill="#2B1B3A"/>
+        <path d="M60 116 Q100 160 140 116 Q100 134 60 116Z" fill="#2B1B3A"/>
+      </svg>
+    </div>
     <div class="wrap">
       <p class="kicker kicker--red">Kiroween 2026 · Skeleton Crew</p>
-      <h1 id="hero-title"><span class="w" style="--i:0">GameDNA</span> <span class="w" style="--i:1">gives</span> <span class="w" style="--i:2">Kiro</span> <span class="w" style="--i:3">the</span> <mark class="w" style="--i:4">instincts</mark> <span class="w" style="--i:5">of</span> <span class="w" style="--i:6">a</span> <span class="w" style="--i:7">game</span> <span class="w" style="--i:8">studio.</span></h1>
+      <h1 id="hero-title"><span class="w" style="--i:0">GameDNA</span><span class="ver" aria-label="version 3.0">3.0</span> <span class="w" style="--i:1">gives</span> <span class="w" style="--i:2">Kiro</span> <span class="w" style="--i:3">the</span> <mark class="w" style="--i:4">instincts</mark> <span class="w" style="--i:5">of</span> <span class="w" style="--i:6">a</span> <span class="w" style="--i:7">game</span> <span class="w" style="--i:8">studio.</span></h1>
+      <p class="tagline">A game studio's instincts for AI agents</p>
       <p class="lede">Kiro can write code, but making a game feel right takes years of studio experience. GameDNA packs that experience into Kiro: game know-how, tested game parts, and a director with a team of specialists. Kiro still writes all the code.</p>
       <div class="actions">
         <a class="btn" href="#video">
@@ -348,6 +372,10 @@ node scripts/install.mjs --host kiro --project ../my-game</code></pre>
   </section>
 
 </main>
+
+<section class="kiroween-band" aria-label="Kiroween 2026, Skeleton Crew">
+  <p><span class="bone" aria-hidden="true"></span>Kiroween 2026 · Skeleton Crew<span class="bone" aria-hidden="true"></span></p>
+</section>
 
 <footer class="footer on-dark">
   <div class="wrap">
