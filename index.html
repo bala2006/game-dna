@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameDNA: the instincts of a game studio, for Kiro</title>
-<meta name="description" content="GameDNA gives Kiro game know-how (25 skills), tested game parts (the GameDNA Kit, 24 modules) and a Director with nine specialist agents. Kiro still writes all the code.">
+<meta name="description" content="GameDNA gives Kiro game know-how (22 skills), tested game parts (32 modules in the GameDNA Kit) and a Director with eleven specialist agents. Kiro still writes all the code.">
 <link rel="canonical" href="https://bala2006.github.io/game-dna/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GameDNA">
@@ -72,26 +72,26 @@
       <div class="trio">
         <article class="paper tape tilt-l">
           <div class="sheet">
-            <span class="big big--red" aria-hidden="true">25</span>
+            <span class="big big--red" aria-hidden="true">22</span>
             <h3>Know-how</h3>
             <p>Game know-how that Kiro reads at the right moment, such as how a camera should follow a player or how a car should grip the road.</p>
-            <p class="tech">25 skills in <code>power/skills/</code>. Each owns one topic and loads engine detail only when a task needs it.</p>
+            <p class="tech">22 skill guides in <code>library/gamedna/skills/</code>, grouped in 12 categories. Each owns one topic and loads engine detail only when a task needs it.</p>
           </div>
         </article>
         <article class="paper tape tilt-r">
           <div class="sheet sheet--alt">
-            <span class="big" aria-hidden="true">24</span>
+            <span class="big" aria-hidden="true">32</span>
             <h3>Tested parts</h3>
             <p>Ready-made game parts that already have tests, so Kiro builds with them instead of writing them again from scratch.</p>
-            <p class="tech">The GameDNA Kit: 24 modules in <code>packages/kit</code>, from input and cameras to pathfinding and saves, with 241 unit tests.</p>
+            <p class="tech">The GameDNA Kit: 32 modules in <code>library/gamedna/modules</code>, from input and cameras to pathfinding and saves. Every module has a shared fixture file that the TypeScript runner reads, and the Python runner reads the ones it has ported.</p>
           </div>
         </article>
         <article class="paper tape tilt-l">
           <div class="sheet">
-            <span class="big big--red" aria-hidden="true">1 + 9</span>
+            <span class="big big--red" aria-hidden="true">1 + 11</span>
             <h3>A director and a team</h3>
             <p>A Director plans the game and hands each part to the right specialist: gameplay, world, visuals, controls, performance and more.</p>
-            <p class="tech">Kiro custom agents in <code>integration/kiro/agents/</code>. A scope check reports files written outside a specialist's area.</p>
+            <p class="tech">Twelve role definitions in <code>library/gamedna/agents/</code>, generated for Kiro, Codex and Claude Code. A scope check reports files written outside a specialist's area.</p>
           </div>
         </article>
       </div>
@@ -125,7 +125,7 @@
       <div class="section-head">
         <p class="kicker">The real-world test</p>
         <h2 id="test-title">Same request, two builds</h2>
-        <p class="lede">We wrote two game requests the way a person would ask for a game: a zombie survival game and a racer. Each request went unchanged to Kiro alone and to Kiro <mark>with GameDNA</mark>, one run each. The checks test problems players run into, and were written before any build existed.</p>
+        <p class="lede">We wrote two game requests the way a person would ask for a game: a zombie survival game and a racer. Each request went unchanged to Kiro alone and to Kiro <mark>with GameDNA</mark>, one run each. The checks test problems players run into, and were written before any build existed. These runs used GameDNA 2.0. The 3.0 library has not been run through them.</p>
       </div>
       <div class="boards" id="boards" aria-live="polite">
         <p class="muted" id="boards-loading">Loading the results…</p>
@@ -271,7 +271,7 @@
             <ul>
               <li><code>gamedna-2</code>: requirements in EARS phrasing, a design and 16 tasks. A task is checked only after the command named next to it passes.</li>
               <li><code>gamedna-mvp</code>: the 1.x plan, kept as history.</li>
-              <li>Each demo game has its own spec in <code>apps/&lt;game&gt;/.kiro/specs/</code>.</li>
+              <li>Each demo game has its own spec in <code>examples/&lt;game&gt;/.kiro/specs/</code>.</li>
             </ul>
             <a class="path" href="https://github.com/bala2006/game-dna/tree/main/.kiro/specs">.kiro/specs/</a>
           </div>
@@ -307,10 +307,10 @@
             <h3>Ten agents it ships</h3>
             <ul>
               <li>The Director plans the work, writes the shared Game Contracts and delegates.</li>
-              <li>Nine specialists: gameplay, simulation, world, visual, motion, interaction, experience, performance and quality.</li>
+              <li>Eleven specialists: gameplay, simulation, world, graphics, animation, interaction, experience, audio, performance and quality, plus a producer.</li>
               <li>Each specialist's file names only the skills for its area.</li>
             </ul>
-            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/integration/kiro/agents">integration/kiro/agents/</a>
+            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/library/gamedna/agents">library/gamedna/agents/</a>
           </div>
         </article>
       </div>
@@ -333,16 +333,17 @@
 <pre id="install-code"><code><span class="c"># get GameDNA</span>
 git clone https://github.com/bala2006/game-dna.git
 cd game-dna
-<span class="c"># preview the changes, then install</span>
-npm run install:kiro -- --target ../my-game --dry-run
-npm run install:kiro -- --target ../my-game</code></pre>
+<span class="c"># preview the changes, then install for Kiro (use codex, claude-code or generic for other hosts)</span>
+node scripts/install.mjs --host kiro --project ../my-game --dry-run
+node scripts/install.mjs --host kiro --project ../my-game</code></pre>
         </div>
       </div>
       <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
       <div class="install-notes">
-        <p><strong>What it adds.</strong> The 25 skills, the Director and nine specialists, and one always-on steering file, all in <code>.kiro/</code>. Add <code>--kit</code> to copy the Kit source into <code>src/kit/</code>.</p>
+        <p><strong>What it adds.</strong> The 22 skills, the Director and eleven specialists, written in the format each host reads. For Kiro that is custom agents in <code>.kiro/agents/</code>. Add <code>--kit</code> to copy the Kit source into <code>src/kit/</code>.</p>
         <p><strong>Safe to try.</strong> <code>--dry-run</code> writes nothing. The installer never overwrites a file it did not install, and <code>--uninstall</code> removes only the files you did not edit.</p>
-        <p><strong>More.</strong> Every flag and the Kiro setup are in the <a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALL.md">install guide</a>.</p>
+        <p><strong>Checked for 3.0.</strong> On Linux in the build sandbox: the 506 TypeScript tests, the shared fixtures for all 32 modules, the Python port's checks for three modules, and the installer tests. <strong>Not checked yet:</strong> live Kiro, Codex and Claude Code sessions, Unity, Godot and Unreal builds, Windows and macOS, and new evaluation runs.</p>
+        <p><strong>More.</strong> Every flag and the Kiro setup are in the <a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">install guide</a>.</p>
       </div>
     </div>
   </section>
@@ -356,7 +357,7 @@ npm run install:kiro -- --target ../my-game</code></pre>
     </div>
     <ul class="footer-links">
       <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
-      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALL.md">Install guide</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">Install guide</a></li>
       <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
       <li><a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">Real-world test</a></li>
       <li><a href="lab.html">Lab</a></li>
