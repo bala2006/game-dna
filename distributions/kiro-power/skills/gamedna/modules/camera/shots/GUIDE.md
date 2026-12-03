@@ -1,7 +1,7 @@
 # Module: kit/shots
 
 ## What it does
-Camera pose math for five shots: first-person, third-person, chase, orbit and top-down. `shotPose(kind, target, heading, options)` returns the camera position and the point it looks at. `approach` smooths a value toward a target independently of frame rate. `pullInForOcclusion` brings the camera in to just short of an obstruction that a sight test found. `clampPitch` keeps the pitch within its limits.
+Camera pose math for five shots: first-person, third-person, chase, orbit and top-down. `shotPose(kind, target, heading, options)` returns the camera position and the point it looks at. `approach` smooths a value toward a target independently of frame rate. `pullInForOcclusion` leaves a clear view alone and brings the camera in to just short of an obstruction that a sight test found. The margin is a fraction of the segment, not a distance. `clampPitch` keeps the pitch within its limits.
 
 ## When to use
 - Choosing where the camera goes in a three.js, Unity, Godot or Unreal game when the camera logic must be testable without a renderer.
@@ -12,7 +12,7 @@ Camera pose math for five shots: first-person, third-person, chase, orbit and to
 - A 2D game. Use the engine's 2D camera.
 
 ## Public interface
-`shotPose(kind, target, heading, { distance, height, yaw, pitch, minPitch, maxPitch })`. `approach(current, target, dt, tau)`. `pullInForOcclusion(target, desired, clearFraction, margin)`. `clampPitch(pitch, min, max)`. Shot kinds are the strings `first-person`, `third-person`, `chase`, `orbit` and `top-down`.
+`shotPose(kind, target, heading, { distance, height, yaw, pitch, minPitch, maxPitch })`. `approach(current, target, dt, tau)`. `pullInForOcclusion(target, desired, clearFraction, marginFraction)`. `clampPitch(pitch, min, max)`. Shot kinds are the strings `first-person`, `third-person`, `chase`, `orbit` and `top-down`.
 
 ## Algorithm and invariants
 - Y is up. The forward direction on the ground is (sin yaw, cos yaw) in (x, z).

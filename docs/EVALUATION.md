@@ -96,7 +96,7 @@ What has been run, with the file that holds each result:
 
 - Activation dataset: 33 cases checked by `evaluations/activation/check-dataset.mjs` (19 expect activation, 14 expect no activation). No host has been run, so there are no activation results.
 - Context size: `evaluations/context-efficiency/results/estimate-2026-12-03.json` records estimates of knowledge text per arm, from characters divided by four. These are not host token counts. See `docs/CONTEXT-EFFICIENCY.md`.
-- Portability: `evaluations/portability/results/python-fixtures.json` records 17 of 17 fixture cases passing in Python 3.11 for `kit/health`, `kit/voices` and `kit/shots`.
+- Portability: `evaluations/portability/results/python-fixtures.json` records 22 of 22 fixture cases passing in Python 3.11 for `kit/health`, `kit/voices` and `kit/shots`.
 - Skill selection: the 2.0 dataset still checks with 495 cases under the 3.0 aliases. No new selection run was made.
 
 Not run: live activation in Kiro, Codex or Claude Code; delegation runs; the four-arm context comparison with real usage reports; quality comparisons on games; native Unity, Godot and Unreal builds.

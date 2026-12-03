@@ -2,26 +2,26 @@
   "runtime": "python 3.11.15",
   "modules": {
     "kit/voices": {
-      "passed": 3,
+      "passed": 4,
       "failed": 0,
       "skipped": 0,
       "failures": []
     },
     "kit/shots": {
-      "passed": 8,
+      "passed": 11,
       "failed": 0,
       "skipped": 0,
       "failures": []
     },
     "kit/health": {
-      "passed": 6,
+      "passed": 7,
       "failed": 0,
       "skipped": 0,
       "failures": []
     }
   },
   "totals": {
-    "passed": 17,
+    "passed": 22,
     "failed": 0,
     "skipped": 0
   }

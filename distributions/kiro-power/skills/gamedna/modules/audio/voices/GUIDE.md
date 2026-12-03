@@ -9,7 +9,7 @@ A voice limiter for sound playback. `createVoices({ limit, perKeyLimit })` decid
 
 ## When not to use
 - Mixing, volume, panning or effects routing. Those belong to the engine's audio system.
-- Music that must not stop. Give it the highest priority and keep it out of the per-key limit.
+- Music that must not stop. Give it the highest priority. Keep it under its own key, so the per-key cap does not count it against sound effects.
 
 ## Public interface
 `createVoices({ limit, perKeyLimit })` returns `play(key, priority)`, `stop(id)`, `active()` (oldest first), and the readonly `count` and `limit`. `play` returns `{ accepted, handle, stolen }`.

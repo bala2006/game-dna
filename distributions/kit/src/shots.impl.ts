@@ -94,13 +94,15 @@ export function approach(current: number, target: number, dt: number, tau: numbe
 
 /**
  * Pulls a camera toward its target when the view is blocked. `clearFraction` is the share of the
- * segment from target to desired position that a sight test found unobstructed, in [0, 1]. The
- * camera stops `margin` short of the obstruction, so it does not sit on the surface.
+ * segment from target to desired position that a sight test found unobstructed, in [0, 1]. A clear
+ * view (1) keeps the desired position. A blocked view stops `marginFraction` of the segment short of
+ * the obstruction, so the camera does not sit on the surface. The margin is a fraction of the
+ * segment, not a distance in meters.
  */
-export function pullInForOcclusion(target: Vec3, desired: Vec3, clearFraction: number, margin = 0.05): Vec3 {
+export function pullInForOcclusion(target: Vec3, desired: Vec3, clearFraction: number, marginFraction = 0.05): Vec3 {
   requireFinite(clearFraction, 'clearFraction');
-  requireFinite(margin, 'margin');
-  const f = Math.min(1, Math.max(0, clearFraction - Math.max(0, margin)));
+  requireFinite(marginFraction, 'marginFraction');
+  const f = clearFraction >= 1 ? 1 : Math.min(1, Math.max(0, clearFraction - Math.max(0, marginFraction)));
   return [
     target[0] + (desired[0] - target[0]) * f,
     target[1] + (desired[1] - target[1]) * f,

@@ -23,7 +23,8 @@ describe('language-neutral fixtures', () => {
       const result = await runFixtureFile(file);
       expect(result.failures, JSON.stringify(result.failures, null, 2)).toEqual([]);
       expect(result.passed).toBeGreaterThan(0);
-      expect(JSON.parse(readFileSync(file, 'utf8')).cases.length).toBe(result.passed + result.skipped);
+      expect(result.skipped, 'skipped cases are not passes').toBe(0);
+      expect(JSON.parse(readFileSync(file, 'utf8')).cases.length).toBe(result.passed);
     });
   }
 });

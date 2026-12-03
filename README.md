@@ -172,7 +172,7 @@ GameDNA is designed to activate for requests like these, read the contract, run 
 Verified in this repository:
 
 - 477 unit and integration tests pass, including the installer in temporary folders for every host layout and the flattened Kit compiled on its own.
-- 17 of 17 shared fixture cases pass in Python (`evaluations/portability/python/`).
+- 22 of 22 shared fixture cases pass in Python (`evaluations/portability/python/`).
 - The activation dataset is well formed (33 cases). Its checker runs no host.
 - The documentation link check passes, and the catalog is generated from the registry.
 - Typecheck passes.

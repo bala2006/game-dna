@@ -25,7 +25,7 @@ Reading key:
 
 | Platform | Node | Installer and unit tests | Browser tests | Status |
 |---|---|---|---|---|
-| Linux | 22.23.4 in this repository | Passed (477 unit, 26 installer) | Passed (8 tests, Chromium) | Verified here |
+| Linux | 22.23.4 in this repository | Passed (477 unit tests in total; 26 of them in the installer file) | Passed (8 tests, Chromium) | Verified here |
 | Linux | 24 | Configured in `.github/workflows/ci.yml` | Not run here | 🚧 Runs in CI on the pull request |
 | Windows | Not run | Not run | Not run | 🚧 The installer uses platform-independent path handling and has a test for backslash paths, but no Windows run exists |
 | macOS | Not run | Not run | Not run | 🚧 No macOS run exists |
@@ -45,8 +45,8 @@ Reading key:
 
 | Language | Modules covered | Evidence |
 |---|---|---|
-| TypeScript | All 27 modules | Colocated and integration tests, and fixtures |
-| Python 3.11 | `kit/health`, `kit/voices`, `kit/shots` | `evaluations/portability/results/python-fixtures.json`: 17 of 17 fixture cases pass |
+| TypeScript | All 27 modules | Colocated and integration tests. Three modules also have shared fixtures. |
+| Python 3.11 | `kit/health`, `kit/voices`, `kit/shots` | `evaluations/portability/results/python-fixtures.json`: 22 of 22 fixture cases pass |
 | C#, GDScript, C++ | None | 🚧 No port exists. `dotnet` is installed here, but no C# port has been written or run. |
 
 ## <span style="color:#B84D73">🚧 5. What this matrix does not establish</span>

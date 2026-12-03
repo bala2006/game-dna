@@ -88,6 +88,8 @@ class Voices:
     def __post_init__(self) -> None:
         if not (isinstance(self.limit, int) and self.limit >= 1):
             raise ValueError("limit must be an integer of at least 1")
+        if self.per_key_limit != math.inf and not (isinstance(self.per_key_limit, int) and self.per_key_limit >= 1):
+            raise ValueError("perKeyLimit must be an integer of at least 1")
 
     @property
     def count(self) -> int:
@@ -114,6 +116,13 @@ class Voices:
         self._next_id += 1
         self._voices.append(h)
         return {"accepted": True, "handle": h, "stolen": victim}
+
+    def stop(self, voice_id: int) -> bool:
+        for i, v in enumerate(self._voices):
+            if v.id == voice_id:
+                del self._voices[i]
+                return True
+        return False
 
     def active(self) -> list:
         return sorted(self._voices, key=lambda v: v.id)
@@ -171,8 +180,13 @@ def approach(current: float, target: float, dt: float, tau: float) -> float:
     return current + (target - current) * (1 - math.exp(-dt / tau))
 
 
-def pull_in_for_occlusion(target: list, desired: list, clear_fraction: float, margin: float = 0.05) -> list:
-    f = min(1.0, max(0.0, clear_fraction - max(0.0, margin)))
+def pull_in_for_occlusion(target: list, desired: list, clear_fraction: float, margin_fraction: float = 0.05) -> list:
+    if not math.isfinite(clear_fraction):
+        raise ValueError("clearFraction must be a finite number")
+    if not math.isfinite(margin_fraction):
+        raise ValueError("marginFraction must be a finite number")
+    # A clear view (1) keeps the desired position; a blocked view stops margin_fraction short.
+    f = 1.0 if clear_fraction >= 1 else min(1.0, max(0.0, clear_fraction - max(0.0, margin_fraction)))
     return [target[i] + (desired[i] - target[i]) * f for i in range(3)]
 
 

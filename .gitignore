@@ -8,3 +8,7 @@ coverage/
 .env.*
 
 .scratch/
+
+# Python bytecode
+__pycache__/
+*.pyc

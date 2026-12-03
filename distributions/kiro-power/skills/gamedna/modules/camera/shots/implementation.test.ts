@@ -60,7 +60,8 @@ describe('smoothing and occlusion', () => {
   it('pulls the camera in to just short of an obstruction', () => {
     const p = pullInForOcclusion([0, 0, 0], [0, 0, 10], 0.5, 0.05);
     expect(p[2]).toBeCloseTo(4.5, 9);
-    expect(pullInForOcclusion([0, 0, 0], [0, 0, 10], 1)).toEqual([0, 0, 9.5]);
+    expect(pullInForOcclusion([0, 0, 0], [0, 0, 10], 1)).toEqual([0, 0, 10]); // a clear view is not pulled in
+    expect(pullInForOcclusion([0, 0, 0], [0, 0, 10], 0.99)[2]).toBeCloseTo(9.4, 9);
     expect(pullInForOcclusion([0, 0, 0], [0, 0, 10], 0.01, 0.05)).toEqual([0, 0, 0]);
   });
 });

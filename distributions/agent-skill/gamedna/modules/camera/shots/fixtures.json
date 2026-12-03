@@ -2,13 +2,294 @@
   "module": "kit/shots",
   "tolerance": 1e-9,
   "cases": [
-    { "id": "first-person-eye-height", "call": "shotPose", "args": ["first-person", [0, 0, 0], 0, { "distance": 4, "height": 1.6, "yaw": 0, "pitch": 0, "minPitch": -1, "maxPitch": 1 }], "expect": { "position": [0, 1.6, 0], "lookAt": [0, 1.6, 1] } },
-    { "id": "third-person-behind-heading", "call": "shotPose", "args": ["third-person", [0, 0, 0], 0, { "distance": 4, "height": 1.6, "yaw": 0, "pitch": 0, "minPitch": -1, "maxPitch": 1 }], "expect": { "position": [0, 1.6, -4], "lookAt": [0, 1.6, 0] } },
-    { "id": "orbit-absolute-yaw", "call": "shotPose", "args": ["orbit", [0, 0, 0], 2.5, { "distance": 4, "height": 0, "yaw": 1.5707963267948966, "pitch": 0, "minPitch": -1, "maxPitch": 1 }], "expect": { "position": [-4, 0, 0], "lookAt": [0, 0, 0] } },
-    { "id": "top-down-above-target", "call": "shotPose", "args": ["top-down", [3, 0, -2], 0.7, { "distance": 12, "height": 1.6, "yaw": 0, "pitch": 0, "minPitch": -1, "maxPitch": 1 }], "expect": { "position": [3, 12, -2], "lookAt": [3, 0, -2] } },
-    { "id": "approach-time-constant", "call": "approach", "args": [0, 1, 1, 1], "expect": 0.6321205588285577 },
-    { "id": "approach-snaps-at-zero-tau", "call": "approach", "args": [0, 5, 0.1, 0], "expect": 5 },
-    { "id": "occlusion-half-clear", "call": "pullInForOcclusion", "args": [[0, 0, 0], [0, 0, 10], 0.5, 0.05], "expect": [0, 0, 4.5] },
-    { "id": "occlusion-blocked-at-target", "call": "pullInForOcclusion", "args": [[0, 0, 0], [0, 0, 10], 0.01, 0.05], "expect": [0, 0, 0] }
+    {
+      "id": "first-person-eye-height",
+      "call": "shotPose",
+      "args": [
+        "first-person",
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        {
+          "distance": 4,
+          "height": 1.6,
+          "yaw": 0,
+          "pitch": 0,
+          "minPitch": -1,
+          "maxPitch": 1
+        }
+      ],
+      "expect": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "lookAt": [
+          0,
+          1.6,
+          1
+        ]
+      }
+    },
+    {
+      "id": "third-person-behind-heading",
+      "call": "shotPose",
+      "args": [
+        "third-person",
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        {
+          "distance": 4,
+          "height": 1.6,
+          "yaw": 0,
+          "pitch": 0,
+          "minPitch": -1,
+          "maxPitch": 1
+        }
+      ],
+      "expect": {
+        "position": [
+          0,
+          1.6,
+          -4
+        ],
+        "lookAt": [
+          0,
+          1.6,
+          0
+        ]
+      }
+    },
+    {
+      "id": "orbit-absolute-yaw",
+      "call": "shotPose",
+      "args": [
+        "orbit",
+        [
+          0,
+          0,
+          0
+        ],
+        2.5,
+        {
+          "distance": 4,
+          "height": 0,
+          "yaw": 1.5707963267948966,
+          "pitch": 0,
+          "minPitch": -1,
+          "maxPitch": 1
+        }
+      ],
+      "expect": {
+        "position": [
+          -4,
+          0,
+          0
+        ],
+        "lookAt": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "top-down-above-target",
+      "call": "shotPose",
+      "args": [
+        "top-down",
+        [
+          3,
+          0,
+          -2
+        ],
+        0.7,
+        {
+          "distance": 12,
+          "height": 1.6,
+          "yaw": 0,
+          "pitch": 0,
+          "minPitch": -1,
+          "maxPitch": 1
+        }
+      ],
+      "expect": {
+        "position": [
+          3,
+          12,
+          -2
+        ],
+        "lookAt": [
+          3,
+          0,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "approach-time-constant",
+      "call": "approach",
+      "args": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "expect": 0.6321205588285577
+    },
+    {
+      "id": "approach-snaps-at-zero-tau",
+      "call": "approach",
+      "args": [
+        0,
+        5,
+        0.1,
+        0
+      ],
+      "expect": 5
+    },
+    {
+      "id": "occlusion-half-clear",
+      "call": "pullInForOcclusion",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ],
+        0.5,
+        0.05
+      ],
+      "expect": [
+        0,
+        0,
+        4.5
+      ]
+    },
+    {
+      "id": "occlusion-blocked-at-target",
+      "call": "pullInForOcclusion",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ],
+        0.01,
+        0.05
+      ],
+      "expect": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "third-person-uses-heading-plus-yaw",
+      "call": "shotPose",
+      "args": [
+        "third-person",
+        [
+          0,
+          0,
+          0
+        ],
+        1,
+        {
+          "distance": 4,
+          "height": 1.6,
+          "yaw": 0.5,
+          "pitch": 0,
+          "minPitch": -1,
+          "maxPitch": 1
+        }
+      ],
+      "expect": {
+        "position": [
+          -3.98997994641622,
+          1.6,
+          -0.282948806670812
+        ],
+        "lookAt": [
+          0,
+          1.6,
+          0
+        ]
+      }
+    },
+    {
+      "id": "chase-ignores-look-yaw",
+      "call": "shotPose",
+      "args": [
+        "chase",
+        [
+          0,
+          0,
+          0
+        ],
+        1,
+        {
+          "distance": 4,
+          "height": 1.6,
+          "yaw": 0.5,
+          "pitch": 0,
+          "minPitch": -1,
+          "maxPitch": 1
+        }
+      ],
+      "expect": {
+        "position": [
+          -3.36588393923159,
+          1.6,
+          -2.16120922347256
+        ],
+        "lookAt": [
+          0,
+          1.6,
+          0
+        ]
+      }
+    },
+    {
+      "id": "occlusion-clear-view-unchanged",
+      "call": "pullInForOcclusion",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ],
+        1,
+        0.05
+      ],
+      "expect": [
+        0,
+        0,
+        10
+      ]
+    }
   ]
 }
