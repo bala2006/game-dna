@@ -128,19 +128,30 @@ jobs:
   e2e:
     name: Browser end-to-end (${{ matrix.suite }}, Chromium)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
         include:
           - suite: Phaser games
             test: tests/e2e/phaser-games.e2e.test.ts
+            filter: '.*'
             build: npm run build -w gravity-shift && npm run build -w neon-survivor
-          - suite: Ridgeline Racer
+          - suite: Racer keyboard and camera
             test: tests/e2e/ridgeline-racer.e2e.test.ts
+            filter: 'drives with keyboard, mouse look and gamepad, and cycles four camera views$'
+            build: npm run build -w ridgeline-racer
+          - suite: Racer touch controls
+            test: tests/e2e/ridgeline-racer.e2e.test.ts
+            filter: 'drives with touch pedals and stick, and its touch layout fits three phone sizes$'
+            build: npm run build -w ridgeline-racer
+          - suite: Racer automatic driver
+            test: tests/e2e/ridgeline-racer.e2e.test.ts
+            filter: 'lets the automatic driver hold the road at speed$'
             build: npm run build -w ridgeline-racer
           - suite: Trail Walk
             test: tests/e2e/trail-walk.e2e.test.ts
+            filter: '.*'
             build: npm run build -w trail-walk
     steps:
       - uses: actions/checkout@v7
@@ -167,4 +178,7 @@ jobs:
       - name: Build only games used by this shard
         run: ${{ matrix.build }}
       - name: End-to-end tests
-        run: npx vitest --run --config vitest.e2e.config.ts ${{ matrix.test }} --reporter=default --reporter=github-actions
+        env:
+          TEST_FILE: ${{ matrix.test }}
+          TEST_FILTER: ${{ matrix.filter }}
+        run: npx vitest --run --config vitest.e2e.config.ts "$TEST_FILE" --testNamePattern "$TEST_FILTER" --reporter=default --reporter=github-actions
