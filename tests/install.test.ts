@@ -295,3 +295,15 @@ describe('installed content', () => {
     expect(r.err).toMatch(/source repository/);
   });
 });
+
+describe('host detection', () => {
+  it('reports host folders that exist, and writes nothing', () => {
+    const home = fresh('detect-home');
+    mkdirSync(path.join(home, '.claude'), { recursive: true });
+    const r = run(['--detect'], home);
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('claude-code: found ~/.claude');
+    expect(r.out).toContain('kiro: no folders found');
+    expect(existsSync(path.join(home, '.kiro'))).toBe(false);
+  });
+});

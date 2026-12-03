@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/health",
+  "category": "combat",
+  "description": "Hit points with invulnerability frames, healing and death, and the armor and resistance formula that sets the damage a hit deals. Pure; time is counted in ticks.",
+  "version": "1.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/health"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "implementation.test.ts"
+    ],
+    "integrationTests": []
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

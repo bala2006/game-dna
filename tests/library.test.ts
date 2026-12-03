@@ -83,16 +83,17 @@ describe('module packaging', () => {
     const f = facadeFor('kit/random', 'math/random');
     expect(f.file).toBe('packages/kit/src/random.ts');
     expect(f.text).toContain("export * from '../../../library/gamedna/modules/math/random/implementation.js';");
-    expect(buildFacades(repo).size).toBe(24);
+    expect(buildFacades(repo).size).toBe(27);
   });
 
   it('flattens the Kit so each import is a sibling file or three', () => {
     const flat = kitFlat(repo) as Map<string, string>;
-    expect(flat.size).toBe(24);
+    // One facade per module, plus an implementation file and any adapter files.
+    expect([...flat.keys()].filter((k) => !k.includes('.') || /^[a-z]+\.ts$/.test(k)).length).toBe(27);
     for (const [name, text] of flat) {
       for (const m of text.matchAll(/from '([^']+)'/g)) {
         const spec = m[1] ?? '';
-        expect(spec === 'three' || spec.startsWith('three/') || /^\.\/[a-z]+\.js$/.test(spec), `${name} imports ${spec}`).toBe(true);
+        expect(spec === 'three' || spec.startsWith('three/') || /^\.\/[a-z]+(\.[a-z]+)?\.js$/.test(spec), `${name} imports ${spec}`).toBe(true);
       }
     }
   });

@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -92,4 +95,21 @@ describe('registry paths in the distribution', () => {
       for (const t of m.integrationTests ?? []) expect(t.startsWith('packages/')).toBe(true);
     }
   });
+});
+
+describe('flattened Kit copy', () => {
+  it('typechecks on its own, as a game would copy it into src/kit', () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'gamedna-flat-'));
+    try {
+      writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify({
+        extends: path.join(repo, 'tsconfig.json'),
+        compilerOptions: { noEmit: true, types: [] },
+        include: [path.join(repo, 'distributions/kit/src/**/*.ts')],
+      }));
+      const r = spawnSync(process.execPath, [path.join(repo, 'node_modules/typescript/bin/tsc'), '-p', path.join(dir, 'tsconfig.json')], { encoding: 'utf8' });
+      expect(r.status, `${r.stdout}${r.stderr}`).toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 120_000);
 });

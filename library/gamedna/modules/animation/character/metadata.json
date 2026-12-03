@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/module.schema.json",
   "id": "kit/character",
   "category": "animation",
-  "description": "Humanoid proportions, gait phase and pose logic, plus a three.js humanoid rig.",
+  "description": "Humanoid proportions, gait phase and pose math in implementation.ts (portable). The three.js rig, pose application and first-person hiding live in rig.ts.",
   "version": "2.0.0",
   "language": "typescript",
   "referenceLanguage": "typescript",
@@ -15,6 +15,7 @@
     "kit/random"
   ],
   "engines": [
+    "portable",
     "three@0.170.0"
   ],
   "runtime": "three.js",
@@ -26,5 +27,8 @@
     ]
   },
   "fixtures": null,
-  "license": "MIT"
+  "license": "MIT",
+  "adapters": [
+    "rig.ts"
+  ]
 }

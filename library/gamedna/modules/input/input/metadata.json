@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/module.schema.json",
   "id": "kit/input",
   "category": "input",
-  "description": "Maps keyboard, mouse, gamepad and touch to semantic actions, with bindings, dead zones and touch layouts.",
+  "description": "Maps keyboard, mouse, gamepad and touch to semantic actions, with bindings, dead zones and touch layouts. Pure resolution is in implementation.ts; browser listeners and the DOM touch layout live in device.ts.",
   "version": "2.0.0",
   "language": "typescript",
   "referenceLanguage": "typescript",
@@ -25,5 +25,8 @@
     ]
   },
   "fixtures": null,
-  "license": "MIT"
+  "license": "MIT",
+  "adapters": [
+    "device.ts"
+  ]
 }

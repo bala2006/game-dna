@@ -233,6 +233,11 @@ export function validateLibrary(root = ROOT) {
       if (!existsSync(path.join(dir, need))) add(dir, 'module', `missing ${need}`);
     }
     if (!existsSync(path.join(dir, 'metadata.json'))) continue;
+    // A pure implementation may not import three.js; only a module whose runtime is three.js may.
+    const implText = existsSync(path.join(dir, 'implementation.ts')) ? readFileSync(path.join(dir, 'implementation.ts'), 'utf8') : '';
+    if (/from 'three/.test(implText) && (() => { try { return JSON.parse(readFileSync(path.join(dir, 'metadata.json'), 'utf8')).runtime !== 'three.js'; } catch { return false; } })()) {
+      add(path.join(dir, 'implementation.ts'), 'module', 'implementation imports three.js, but the module runtime is not three.js');
+    }
     let meta;
     try { meta = JSON.parse(readFileSync(path.join(dir, 'metadata.json'), 'utf8')); } catch (err) { add(dir, 'module', `metadata.json does not parse: ${err.message}`); continue; }
     const mfile = path.join(dir, 'metadata.json');
@@ -247,6 +252,10 @@ export function validateLibrary(root = ROOT) {
     for (const t of meta.verification?.tests ?? []) if (!existsSync(path.join(dir, t))) add(mfile, 'module', `test "${t}" does not exist in the module folder`);
     for (const t of meta.verification?.integrationTests ?? []) if (!existsSync(path.join(root, t))) add(mfile, 'module', `integration test "${t}" does not exist`);
     if (meta.exports?.length !== 1) add(mfile, 'module', 'a module must declare exactly one export, which names its facade');
+    for (const a of meta.adapters ?? []) {
+      if (a === 'implementation.ts' || !/^[a-z-]+\.ts$/.test(a)) add(mfile, 'module', `adapter "${a}" must be a file name such as browser.ts`);
+      else if (!existsSync(path.join(dir, a))) add(mfile, 'module', `adapter "${a}" does not exist`);
+    }
     if (meta.verification?.status === 'unit-tested' && (meta.verification.tests ?? []).length + (meta.verification.integrationTests ?? []).length === 0) add(mfile, 'module', 'unit-tested needs at least one test file');
     if (meta.engines?.includes('three@0.170.0') === false && meta.runtime === 'three.js') add(mfile, 'module', 'a three.js module must declare three@0.170.0');
     const guide = path.join(dir, 'SKILL.md');

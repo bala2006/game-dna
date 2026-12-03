@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 import * as core from '@gamedna/core/prng';
 import { FixedStepClock as StarterClock } from '@gamedna/starter';
 import { VIEW_PRESETS, createCameraRig } from '../../../library/gamedna/modules/camera/camera/implementation.js';
-import { BODY_RATIOS, PROPORTION_STYLES, advanceGait, animateHumanoid, applyPose, buildHumanoid, gaitPose, gaitStride, humanoidLayout, type ProportionStyle } from '../../../library/gamedna/modules/animation/character/implementation.js';
+import { BODY_RATIOS, PROPORTION_STYLES, advanceGait, gaitPose, gaitStride, humanoidLayout, type ProportionStyle } from '../../../library/gamedna/modules/animation/character/implementation.js';
+import { animateHumanoid, applyPose, buildHumanoid } from '../../../library/gamedna/modules/animation/character/rig.js';
 import { BINDINGS, TOUCH_LAYOUTS, auditTouchLayout, createRawState, promptLabel, radialDeadzone, resolveFrame, resolveLook, touchLayoutRects } from '../../../library/gamedna/modules/input/input/implementation.js';
 import { FixedStepClock } from '../../../library/gamedna/modules/core/loop/implementation.js';
 import { createNoise, createRng, deriveSeed } from '../../../library/gamedna/modules/math/random/implementation.js';
@@ -16,8 +17,8 @@ import { createHeightField, createPathIndex, heightfieldGeometry, pathFrames, ri
 describe('random', () => {
   it('imports only other modules and three, so a flattened copy can ship it verbatim', () => {
     const modules = path.join(import.meta.dirname, '../../../library/gamedna/modules');
-    const files = readdirSync(modules, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('implementation.ts'));
-    expect(files.length).toBe(24);
+    const files = readdirSync(modules, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
+    expect(files.length).toBeGreaterThanOrEqual(24);
     for (const rel of files) {
       const file = path.join(modules, rel);
       for (const m of readFileSync(file, 'utf8').matchAll(/(?:from|import)\s*'([^']+)'/g)) {

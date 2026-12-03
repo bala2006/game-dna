@@ -27,6 +27,7 @@
         "integrationTests": { "type": "array", "items": { "type": "string" }, "description": "Repository test files that use several modules. Not shipped in distributions." }
       }
     },
+    "adapters": { "type": "array", "items": { "type": "string", "pattern": "^[a-z-]+\\.ts$" }, "description": "Engine or browser adapter files in the module folder, re-exported with the implementation." },
     "fixtures": { "type": ["string", "null"] },
     "license": { "const": "MIT" }
   },

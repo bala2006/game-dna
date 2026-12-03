@@ -134,6 +134,7 @@ export function buildRegistry(root = ROOT) {
       engines: [...meta.engines],
       dependencies: [...meta.dependencies],
       implementation: `modules/${folder}/implementation.ts`,
+      adapters: (meta.adapters ?? []).map((x) => `modules/${folder}/${x}`),
       guide: `modules/${folder}/SKILL.md`,
       tests: meta.verification.tests.map((t) => `modules/${folder}/${t}`),
       integrationTests: [...meta.verification.integrationTests],

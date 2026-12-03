@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { onFirstGesture } from './implementation.js';
+import { onFirstGesture } from './browser.js';
 
 /** Stands in for `window`: records listeners per event type and runs them on `dispatch`. */
 function fakeTarget() {

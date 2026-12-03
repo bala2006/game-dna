@@ -13,6 +13,7 @@
         "kit/random"
       ],
       "implementation": "modules/ai/behavior/implementation.ts",
+      "adapters": [],
       "guide": "modules/ai/behavior/GUIDE.md",
       "tests": [
         "modules/ai/behavior/implementation.test.ts"
@@ -38,6 +39,7 @@
         "kit/contracts"
       ],
       "implementation": "modules/core/budget/implementation.ts",
+      "adapters": [],
       "guide": "modules/core/budget/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -63,6 +65,7 @@
         "kit/random"
       ],
       "implementation": "modules/camera/camera/implementation.ts",
+      "adapters": [],
       "guide": "modules/camera/camera/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -79,10 +82,11 @@
     {
       "id": "kit/character",
       "category": "animation",
-      "description": "Humanoid proportions, gait phase and pose logic, plus a three.js humanoid rig.",
+      "description": "Humanoid proportions, gait phase and pose math in implementation.ts (portable). The three.js rig, pose application and first-person hiding live in rig.ts.",
       "status": "unit-tested",
       "runtime": "three.js",
       "engines": [
+        "portable",
         "three@0.170.0"
       ],
       "dependencies": [
@@ -90,6 +94,9 @@
         "kit/random"
       ],
       "implementation": "modules/animation/character/implementation.ts",
+      "adapters": [
+        "modules/animation/character/rig.ts"
+      ],
       "guide": "modules/animation/character/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -117,6 +124,7 @@
         "kit/random"
       ],
       "implementation": "modules/physics/collision/implementation.ts",
+      "adapters": [],
       "guide": "modules/physics/collision/GUIDE.md",
       "tests": [
         "modules/physics/collision/implementation.test.ts"
@@ -145,6 +153,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/core/contracts/implementation.ts",
+      "adapters": [],
       "guide": "modules/core/contracts/GUIDE.md",
       "tests": [
         "modules/core/contracts/implementation.test.ts"
@@ -186,6 +195,7 @@
         "kit/random"
       ],
       "implementation": "modules/character/controller/implementation.ts",
+      "adapters": [],
       "guide": "modules/character/controller/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -211,6 +221,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/core/dispose/implementation.ts",
+      "adapters": [],
       "guide": "modules/core/dispose/GUIDE.md",
       "tests": [
         "modules/core/dispose/implementation.test.ts"
@@ -236,6 +247,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/core/events/implementation.ts",
+      "adapters": [],
       "guide": "modules/core/events/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -265,6 +277,7 @@
         "kit/random"
       ],
       "implementation": "modules/feedback/feedback/implementation.ts",
+      "adapters": [],
       "guide": "modules/feedback/feedback/GUIDE.md",
       "tests": [
         "modules/feedback/feedback/implementation.test.ts"
@@ -288,6 +301,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/ai/fsm/implementation.ts",
+      "adapters": [],
       "guide": "modules/ai/fsm/GUIDE.md",
       "tests": [
         "modules/ai/fsm/implementation.test.ts"
@@ -314,6 +328,7 @@
         "kit/random"
       ],
       "implementation": "modules/vehicle/handling/implementation.ts",
+      "adapters": [],
       "guide": "modules/vehicle/handling/GUIDE.md",
       "tests": [
         "modules/vehicle/handling/implementation.test.ts"
@@ -327,9 +342,29 @@
       ]
     },
     {
+      "id": "kit/health",
+      "category": "combat",
+      "description": "Hit points with invulnerability frames, healing and death, and the armor and resistance formula that sets the damage a hit deals. Pure; time is counted in ticks.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/combat/health/implementation.ts",
+      "adapters": [],
+      "guide": "modules/combat/health/GUIDE.md",
+      "tests": [
+        "modules/combat/health/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [],
+      "roles": []
+    },
+    {
       "id": "kit/input",
       "category": "input",
-      "description": "Maps keyboard, mouse, gamepad and touch to semantic actions, with bindings, dead zones and touch layouts.",
+      "description": "Maps keyboard, mouse, gamepad and touch to semantic actions, with bindings, dead zones and touch layouts. Pure resolution is in implementation.ts; browser listeners and the DOM touch layout live in device.ts.",
       "status": "unit-tested",
       "runtime": "browser-hooks",
       "engines": [
@@ -339,6 +374,9 @@
         "kit/random"
       ],
       "implementation": "modules/input/input/implementation.ts",
+      "adapters": [
+        "modules/input/input/device.ts"
+      ],
       "guide": "modules/input/input/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -367,6 +405,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/inventory/inventory/implementation.ts",
+      "adapters": [],
       "guide": "modules/inventory/inventory/GUIDE.md",
       "tests": [
         "modules/inventory/inventory/implementation.test.ts"
@@ -382,14 +421,17 @@
     {
       "id": "kit/loop",
       "category": "core",
-      "description": "Fixed-step clock and loop that turn elapsed time into a bounded number of simulation ticks. Includes browser hooks for page visibility and the first user gesture.",
+      "description": "Fixed-step clock and loop that turn elapsed time into a bounded number of simulation ticks. Browser helpers for page visibility, the first user gesture and a development hook live in an adapter file.",
       "status": "unit-tested",
-      "runtime": "browser-hooks",
+      "runtime": "portable",
       "engines": [
         "portable"
       ],
       "dependencies": [],
       "implementation": "modules/core/loop/implementation.ts",
+      "adapters": [
+        "modules/core/loop/browser.ts"
+      ],
       "guide": "modules/core/loop/GUIDE.md",
       "tests": [
         "modules/core/loop/implementation.test.ts"
@@ -424,6 +466,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/navigation/nav/implementation.ts",
+      "adapters": [],
       "guide": "modules/navigation/nav/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -451,6 +494,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/core/pool/implementation.ts",
+      "adapters": [],
       "guide": "modules/core/pool/GUIDE.md",
       "tests": [
         "modules/core/pool/implementation.test.ts"
@@ -478,6 +522,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/math/random/implementation.ts",
+      "adapters": [],
       "guide": "modules/math/random/GUIDE.md",
       "tests": [
         "modules/math/random/implementation.test.ts"
@@ -525,6 +570,7 @@
         "kit/random"
       ],
       "implementation": "modules/world/rooms/implementation.ts",
+      "adapters": [],
       "guide": "modules/world/rooms/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -551,6 +597,7 @@
       ],
       "dependencies": [],
       "implementation": "modules/persistence/save/implementation.ts",
+      "adapters": [],
       "guide": "modules/persistence/save/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -566,6 +613,26 @@
       ]
     },
     {
+      "id": "kit/shots",
+      "category": "camera",
+      "description": "Camera pose math for first-person, third-person, chase, orbit and top-down shots, with frame-rate independent smoothing and occlusion pull-in. Pure: returns positions and targets, not a three.js camera.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/camera/shots/implementation.ts",
+      "adapters": [],
+      "guide": "modules/camera/shots/GUIDE.md",
+      "tests": [
+        "modules/camera/shots/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [],
+      "roles": []
+    },
+    {
       "id": "kit/stage",
       "category": "rendering",
       "description": "three.js stage: scene setup, shadow framing, procedural surfaces and post-processing.",
@@ -579,6 +646,7 @@
         "kit/dispose"
       ],
       "implementation": "modules/rendering/stage/implementation.ts",
+      "adapters": [],
       "guide": "modules/rendering/stage/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -606,6 +674,7 @@
         "kit/random"
       ],
       "implementation": "modules/ai/steering/implementation.ts",
+      "adapters": [],
       "guide": "modules/ai/steering/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -632,6 +701,7 @@
         "kit/random"
       ],
       "implementation": "modules/vehicle/vehicle/implementation.ts",
+      "adapters": [],
       "guide": "modules/vehicle/vehicle/GUIDE.md",
       "tests": [],
       "integrationTests": [
@@ -643,6 +713,26 @@
       "roles": [
         "animation-engineer"
       ]
+    },
+    {
+      "id": "kit/voices",
+      "category": "audio",
+      "description": "Voice limiter for sound playback: a fixed voice count, priorities, stealing of the lowest priority and a per-sound cap. Pure; it decides what plays and leaves the audio API to the engine.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/audio/voices/implementation.ts",
+      "adapters": [],
+      "guide": "modules/audio/voices/GUIDE.md",
+      "tests": [
+        "modules/audio/voices/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [],
+      "roles": []
     },
     {
       "id": "kit/world",
@@ -657,6 +747,7 @@
         "kit/random"
       ],
       "implementation": "modules/world/world/implementation.ts",
+      "adapters": [],
       "guide": "modules/world/world/GUIDE.md",
       "tests": [],
       "integrationTests": [

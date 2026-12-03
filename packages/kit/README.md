@@ -13,6 +13,9 @@ Each module has one job and a small surface. Import only the modules you need. E
 | `@gamedna/kit/contracts` | `defineContracts` for spatial, simulation, interaction and performance contracts and event names; `stepSeconds`, `ticksFor`, `checkBudget`, `assertEvent` |
 | `@gamedna/kit/collision` | AABB, circle and oriented-box tests and push-outs, `rayVsAabb`, `segmentVsCircle`, `moveAndCollideTiles` (axis-separated, sub-stepped against tunneling), `SpatialHash` broad phase |
 | `@gamedna/kit/controller` | Platformer body with acceleration curves, coyote time, jump buffer, variable jump and gravity sign; `stepGround` for camera-relative 3D movement with sprint, jump and ground snapping |
+| `@gamedna/kit/health` | `createHealth` with invulnerability frames in ticks, healing that never revives, and `resolveDamage` for armor then resistance (clamped to 0.9) |
+| `@gamedna/kit/voices` | `createVoices` voice limiter: priority stealing (strictly higher priority only, oldest on ties) and a per-sound cap |
+| `@gamedna/kit/shots` | `shotPose` for first-person, third-person, chase, orbit and top-down; frame-rate independent `approach`; `pullInForOcclusion`; `clampPitch` |
 | `@gamedna/kit/handling` | `stepVehicle`: arcade vehicle dynamics on XZ with grip, drift, braking and speed-dependent steering; `bounceOffWall` |
 | `@gamedna/kit/fsm` | `createStateMachine` with a typed transition table, enter and exit hooks and ticks in state |
 | `@gamedna/kit/behavior` | Behavior trees (sequence, selector, parallel, decorators, cooldown in ticks) with per-agent memory, and utility AI (`chooseByUtility` with response curves and inertia) |

@@ -52,32 +52,3 @@ export function runFixedStep({ hz = 60, maxStepsPerFrame = 5, tick, render }: {
   handle = requestAnimationFrame(frame);
   return { stop() { running = false; cancelAnimationFrame(handle); } };
 }
-
-/** Calls `onHidden` when the tab is hidden or the window loses focus. Returns an unsubscribe. */
-export function onPageHidden(onHidden: () => void): () => void {
-  const visibility = () => { if (document.hidden) onHidden(); };
-  document.addEventListener('visibilitychange', visibility);
-  addEventListener('blur', onHidden);
-  return () => { document.removeEventListener('visibilitychange', visibility); removeEventListener('blur', onHidden); };
-}
-
-const GESTURE_EVENTS = ['pointerdown', 'touchend', 'keydown'] as const;
-
-/** Calls `start` once, on the first pointer, touch or key press. Browsers block audio until then. */
-export function onFirstGesture(start: () => void, target: Pick<EventTarget, 'addEventListener' | 'removeEventListener'> = window): void {
-  const once = () => {
-    for (const type of GESTURE_EVENTS) target.removeEventListener(type, once);
-    start();
-  };
-  for (const type of GESTURE_EVENTS) target.addEventListener(type, once);
-}
-
-/**
- * Exposes a test hook as `window[name]` only when the page URL has the `?dev` flag, so shipped
- * builds carry no hook. Returns whether the hook was exposed.
- */
-export function exposeDevHook(api: object, { name = '__game', flag = 'dev' } = {}): boolean {
-  if (!new URLSearchParams(location.search).has(flag)) return false;
-  (globalThis as Record<string, unknown>)[name] = api;
-  return true;
-}

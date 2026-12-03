@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/module.schema.json",
   "id": "kit/loop",
   "category": "core",
-  "description": "Fixed-step clock and loop that turn elapsed time into a bounded number of simulation ticks. Includes browser hooks for page visibility and the first user gesture.",
+  "description": "Fixed-step clock and loop that turn elapsed time into a bounded number of simulation ticks. Browser helpers for page visibility, the first user gesture and a development hook live in an adapter file.",
   "version": "2.0.0",
   "language": "typescript",
   "referenceLanguage": "typescript",
@@ -14,7 +14,7 @@
   "engines": [
     "portable"
   ],
-  "runtime": "browser-hooks",
+  "runtime": "portable",
   "verification": {
     "status": "unit-tested",
     "tests": [
@@ -25,5 +25,8 @@
     ]
   },
   "fixtures": null,
-  "license": "MIT"
+  "license": "MIT",
+  "adapters": [
+    "browser.ts"
+  ]
 }

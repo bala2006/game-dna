@@ -33,19 +33,31 @@ const TEXT = /\.(md|json|mjs|ts|toml|txt)$/;
 /** Flat Kit files: { "<name>.ts": text } with each module import rewritten to "./<name>.js". */
 export function kitFlat(root = ROOT) {
   const mods = loadModuleMeta(root);
-  const byImpl = new Map();
-  for (const { folder, meta } of mods) byImpl.set(path.join(root, LIB, 'modules', folder, 'implementation.ts'), meta.exports[0].replace(/^kit\//, ''));
+  // Map each module source file to its flat file name. Imports between modules go through the facade
+  // (`./<name>.js`); imports inside one module go to that module's own flat file.
+  const flatOf = new Map();
+  for (const { folder, meta } of mods) {
+    const name = meta.exports[0].replace(/^kit\//, '');
+    const dir = path.join(root, LIB, 'modules', folder);
+    flatOf.set(path.join(dir, 'implementation.ts'), { name, file: `${name}.impl.js` });
+    for (const a of meta.adapters ?? []) flatOf.set(path.join(dir, a), { name, file: `${name}.${a.replace(/\.ts$/, '')}.js` });
+  }
   const out = new Map();
   for (const { folder, meta } of mods) {
-    const file = path.join(root, LIB, 'modules', folder, 'implementation.ts');
     const name = meta.exports[0].replace(/^kit\//, '');
-    const text = readFileSync(file, 'utf8').replace(/from '(\.[^']+)'/g, (m, spec) => {
-      const target = path.resolve(path.dirname(file), spec).replace(/\.js$/, '.ts');
-      const dep = byImpl.get(target);
-      if (!dep) throw new Error(`${folder} imports ${spec}, which is not a module`);
-      return `from './${dep}.js'`;
-    });
-    out.set(`${name}.ts`, text);
+    const dir = path.join(root, LIB, 'modules', folder);
+    const sources = ['implementation.ts', ...(meta.adapters ?? [])];
+    for (const src of sources) {
+      const file = path.join(dir, src);
+      const text = readFileSync(file, 'utf8').replace(/from '(\.[^']+)'/g, (m, spec) => {
+        const target = path.resolve(path.dirname(file), spec).replace(/\.js$/, '.ts');
+        const hit = flatOf.get(target);
+        if (!hit) throw new Error(`${folder} imports ${spec}, which is not a module file`);
+        return hit.name === name ? `from './${hit.file}'` : `from './${hit.name}.js'`;
+      });
+      out.set(flatOf.get(file).file.replace(/\.js$/, '.ts'), text);
+    }
+    out.set(`${name}.ts`, [...sources].map((src) => `export * from './${flatOf.get(path.join(dir, src)).file}';`).join('\n') + '\n');
   }
   return out;
 }

@@ -15,7 +15,7 @@
   "scripts": {
     "build": "npm run build:distributions && npm run build:apps",
     "build:distributions": "node scripts/build-distributions.mjs",
-    "build:registry": "node scripts/build-registry.mjs && node scripts/build-kit-facades.mjs",
+    "build:registry": "node scripts/build-registry.mjs && node scripts/build-kit-facades.mjs && node scripts/build-catalog.mjs",
     "build:apps": "npm run build -w gravity-shift && npm run build -w neon-survivor && npm run build -w ridgeline-racer && npm run build -w trail-walk",
     "build:site": "node scripts/build-site.mjs",
     "assets": "npm run assets -w gravity-shift && npm run assets -w neon-survivor",
@@ -25,11 +25,15 @@
     "test:e2e": "vitest --run --config vitest.e2e.config.ts",
     "check:docs": "node scripts/check-docs.mjs",
     "check:distributions": "node scripts/build-distributions.mjs --check",
-    "check:registry": "node scripts/build-registry.mjs --check && node scripts/build-kit-facades.mjs --check",
+    "check:registry": "node scripts/build-registry.mjs --check && node scripts/build-kit-facades.mjs --check && node scripts/build-catalog.mjs --check",
     "check:library": "node scripts/validate-library.mjs",
     "check:knowledge": "node scripts/validate-knowledge.mjs && node scripts/validate-library.mjs",
     "check:eval": "node evaluations/skill-selection/score.mjs --check",
-    "install:kiro": "node integration/kiro/installation/install.mjs"
+    "install:kiro": "node integration/kiro/installation/install.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:activation": "node evaluations/activation/check-dataset.mjs",
+    "check:portability": "python3 evaluations/portability/python/run_fixtures.py",
+    "measure:context": "node evaluations/context-efficiency/measure.mjs --write"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
