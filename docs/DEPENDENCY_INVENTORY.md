@@ -90,7 +90,7 @@ flowchart TD
   BENCH --> THREE["three 0.170.0"]
   HARNESS["Benchmark harness in evaluations/real-world"] -.->|"measures"| BENCH
   HARNESS -.->|"test only"| PW["playwright 1.65.1"]
-  VIDEO["Demo video on branch video/demo"] --> VOX["Vox-Style-Motion-mcp with Remotion"]
+  VIDEO["2.0 demo video (removed 3 December 2026; branch deleted)"] --> VOX["Vox-Style-Motion-mcp with Remotion"]
   VIDEO --> TTS["youtube-voice-tts"]
   classDef kiro fill:#6B2038,stroke:#6B2038,color:#FAF7F2
   classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
@@ -130,7 +130,9 @@ The four builds' `package.json` files were checked on 30 November 2026: each pin
 
 ### <span style="color:#9A7B5F">3.3 Demo video tools</span>
 
-The demo video is `video/gamedna-demo.mp4` on branch `video/demo`. It is not on `main`. Version 2 (pull request #5 into `video/demo`) has an MP4 header length of 146.5 seconds (2:26), under the 3:00 limit; version 1 was 167.4 seconds. It has a scene, `kiro`, on how Kiro was used to build GameDNA: specs, steering, hooks and custom agents (the 2.0 demo spec (not present in 3.0) in Vox-Style-Motion-mcp). The file is identical to `examples/gamedna-demo/gamedna-demo.mp4` in that repository (same MD5 hash). The tools below were run only to make the video. None of them is in this repository or distributed with GameDNA.
+**Status:** the 2.0 demo video was removed on 3 December 2026. Its branches `video/demo` and `video/demo-v2` were deleted from GitHub, so the file below is no longer published. A GameDNA 3.0 demo will replace it. The description below is the record of the 2.0 video, kept for provenance.
+
+The 2.0 demo video was `video/gamedna-demo.mp4` on branch `video/demo`. It was not on `main`. Version 2 (pull request #5 into `video/demo`) has an MP4 header length of 146.5 seconds (2:26), under the 3:00 limit; version 1 was 167.4 seconds. It has a scene, `kiro`, on how Kiro was used to build GameDNA: specs, steering, hooks and custom agents (the 2.0 demo spec (not present in 3.0) in Vox-Style-Motion-mcp). The file is identical to `examples/gamedna-demo/gamedna-demo.mp4` in that repository (same MD5 hash). The tools below were run only to make the video. None of them is in this repository or distributed with GameDNA.
 
 | Tool | Version | License | Use | Source |
 |---|---|---|---|---|

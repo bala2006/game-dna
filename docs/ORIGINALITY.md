@@ -25,7 +25,7 @@ Reading key for this document:
 | GameDNA 2.0 | Branch `feature/gamedna-2.0-adaptive-intelligence` (pull request #3, merged 28 November 2026, commit `bbae9d5`). Its first commit on the branch is `1100102`, 26 November 2026 |
 | GameDNA 2.0 finish | Branch `chore/gamedna-2-finish` (pull request #4, merged 29 November 2026, commit `b9558ec`): Kit options and fixes, a refreshed Power kit copy and the 2.0 documentation. Its commits are dated 28 November 2026 |
 | Submission branch | `submission/kiroween-2026`, branched from `main` at `b9558ec`. It adds the website, the real-world benchmark, the license notice fixes and the submission texts (`docs/SUBMISSION.md`) |
-| Demo video | Branch `video/demo`, not merged into `main`: commits `819460a`, `bd2f7dc` and `8b8b36d` on 29 November 2026 hold `video/PLAN.md` and the first `video/gamedna-demo.mp4` (167.4 seconds). Pull request #5 (branch `video/demo-v2`, 30 November 2026) replaces it with version 2 (146.5 seconds), built on the real-world benchmark. It was made with the entrant's repositories `bala2006/Vox-Style-Motion-mcp` (first commit 6 November 2026) and `bala2006/youtube-voice-tts` (first commit 29 November 2026). Tools and licenses: `docs/DEPENDENCY_INVENTORY.md` section 3.3 |
+| Demo video | **Removed on 3 December 2026.** The 2.0 video is no longer published, and the branches `video/demo` and `video/demo-v2` were deleted. A GameDNA 3.0 demo will replace it. History below. Branch `video/demo`, not merged into `main`: commits `819460a`, `bd2f7dc` and `8b8b36d` on 29 November 2026 hold `video/PLAN.md` and the first `video/gamedna-demo.mp4` (167.4 seconds). Pull request #5 (branch `video/demo-v2`, 30 November 2026) replaces it with version 2 (146.5 seconds), built on the real-world benchmark. It was made with the entrant's repositories `bala2006/Vox-Style-Motion-mcp` (first commit 6 November 2026) and `bala2006/youtube-voice-tts` (first commit 29 November 2026). Tools and licenses: `docs/DEPENDENCY_INVENTORY.md` section 3.3 |
 | Project website | `site/`, published with GitHub Pages by `.github/workflows/pages.yml`. It hosts the four demo games and the four benchmark game builds made by Kiro, and a lab page that runs the benchmark checks in the browser |
 | Real-world benchmark | `evaluations/real-world/`: two briefs (`BRIEFS.md`), player-facing checks (`TESTS.md`, written 30 November 2026 before any build existed), the harness, the sources of the four Kiro builds and their results |
 | Eligible window | 30 October 2026, 9:00 AM PDT to 4 December 2026, 2:00 PM PST |
@@ -55,6 +55,7 @@ First-party components written for GameDNA: `packages/core`, `packages/assets`, 
 | 30 Nov 2026 | Real-world benchmark briefs and checks written, license audit | `evaluations/real-world/TESTS.md` and section 4 of this file |
 | 30 Nov 2026 | Four benchmark builds by Kiro sub-agents, harness, results, website and test lab, notice fixes | `evaluations/real-world/` and `site/` on `submission/kiroween-2026` |
 | 30 Nov 2026 | Demo video version 2 rendered | Pull request #5 into `video/demo` |
+| 3 Dec 2026 | 2.0 demo video removed; GameDNA 3.0 demo to follow | Branches `video/demo` and `video/demo-v2` deleted from GitHub |
 
 The Gantt chart below shows the milestones from the table above.
 
@@ -103,7 +104,7 @@ Last audit: 30 November 2026. Section 4.1 holds the license audit of that date.
 | Competitor material absent | Done | Neither studied repository is cloned, copied or added as a dependency (`docs/COMPETITIVE_RESEARCH.md` section 4). Searching the repository for their names finds only two descriptive documents. |
 | Website and benchmark harness reviewed | Done | `site/`, `scripts/build-site.mjs` and `evaluations/real-world/harness/` were written in this repository on 30 November 2026 and use no third-party code. The site loads only the Google Fonts listed in section 1. Each hosted benchmark build ships its `THIRD_PARTY_LICENSES.txt` (flag 3) |
 | Remotion license eligibility | Pending | The entrant confirms that the Remotion Free License covers this use (flag 5) |
-| Demo video length and content | Done | Version 2 of `video/gamedna-demo.mp4` (pull request #5 into `video/demo`) is 146.5 seconds (2:26), under the 3:00 limit. Its `kiro` scene shows how Kiro was used to build GameDNA |
+| Demo video length and content | Superseded | The 2.0 video (version 2, 146.5 seconds, pull request #5 into `video/demo`) was removed on 3 December 2026. The GameDNA 3.0 demo will be under the 3:00 limit. Earlier status: under the 3:00 limit. Its `kiro` scene shows how Kiro was used to build GameDNA |
 | Provenance of the 2.0 skill set | Pending | The entrant confirms the sources cited by each of the 25 skills in `library/gamedna/skills/` |
 | Entrant review of first-party code and history | Pending | Entrant to read the diff and attest |
 | Organizer rules reconfirmed before submission | Pending | Recheck the official rules page before 4 December 2026 |
