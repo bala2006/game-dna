@@ -1,0 +1,183 @@
+{
+  "module": "kit/voices",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "steal-lowest-priority-only-when-higher",
+      "scenario": "voices",
+      "create": {
+        "limit": 2
+      },
+      "steps": [
+        {
+          "op": "play",
+          "key": "ambient",
+          "priority": 1,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "music",
+          "priority": 5,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "ambient",
+          "priority": 1,
+          "expect": {
+            "accepted": false,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "hit",
+          "priority": 3,
+          "expect": {
+            "accepted": true,
+            "stolen": "ambient"
+          }
+        },
+        {
+          "op": "active",
+          "keys": [
+            "music",
+            "hit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "priority-tie-steals-oldest",
+      "scenario": "voices",
+      "create": {
+        "limit": 2
+      },
+      "steps": [
+        {
+          "op": "play",
+          "key": "a",
+          "priority": 1,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "b",
+          "priority": 1,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "c",
+          "priority": 2,
+          "expect": {
+            "accepted": true,
+            "stolen": "a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "per-key-cap",
+      "scenario": "voices",
+      "create": {
+        "limit": 4,
+        "perKeyLimit": 2
+      },
+      "steps": [
+        {
+          "op": "play",
+          "key": "footstep",
+          "priority": 1,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "footstep",
+          "priority": 1,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "footstep",
+          "priority": 9,
+          "expect": {
+            "accepted": false,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "shot",
+          "priority": 1,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "steal-lowest-priority-not-oldest",
+      "scenario": "voices",
+      "create": {
+        "limit": 2
+      },
+      "steps": [
+        {
+          "op": "play",
+          "key": "a",
+          "priority": 5,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "b",
+          "priority": 1,
+          "expect": {
+            "accepted": true,
+            "stolen": null
+          }
+        },
+        {
+          "op": "play",
+          "key": "c",
+          "priority": 3,
+          "expect": {
+            "accepted": true,
+            "stolen": "b"
+          }
+        },
+        {
+          "op": "active",
+          "keys": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    }
+  ]
+}

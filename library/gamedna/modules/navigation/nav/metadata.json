@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/nav",
+  "category": "navigation",
+  "description": "Grid A* paths, line of sight, path smoothing and flow fields for many agents.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/nav"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [],
+    "integrationTests": [
+      "packages/kit/tests/nav.test.ts",
+      "packages/kit/tests/rooms.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

@@ -1,110 +1,208 @@
 # GameDNA
 
-[![CI](https://github.com/bala2006/game-dna/actions/workflows/ci.yml/badge.svg)](https://github.com/bala2006/game-dna/actions/workflows/ci.yml)
+GameDNA gives your coding agent game development knowledge, reusable game code and specialist roles. Install it once. Keep using your agent as usual. When you ask for game work, the agent finds GameDNA and uses it.
 
-GameDNA gives Kiro scoped game-development knowledge, tested game code and specialist agents. Kiro does all reasoning and code changes. GameDNA is not a game engine, a separate coding agent or a model service. It has no server and no model API.
+GameDNA is a library of files. It has no server, no model, no API key, no external database and no background process. Your agent does all the reasoning, editing, testing and delivery with its own model and tools.
 
-GameDNA 2.0 supports Phaser 3.90.0 and three.js 0.170.0. Four demo games test it: two Phaser games and two three.js games built on the GameDNA Kit. Other engines are reported as unsupported.
+## What problem it solves
 
-![Gravity Shift](docs/images/gravity-shift.png)
+Coding agents know a lot of general programming and very little about game-specific decisions: fixed timesteps, camera behavior, vehicle handling, enemy decisions, game feel, performance budgets. GameDNA supplies those decisions as short guides, tested code and checklists, loaded only when a task needs them.
 
-## Try it
+## Principles
 
-| What | Where |
-|---|---|
-| Project website | <https://bala2006.github.io/game-dna/> |
-| Test lab: the same request built by Kiro alone and by Kiro with GameDNA, with the player checks running in your browser | <https://bala2006.github.io/game-dna/lab.html> |
-| Gravity Shift (Phaser) | <https://bala2006.github.io/game-dna/play/gravity-shift/> |
-| Neon Survivor (Phaser) | <https://bala2006.github.io/game-dna/play/neon-survivor/> |
-| Ridgeline Racer (three.js) | <https://bala2006.github.io/game-dna/play/ridgeline-racer/> |
-| Trail Walk (three.js) | <https://bala2006.github.io/game-dna/play/trail-walk/> |
-| Demo video (2:26) | `video/gamedna-demo.mp4` on the [`video/demo`](https://github.com/bala2006/game-dna/tree/video/demo) branch |
+- **Agent independent.** The library names no host. Each host gets generated files from one canonical source.
+- **Engine independent.** Engine support is a status with evidence: `reference-tested`, `unknown` or another status. Nothing is claimed beyond the evidence.
+- **Language independent.** The reference code is TypeScript. Target games can use another language. The guides explain how to port behavior and check it with shared fixtures.
+- **Progressive loading.** The host sees one root skill. The root points to a registry. Guides load one decision at a time.
+- **Dynamic delegation.** A one-line change runs without specialists. Several systems run under a director with a dependency plan.
 
-`.github/workflows/pages.yml` builds the site from `site/` and the four games and publishes it to the `gh-pages` branch on every push to `main`. To build it locally: `npm run build:apps && npm run build:site`, then serve `_site/`.
+## Supported hosts
 
-## Real-world benchmark
-
-Two requests a person might type, a zombie survival game and a racer for phones, laptops and controllers, were each built twice by Kiro: alone, and with GameDNA. Twelve player checks, written before either build existed, ran on all four builds.
-
-| | Kiro alone | Kiro + GameDNA |
+| Host | Install | Automatic activation |
 |---|---|---|
-| Last Light checks passed | 5 of 7 | 6 of 7 |
-| Apex Sprint checks passed | 5 of 5 | 5 of 5 |
-| Jump height at 30, 60 and 144 Hz | 0.86, 0.91, 0.94 m | 0.52 m on all three |
-| Camera past the wall surface, at most | 4.59 m | 0.1 m (still fails the strict 10 cm check) |
-| Racer game code lines | 3,774 | 2,341 (38% fewer, 17 Kit modules) |
-| Zombie game tests | 45 | 95 |
+| Kiro | `--host kiro --project` | Documented skill discovery, plus JSON custom agents |
+| OpenAI Codex | `--host codex --global` or `--project` | Documented skill discovery, plus TOML custom agents |
+| Claude Code | `--host claude-code --global` or `--project` | Documented skill discovery, plus Markdown subagents |
+| Any tool that reads files | `--host generic --target` | Not known. Load `gamedna/SKILL.md` by hand. |
 
-Details, every result and how to rerun the checks: [evaluations/real-world/README.md](evaluations/real-world/README.md).
+Automatic activation depends on each host. This repository has not yet run a live activation test in any host. See [Verified and unverified](#verified-and-unverified).
 
-## What is in the box
+## Supported engines
 
-| Path | What it is |
-|---|---|
-| `power/` | The Kiro Power: 25 skills in `power/skills/`, a copy of the Kit source in `power/kit/`, and `power/plugin.json`. It has no server. |
-| `integration/kiro/` | The Director agent, nine specialist agents, the always-on steering file and the installer. |
-| `packages/kit` | The GameDNA Kit: 24 tested modules for three.js games, covering input, camera, vehicles, characters, terrain, stages, collision, controllers, behavior trees, steering, pathfinding, events, saves, inventory, rooms, pooling, feedback, budgets and disposal. |
-| `packages/starter` | The shared 2D skeleton for the Phaser games: fixed-step simulation base, settings and Phaser scene glue. |
-| `packages/core` | The deterministic scenario runner, assertions, traces, metrics and schemas. |
-| `packages/assets` | Style packs and seeded generators for sprites, tiles, backgrounds, particles and sound. |
-| `apps/gravity-shift`, `apps/neon-survivor` | Phaser demo games. |
-| `apps/ridgeline-racer`, `apps/trail-walk` | three.js demo games built on the Kit. |
-| `evaluations/` | The skill-selection dataset (495 cases), its scorer and results, the delegation and quality records, and the real-world benchmark (`evaluations/real-world/`). |
-| `site/` | The project website and test lab, published with GitHub Pages. `scripts/build-site.mjs` builds it into `_site/`. |
-| `docs/` | Architecture, install guide, capability catalog, evaluation, originality, dependency inventory and third-party notices. |
+| Engine | Status | Evidence in this repository |
+|---|---|---|
+| Phaser 3.90.0 | `reference-tested` | Gravity Shift and Neon Survivor, with tests |
+| three.js 0.170.0 | `reference-tested` | Ridgeline Racer and Trail Walk, with tests |
+| Unity | `unknown` | Guidance only |
+| Godot | `unknown` | Guidance only |
+| Unreal Engine | `unknown` | Guidance only |
+| Custom or no engine | `portable-reference` | Algorithm fixtures |
 
-## Install into a game project
+## Install
+
+Requires Node.js 22.12 or later. Works on Windows, macOS and Linux, without administrator rights.
 
 ```bash
-npm run install:kiro -- --target ../my-game --dry-run
-npm run install:kiro -- --target ../my-game
+node scripts/install.mjs --host kiro --project ./my-game
+node scripts/install.mjs --host codex --global
+node scripts/install.mjs --host claude-code --global
+node scripts/install.mjs --host all --global
+node scripts/install.mjs --host generic --target ./skills
 ```
 
-The installer never overwrites a file it did not install. Full instructions, flags and Kiro surface setup are in [docs/INSTALL.md](docs/INSTALL.md).
+Update, check and remove with the same command, using `--update`, `--verify` or `--uninstall`. The installer never overwrites a file it did not install. Full guide: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
-## Develop
+## Architecture
 
-```bash
-npm install
-npx playwright install chromium
-npm test                        # 409 tests in 45 files
-npm run typecheck
-npm run check:docs              # docs/rules.md formatting
-npm run check:knowledge         # skills, agents and compiled samples
-npm run check:eval              # evaluation dataset
-npm run build                   # Power kit copy and all four games
-npm run test:e2e                # browser tests; run npm run build first
-npm run dev -w gravity-shift    # http://127.0.0.1:5173
-npm run dev -w neon-survivor    # http://127.0.0.1:5174
-npm run dev -w ridgeline-racer  # http://127.0.0.1:5175
-npm run dev -w trail-walk       # http://127.0.0.1:5176
+```mermaid
+flowchart TD
+  A["library/gamedna (canonical)"] --> B["registry (generated)"]
+  A --> C["distributions (generated)"]
+  C --> D["Agent Skills folder"]
+  C --> E["Kiro Power"]
+  C --> F["Host agent files"]
+  G["integrations (host adapters)"] --> F
+  classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
+  classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
+  class A,B,C gd
+  class D,E,F,G game
 ```
 
-## Design
+The canonical library holds the root skill, the procedures, the role definitions, the skill guides, the engine records and the genre profiles. Everything else is generated from it. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-- **Knowledge with boundaries.** Each skill owns one topic and names its neighbors. Engine-specific detail lives in `references/` and loads only when a task needs it.
-- **Tested game code.** Skills point at Kit modules that have unit tests. `npm run check:knowledge` fails when a skill names a module, export or reference that does not exist.
-- **Specialists with scope.** The Director delegates to nine specialists through a packet format. A scope check reports writes outside a packet's owned paths.
-- **Deterministic rules.** Game rules live in fixed-step simulation classes that use a seeded random generator and never read the wall clock.
+## Activation
 
-## Continuous integration
+```mermaid
+flowchart TD
+  A["Your request"] --> B["Host matches the root skill description"]
+  B -->|"not game work"| C["Normal host workflow"]
+  B -->|"game work"| D["Read SKILL.md"]
+  D --> E["Find the engine"]
+  E --> F["Query the registry"]
+  F --> G["Load one guide per decision"]
+  classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
+  classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
+  class A game
+  class B,C,D,E,F,G gd
+```
 
-Every pull request runs `.github/workflows/ci.yml`:
+The root skill's description states the intended triggers. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". No activation test runs yet, so these triggers are not verified in any host.
 
-| Job | What it checks |
+## Progressive loading
+
+```mermaid
+flowchart TD
+  A["Level 0: root name and description"] --> B["Level 1: SKILL.md"]
+  B --> C["Level 2: registry for one category"]
+  C --> D["Level 3: one skill guide"]
+  D --> E["Level 4 to 6: module, source, references, only when needed"]
+  classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
+  class A,B,C,D,E gd
+```
+
+The registry is generated, so the agent never reads every file to find one.
+
+## Specialist delegation
+
+```mermaid
+flowchart TD
+  A["Director plan and contracts"] --> B["Dependency order"]
+  B --> C["Specialist A"]
+  B --> D["Specialist B"]
+  C --> E["Result: changed files, checks, risks"]
+  D --> E
+  E --> F["Director integrates and verifies"]
+  classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
+  classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
+  class A,B,F gd
+  class C,D,E game
+```
+
+Twelve roles exist: Director, Producer and ten specialists. Each specialist has a file ownership list, so two agents do not write the same file. The Quality Engineer reviews rule, collision, save and multi-system changes.
+
+## Reusable TypeScript code
+
+The 27 reference modules in `library/gamedna/modules/` cover math, the core loop and events, AI, navigation, collision, vehicles, characters, cameras and shots, feedback, input, inventory, saves, world generation, rendering, combat health and audio voice limits. Each module folder has a guide, metadata and the implementation. Engine and browser code sits in adapter files beside the pure implementation. Fourteen modules also have a colocated test. The `@gamedna/kit/<name>` package paths stay the same. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
+
+## Cross-language adaptation
+
+```mermaid
+flowchart TD
+  A["Reference behavior (TypeScript)"] --> B["Port checklist: axes, units, timestep, lifecycle"]
+  B --> C["Target engine code"]
+  C --> D["Shared fixtures"]
+  D --> E["Behavior matches within tolerance"]
+  classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
+  classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
+  class A game
+  class B,C,D,E gd
+```
+
+Port behavior, not syntax. The checklist is in [orchestration/integration.md](library/gamedna/orchestration/integration.md), and each engine's conventions are in its profile.
+
+## Repository structure
+
+| Path | Purpose |
 |---|---|
-| Typecheck, docs, knowledge and unit tests (Node 22 and 24) | `tsc`, the docs rules, the knowledge validator, the evaluation dataset check, and the unit, property and scenario tests |
-| Build and Power Kit freshness | The four games build, and the committed `power/kit/` matches `packages/kit` |
-| Browser end-to-end (all four games, Chromium) | Playwright tests of the four games in Chromium |
+| `library/gamedna/` | The canonical library: root skill, orchestration, roles, skills, engines, genres, contracts, registry |
+| `integrations/` | Host adapters and the host registry |
+| `distributions/` | Generated outputs for each host |
+| `scripts/` | Installer, generators and validators |
+| `packages/` | Starter, scenario runner, asset generators, and the Kit package paths (generated facades) |
+| `templates/` | Contributor templates for skills, modules, engines, genres, roles, hosts and evaluation cases |
+| `examples/` | Four demo games |
+| `evaluations/` | Evaluation datasets, results and protocols |
+| `docs/` | Architecture, installation, workflow and system documents |
+| `site/` | Project website and test lab |
 
-## Status
+Before 3.0, the Kiro Power lived in `power/`, the Kiro agents in `integration/kiro/`, and the demos in `apps/`. See [docs/MIGRATION.md](docs/MIGRATION.md).
 
-[docs/CAPABILITIES.md](docs/CAPABILITIES.md) lists what GameDNA 2.0 verifies, what is implemented but not fully verified, what is experimental, and what is planned.
+## Usage
 
-## Project documents
+After installing into a game project, ask for the work in plain words:
 
-[PRD (superseded by 2.0)](docs/GameDNA_PRD_v1.1_Kiroween.md) · [Architecture](docs/ARCHITECTURE.md) · [Install](docs/INSTALL.md) · [Capabilities](docs/CAPABILITIES.md) · [Evaluation](docs/EVALUATION.md) · [Originality](docs/ORIGINALITY.md) · [Submission](docs/SUBMISSION.md) · [Dependencies](docs/DEPENDENCY_INVENTORY.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md) · [Docs rules](docs/rules.md)
+- "Build a 3D exploration game with a walking character and a parked car."
+- "Add enemy patrols that chase the player when they see them."
+- "The third-person camera clips through walls. Fix it."
+
+GameDNA is designed to activate for requests like these, read the contract, run the work through the right roles and report what was checked. Activation in each host is not yet verified (see above).
+
+## Verified and unverified
+
+Verified in this repository:
+
+- 477 unit and integration tests pass, including the installer in temporary folders for every host layout and the flattened Kit compiled on its own.
+- 22 of 22 shared fixture cases pass in Python (`evaluations/portability/python/`).
+- The activation dataset is well formed (33 cases). Its checker runs no host.
+- The documentation link check passes, and the catalog is generated from the registry.
+- Typecheck passes.
+- Skill, role, engine, registry and link validators pass. The registry and the distributions match a fresh build.
+- The 495-case skill-selection dataset passes its check.
+- The four demo games build, and the browser end-to-end suite passes (8 tests, Chromium).
+- The documentation format check passes.
+
+Not verified, and not run:
+
+- Live activation in Kiro, Codex or Claude Code. Installed files are checked on disk only.
+- The 3.0 activation, context-efficiency and portability evaluations. Their protocols are in `evaluations/`.
+- Any engine other than Phaser and three.js.
+
+## Limitations
+
+- Camera shake lives in the feedback module, not a separate camera module. Mixing, music layers and voice limits beyond the voice limiter are not built. Combat covers health and damage only, not hit detection or abilities.
+- Live activation in Kiro, Codex and Claude Code, the context and portability evaluations, and native Unity, Godot and Unreal runs are not done. `docs/COMPATIBILITY.md` lists each one.
+- The 2.0 skill-selection results measured the 2.0 layout. Recall and combined selection were below their targets in 2.0 (see `PENDING.md`).
+- Engine profiles for Unity, Godot and Unreal Engine are guidance only.
+- The Kiro Power and the Kiro skill install both list GameDNA. Install only one.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Add a skill, a role, an engine profile or a host by following the steps in [docs/EXTENDING-GAMEDNA.md](docs/EXTENDING-GAMEDNA.md).
+
+## Documents
+
+[Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Workflow](docs/WORKFLOW.md) · [Skill system](docs/SKILL-SYSTEM.md) · [Agent system](docs/AGENT-SYSTEM.md) · [Module system](docs/MODULE-SYSTEM.md) · [Engine portability](docs/ENGINE-PORTABILITY.md) · [Host integrations](docs/HOST-INTEGRATIONS.md) · [Context efficiency](docs/CONTEXT-EFFICIENCY.md) · [Extending](docs/EXTENDING-GAMEDNA.md) · [Migration](docs/MIGRATION.md) · [Evaluation](docs/EVALUATION.md) · [Changelog](CHANGELOG.md)
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Third-party notices are in [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).

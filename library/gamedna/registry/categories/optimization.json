@@ -1,0 +1,51 @@
+{
+  "category": "optimization",
+  "skills": [
+    {
+      "id": "performance-budgets",
+      "category": "optimization",
+      "description": "Frame, draw-call, memory and simulation budgets for web games, and the profiling, pooling, instancing, culling, disposal and adaptive quality that meet them. Use when a game stutters, leaks or must hold its frame rate on a phone. Not for visual choices (rendering-and-lighting) or the timestep (fixed-step-simulation).",
+      "path": "skills/optimization/performance-budgets/SKILL.md",
+      "owner": "performance-engineer",
+      "topics": [
+        "profiling",
+        "frame budgets",
+        "draw calls",
+        "instancing",
+        "batching",
+        "culling",
+        "object pooling",
+        "memory management",
+        "texture budgets",
+        "asset streaming",
+        "adaptive quality",
+        "resource disposal"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/contracts",
+        "kit/budget",
+        "kit/pool",
+        "kit/dispose"
+      ],
+      "requires": [],
+      "related": [
+        "fixed-step-simulation",
+        "game-verification",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "performance-engineer"
+      ],
+      "notFor": "visual choices (rendering-and-lighting) or the timestep (fixed-step-simulation).",
+      "verifySummary": "Governor test: 90 frames at 40 ms step one level down, then 180 at 16.7 ms step back up."
+    }
+  ],
+  "roles": [
+    "performance-engineer"
+  ]
+}

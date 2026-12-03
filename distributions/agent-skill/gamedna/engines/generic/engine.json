@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/engine.schema.json",
+  "id": "generic",
+  "name": "Custom engine or no engine",
+  "version": null,
+  "language": "any",
+  "status": "portable-reference",
+  "detection": { "strong": ["no engine evidence and the user asks for a custom engine"], "supporting": [] },
+  "profile": "profile.md",
+  "evidence": ["library/gamedna/skills", "packages/kit/src"],
+  "notes": "Algorithms and conventions that hold in any engine. Each algorithm's fixtures are the test; no engine integration exists here."
+}

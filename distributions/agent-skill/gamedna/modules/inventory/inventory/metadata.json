@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/inventory",
+  "category": "inventory",
+  "description": "Slot inventory with per-item stack limits, optional weight limits and a deterministic fill order.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/inventory"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "implementation.test.ts"
+    ],
+    "integrationTests": []
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

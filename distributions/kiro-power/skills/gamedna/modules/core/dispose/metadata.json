@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/dispose",
+  "category": "core",
+  "description": "Frees three.js geometries, materials and textures exactly once each, through a resource tracker.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/dispose"
+  ],
+  "dependencies": [],
+  "engines": [
+    "three@0.170.0"
+  ],
+  "runtime": "three.js",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "implementation.test.ts"
+    ],
+    "integrationTests": []
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

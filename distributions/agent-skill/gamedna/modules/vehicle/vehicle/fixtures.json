@@ -1,0 +1,48 @@
+{
+  "module": "kit/vehicle",
+  "tolerance": 0.02,
+  "cases": [
+    {
+      "id": "coupe-measures-within-2-cm-of-its-preset",
+      "construct": {
+        "module": "vehicle/vehicle",
+        "fn": "buildCar",
+        "args": [
+          {
+            "preset": "coupe"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "fn": "measureCar",
+          "module": "vehicle/vehicle",
+          "args": [
+            {
+              "$self": true
+            }
+          ],
+          "expect": {
+            "length": 4.5,
+            "width": 1.9,
+            "height": 1.28
+          }
+        }
+      ]
+    },
+    {
+      "id": "hatch-has-four-wheels",
+      "call": "carLayout",
+      "args": [
+        {
+          "preset": "hatch"
+        }
+      ],
+      "expect": {
+        "wheels": {
+          "$length": 4
+        }
+      }
+    }
+  ]
+}

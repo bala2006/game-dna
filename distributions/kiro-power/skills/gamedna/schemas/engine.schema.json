@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamedna.dev/schemas/engine.schema.json",
+  "title": "GameDNA engine profile record",
+  "type": "object",
+  "required": ["id", "name", "version", "language", "status", "detection", "profile", "evidence", "notes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z]+$" },
+    "name": { "type": "string" },
+    "version": { "type": ["string", "null"] },
+    "language": { "type": "string" },
+    "status": { "enum": ["reference-tested", "engine-integration-tested", "portable-reference", "experimental", "unsupported", "unknown"] },
+    "detection": {
+      "type": "object",
+      "required": ["strong", "supporting"],
+      "properties": { "strong": { "type": "array", "items": { "type": "string" } }, "supporting": { "type": "array", "items": { "type": "string" } } }
+    },
+    "profile": { "const": "profile.md" },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

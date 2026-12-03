@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/engine.schema.json",
+  "id": "godot",
+  "name": "Godot",
+  "version": null,
+  "language": "gdscript",
+  "status": "unknown",
+  "detection": { "strong": ["project.godot at the project root"], "supporting": [".tscn scenes", ".gd scripts", ".godot/ folder"] },
+  "profile": "profile.md",
+  "evidence": [],
+  "notes": "No GameDNA code or test runs exist for Godot. The profile is portable guidance. Verify every claim against the project's Godot version."
+}

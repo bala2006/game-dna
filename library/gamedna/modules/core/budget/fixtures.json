@@ -1,0 +1,78 @@
+{
+  "module": "kit/budget",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "id": "nearest-rank-quantiles",
+      "construct": {
+        "fn": "createFrameSampler",
+        "args": [
+          10
+        ]
+      },
+      "steps": [
+        {
+          "method": "push",
+          "args": [
+            10
+          ]
+        },
+        {
+          "method": "push",
+          "args": [
+            20
+          ]
+        },
+        {
+          "method": "push",
+          "args": [
+            30
+          ]
+        },
+        {
+          "method": "push",
+          "args": [
+            40
+          ]
+        },
+        {
+          "method": "quantile",
+          "args": [
+            0.5
+          ],
+          "expect": 20
+        },
+        {
+          "method": "quantile",
+          "args": [
+            1
+          ],
+          "expect": 40
+        },
+        {
+          "method": "mean",
+          "expect": 25
+        },
+        {
+          "method": "stats",
+          "expect": {
+            "count": 4,
+            "mean": 25,
+            "min": 10,
+            "max": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "frame-budget-from-fps",
+      "call": "frameBudgetMs",
+      "args": [
+        {
+          "targetFps": 60
+        }
+      ],
+      "expect": 16.6666666666667
+    }
+  ]
+}

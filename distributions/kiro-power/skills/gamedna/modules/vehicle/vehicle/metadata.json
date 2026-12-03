@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/vehicle",
+  "category": "vehicle",
+  "description": "three.js car model and view: real dimensions, wheels, cockpit view and motion animation.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/vehicle"
+  ],
+  "dependencies": [
+    "kit/camera",
+    "kit/random"
+  ],
+  "engines": [
+    "three@0.170.0"
+  ],
+  "runtime": "three.js",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [],
+    "integrationTests": [
+      "packages/kit/tests/kit.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

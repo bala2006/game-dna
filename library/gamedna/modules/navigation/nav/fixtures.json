@@ -1,0 +1,143 @@
+{
+  "module": "kit/nav",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "shortest-path-goes-around-a-wall",
+      "call": "findPath",
+      "args": [
+        {
+          "$grid": {
+            "width": 5,
+            "height": 5,
+            "walls": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "expect": {
+        "cost": 8.82842712474619,
+        "cells": {
+          "$length": 9
+        }
+      }
+    },
+    {
+      "id": "no-path-when-a-column-is-fully-blocked",
+      "call": "findPath",
+      "args": [
+        {
+          "$grid": {
+            "width": 5,
+            "height": 5,
+            "walls": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "expect": null
+    },
+    {
+      "id": "line-of-sight-stops-at-a-wall",
+      "call": "losClear",
+      "args": [
+        {
+          "$grid": {
+            "width": 5,
+            "height": 5,
+            "walls": [
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        }
+      ],
+      "expect": false
+    },
+    {
+      "id": "line-of-sight-clear-down-an-open-column",
+      "call": "losClear",
+      "args": [
+        {
+          "$grid": {
+            "width": 5,
+            "height": 5,
+            "walls": [
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 4
+        }
+      ],
+      "expect": true
+    }
+  ]
+}

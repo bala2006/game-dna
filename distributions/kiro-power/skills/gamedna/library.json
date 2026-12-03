@@ -1,0 +1,78 @@
+{
+  "$schema": "../schemas/library.schema.json",
+  "id": "gamedna",
+  "name": "GameDNA",
+  "version": "3.0.0-dev",
+  "schemaVersion": 1,
+  "license": "MIT",
+  "root": "SKILL.md",
+  "registry": {
+    "index": "registry/index.json",
+    "skills": "registry/skills.json",
+    "agents": "registry/agents.json",
+    "modules": "registry/modules.json",
+    "engines": "registry/engines.json",
+    "categories": "registry/categories/"
+  },
+  "categories": [
+    "architecture",
+    "game-design",
+    "gameplay",
+    "simulation",
+    "graphics",
+    "animation",
+    "world-design",
+    "interaction",
+    "user-experience",
+    "audio",
+    "optimization",
+    "verification"
+  ],
+  "moduleCategories": [
+    "core",
+    "math",
+    "camera",
+    "physics",
+    "character",
+    "vehicle",
+    "animation",
+    "combat",
+    "ai",
+    "navigation",
+    "world",
+    "rendering",
+    "input",
+    "audio",
+    "feedback",
+    "inventory",
+    "persistence",
+    "assets"
+  ],
+  "roles": [
+    "director",
+    "producer",
+    "gameplay-engineer",
+    "simulation-engineer",
+    "world-designer",
+    "graphics-engineer",
+    "animation-engineer",
+    "interaction-engineer",
+    "experience-designer",
+    "audio-engineer",
+    "performance-engineer",
+    "quality-engineer"
+  ],
+  "engines": [
+    "phaser",
+    "threejs",
+    "unity",
+    "godot",
+    "unreal",
+    "generic"
+  ],
+  "distribution": {
+    "entryPoint": "SKILL.md",
+    "guideFileName": "GUIDE.md",
+    "note": "Hosts that discover nested SKILL.md files would load every skill guide. Distributions rename each nested SKILL.md to GUIDE.md and rewrite the path fields in registry/ to match. The canonical library keeps SKILL.md everywhere."
+  }
+}

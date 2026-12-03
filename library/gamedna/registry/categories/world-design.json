@@ -1,0 +1,87 @@
+{
+  "category": "world-design",
+  "skills": [
+    {
+      "id": "level-design",
+      "category": "world-design",
+      "description": "Level layout, critical path, connectivity, reachability under the real movement rules, landmarks and sightlines, optional paths and secrets. Use when building or reviewing a level, track, map or arena. Not for terrain and generators (world-generation), teaching order (pacing-and-onboarding) or jump tuning (character-movement).",
+      "path": "skills/world-design/level-design/SKILL.md",
+      "owner": "world-designer",
+      "topics": [
+        "level layout",
+        "critical path",
+        "level connectivity",
+        "reachability",
+        "landmarks and sightlines",
+        "optional paths and secrets"
+      ],
+      "engines": [
+        "portable"
+      ],
+      "kit": [
+        "kit/rooms",
+        "kit/nav",
+        "kit/controller",
+        "kit/world"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-movement",
+        "pacing-and-onboarding",
+        "world-generation"
+      ],
+      "roles": [
+        "world-designer"
+      ],
+      "notFor": "terrain and generators (world-generation), teaching order (pacing-and-onboarding) or jump tuning (character-movement).",
+      "verifySummary": "One scenario per level replays a recorded input sequence to `levelComplete`. Rerun every playthrough after any movement or tuning change."
+    },
+    {
+      "id": "world-generation",
+      "category": "world-design",
+      "description": "Seeded terrain, noise, roads and paths, vegetation scatter, dungeons, navigation grids, spatial indexes, streaming and terrain level of detail. Use when building the ground a game happens on, or when it looks tiled, empty or wrong in size. Not for routes and gating (level-design) or surface shading (rendering-and-lighting).",
+      "path": "skills/world-design/world-generation/SKILL.md",
+      "owner": "world-designer",
+      "topics": [
+        "terrain",
+        "noise functions",
+        "seeded generation",
+        "roads and paths",
+        "vegetation scatter",
+        "procedural dungeons",
+        "environment placement",
+        "navigation grids",
+        "spatial partitioning",
+        "world streaming",
+        "terrain level of detail"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/world",
+        "kit/random",
+        "kit/rooms",
+        "kit/nav"
+      ],
+      "requires": [],
+      "related": [
+        "enemy-ai",
+        "level-design",
+        "performance-budgets",
+        "procedural-assets"
+      ],
+      "roles": [
+        "world-designer"
+      ],
+      "notFor": "routes and gating (level-design) or surface shading (rendering-and-lighting).",
+      "verifySummary": "Same seed, same layout hash; another seed differs."
+    }
+  ],
+  "roles": [
+    "world-designer"
+  ]
+}

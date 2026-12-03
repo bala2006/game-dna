@@ -1,120 +1,77 @@
-# <span style="color:#B84D73">🧬 GameDNA 2.0 migration strategy</span>
+# <span style="color:#B84D73">🧬 Migrating from GameDNA 2.0 to 3.0</span>
 
-This document records how GameDNA 1.x was classified before any implementation code changed, the order of the migration and where it deviates from the specification. The target design is in `docs/ARCHITECTURE.md`.
+GameDNA 3.0 changes where files live and how hosts load them. This page lists every change that affects existing users and existing repository work. The 2.0 documents are in `docs/archive/`. The resource-by-resource map is in `docs/MIGRATION_INVENTORY.md`.
 
 Reading key:
 
 | Symbol | Meaning |
 |---|---|
-| 🔎 | Investigation and baseline |
-| 🔀 | Component classification |
-| 📅 | Phase order |
-| 🚧 | Deviations and limitations |
+| 🔀 | What moved or changed |
+| 📅 | Dates and history |
+| 🚧 | What changed behavior and what is still open |
 
-## <span style="color:#B84D73">🔎 1. Baseline</span>
+## <span style="color:#B84D73">🔀 1. What moved</span>
 
-Measured on `main` at commit `5497d28` before the branch was created, on Node 22.23.4:
-
-| Check | Result |
+| 2.0 location | 3.0 location |
 |---|---|
-| `npm ci` | 266 packages installed |
-| `npm run typecheck` | Passed |
-| `npm run check:docs` | 7 files, 0 problems |
-| `npx vitest --run` | 16 files, 232 tests passed |
-| `npm run build` | Workbench, Power bundle and four games built; bridge check passed; tree clean afterwards |
-| `npm run test:e2e` | Not run at baseline: no Chromium installed in the sandbox at that point |
+| `power/skills/<name>/` | `library/gamedna/skills/<category>/<name>/` (22 guides) |
+| `power/skills/phaser-starter`, `power/skills/threejs-kit` | `library/gamedna/engines/phaser/`, `library/gamedna/engines/threejs/` |
+| `power/skills/gamedna-director/` | `library/gamedna/agents/director.md`, `library/gamedna/orchestration/`, `library/gamedna/genres/`, `library/gamedna/contracts/` |
+| `power/plugin.json` | `integrations/kiro/power.json`, generated to `distributions/kiro-power/plugin.json` |
+| `packages/kit/src/*.ts` (module code) | `library/gamedna/modules/<category>/<name>/implementation.ts`. `packages/kit/src/` holds generated facades. |
+| `power/kit/` (copy) | Generated to `distributions/kiro-power/kit/src/` (flattened) |
+| `integration/kiro/agents/*.md` (10 agents) | `library/gamedna/agents/*.md` (12 roles), generated to `distributions/kiro/agents/*.json` |
+| `integration/kiro/steering/gamedna.md` | Removed. Nothing is installed as always-on steering. |
+| `integration/kiro/installation/install.mjs` | `scripts/install.mjs`. The old path forwards to it. |
+| `scripts/validate-knowledge.mjs` (agent checks) | `scripts/validate-library.mjs` |
+| `scripts/build-power.mjs` | `scripts/build-distributions.mjs` |
+| `apps/` | `examples/` |
+| `docs/ARCHITECTURE.md`, `docs/INSTALL.md`, `docs/MIGRATION.md` (2.0) | `docs/archive/` |
 
-The repository was investigated by focused sub-agents: one traced the MCP, experiment and bridge dependencies, one mapped the Kit, starter, assets, apps and skills, one read the official Kiro documentation, and one studied the two reference repositories and the Kiroween rules.
+Outdated Kiro artifacts in the repository, such as the 2.0 specs under `.kiro/specs/` and the app specs under `examples/*/.kiro/`, are kept as history.
 
-## <span style="color:#B84D73">🔀 2. Component classification</span>
+## <span style="color:#B84D73">🔀 2. Renamed roles and skills</span>
 
-### <span style="color:#9A7B5F">2.1 Packages</span>
+| 2.0 name | 3.0 name |
+|---|---|
+| `gamedna-director` | `director` |
+| `gamedna-gameplay` | `gameplay-engineer` |
+| `gamedna-simulation` | `simulation-engineer` |
+| `gamedna-world` | `world-designer` |
+| `gamedna-visual` | `graphics-engineer` |
+| `gamedna-motion` | `animation-engineer` |
+| `gamedna-interaction` | `interaction-engineer` |
+| `gamedna-experience` | `experience-designer` |
+| `gamedna-performance` | `performance-engineer` |
+| `gamedna-quality` | `quality-engineer` |
+| (none) | `producer` (new) |
+| (none) | `audio-engineer` (new; takes the audio skill from the experience role) |
 
-| Component | Class | Reason |
-|---|---|---|
-| `packages/kit` | Improve | Working, tested 3D foundation. Gains collision, controllers, vehicle handling, AI, navigation, events, saves, inventory, level generation, pooling, feedback, contracts and disposal. |
-| `packages/starter` | Refactor | The fixed-step base and scene glue stay. The bridge-only `controlled` flag and dev hooks go. |
-| `packages/assets` | Retain | Deterministic generators used by the Phaser games. Only its MCP consumer disappears. |
-| `packages/core` | Refactor | Scenario runner, assertions, traces, metrics, PRNG re-export, errors and Node file helpers stay. Experiments, decisions, design validation, reports and revisions go. |
-| `packages/mcp` | Remove | Own MCP server, browser sessions, observation pipeline, experiments, verification orchestration. Kiro does this natively. |
-| `packages/workbench` | Remove | Comparison UI served only by the MCP server. |
-| `packages/phaser-adapter` | Remove | The `window.__GAMEDNA__` bridge existed only for MCP sessions and workbench previews. Headless tests never used it. |
+The skill names in 2.0 did not change. The two engine skills became engine profiles, so `phaser-starter` and `threejs-kit` are no longer skill names.
 
-### <span style="color:#9A7B5F">2.2 Applications</span>
+The evaluation scorer still accepts the 2.0 names as aliases. The 2.0 dataset and its results are unchanged, so the historical scores still apply to the 2.0 labels.
 
-| Component | Class | Reason |
-|---|---|---|
-| `apps/gravity-shift` | Refactor | Drop the dev bridge. Move tile collision and platformer movement onto Kit modules with the same behavior. |
-| `apps/neon-survivor` | Refactor | Drop the dev bridge. Use Kit steering, state machine, pooling and feedback timers. |
-| `apps/ridgeline-racer` | Improve | Use Kit vehicle handling and path index; add contracts. |
-| `apps/trail-walk` | Improve | Use Kit collision and the ground controller; add contracts. |
-| `.gamedna/decisions.json`, `evidence/`, `experiments/`, `reports/` | Remove | Experiment records. |
-| `.gamedna/scenarios/`, `assets-manifest.json` | Retain | Scenario tests and asset provenance. |
-| `.gamedna/project.json` | Refactor | Keeps parameters and metrics used by tests; loses harness and command fields used only by MCP. |
+## <span style="color:#B84D73">🔀 3. Kiro behavior changes</span>
 
-### <span style="color:#9A7B5F">2.3 Power, scripts and configuration</span>
+- Kiro custom agents are now JSON files in `.kiro/agents/`, as the Kiro custom agents documentation describes. The 2.0 installer wrote Markdown agents with YAML frontmatter.
+- Each Kiro agent lists one resource, the root skill. The 2.0 agents listed each domain skill they needed.
+- The always-on steering file is gone. Kiro now loads GameDNA only when a request matches the root skill description.
+- The 2.0 manifest at `.kiro/gamedna-install.json` is read once and then retired. The new manifest is `.gamedna/install-kiro.json`. Files from the 2.0 install are removed when they are unchanged, and kept when edited.
 
-| Component | Class | Reason |
-|---|---|---|
-| `power/skills` | Replace | 20 skills with overlapping ownership become 25 skills with one owner and topic list each, portable guidance in the body and engine detail in references. |
-| `power/server`, `power/mcp.json` | Remove | Bundled MCP server and workbench. |
-| `power/plugin.json` | Improve | Describes the skills-only Power. |
-| `power/kit` | Retain | Generated copy of the Kit for games outside this repository. |
-| `scripts/build-power.mjs` | Replace | Becomes a Kit copy step only. |
-| `scripts/bench-mcp.mjs`, `scripts/check-prod-bridge.mjs` | Remove | MCP latency and bridge-leak checks. |
-| `scripts/check-docs.mjs`, `scripts/copy-licenses.mjs` | Retain | Independent of MCP. |
-| `scripts/regression-hook.mjs` | Improve | Drop references to removed packages. |
-| `tests/e2e/mcp-browser.e2e.test.ts` | Replace | Its production-build smoke test of the Phaser games moves to an ordinary Playwright test. |
-| `tests/e2e/kit-browser.ts` and the Kit app tests | Retain | Ordinary browser tests; Playwright moves to the root devDependencies. |
-| `tests/skills.test.ts` | Replace | Superseded by `scripts/validate-knowledge.mjs` and its test. |
-| `.kiro/settings/mcp.json`, `.kiro/hooks/power-bundle.json` | Remove | Started and rebuilt the MCP server. |
-| `.kiro/steering/*` | Improve | Describe 2.0. |
-| `.kiro/specs/gamedna-mvp` | Retain | Historical spec of 1.x, marked superseded. |
-| `docs/BENCHMARKS.md` | Replace | MCP latency results become `docs/EVALUATION.md`. |
-| `docs/GameDNA_PRD_v1.1_Kiroween.md` | Retain | Historical product document, marked superseded. |
+## <span style="color:#B84D73">📅 4. Repository migration steps</span>
 
-This chart counts the rows in sections 2.1 to 2.3 by class.
+If you have a fork or a local clone of 2.0:
 
-```mermaid
-pie showData
-  title Components by class
-  "Retain" : 7
-  "Improve" : 6
-  "Refactor" : 5
-  "Replace" : 5
-  "Remove" : 7
-```
+1. Pull the `feat/gamedna-portable-architecture` branch, or `main` after the pull request is merged.
+2. Run `npm ci`.
+3. Remove the 2.0 Kiro installation from your game: delete `.kiro/skills/gamedna-*/`, `.kiro/agents/gamedna-*.md` and `.kiro/steering/gamedna.md` where they came from GameDNA. The installer does this automatically when you run it, but only for files it can prove it installed.
+4. Install 3.0: `node scripts/install.mjs --host kiro --project ./my-game`.
+5. Run `node scripts/install.mjs --host kiro --project ./my-game --verify`.
 
-## <span style="color:#B84D73">📅 3. Phase order</span>
+## <span style="color:#B84D73">🚧 5. What is not done</span>
 
-The phases follow the specification with one change: the foundation modules land before the skills, so every skill can point at code that already exists and the knowledge validator can check those references from the first commit that adds them.
-
-```mermaid
-flowchart TD
-  A["Phase 1: architecture and migration docs"] --> B["Phase 2: remove experiments, bridge and MCP"]
-  B --> C["Phase 3: fingerprint and Game Contracts"]
-  C --> D["Phase 6: foundation modules"]
-  D --> E["Phase 7: demo migration"]
-  E --> F["Phase 4: skills"]
-  F --> G["Phase 5: agents, Director, installer"]
-  G --> H["Phase 8: knowledge validation"]
-  H --> I["Phase 9: evaluations and benchmarks"]
-  I --> J["Phase 10 and 11: docs, release, PR"]
-  classDef kiro fill:#6B2038,stroke:#6B2038,color:#FAF7F2
-  classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
-  classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
-  class A,B,C,D,E,F,G,H,I gd
-  class J game
-```
-
-Every phase ends with typecheck, the unit suite and the docs check passing before it is committed.
-
-## <span style="color:#B84D73">🚧 4. Deviations and limitations</span>
-
-| Specification item | Decision | Reason |
-|---|---|---|
-| Phase order 4, 5 before 6 | Foundation first | Skills reference real modules; validation stays green per commit |
-| Custom agents inside the Power | Shipped in `integration/kiro/agents/` with an installer | Kiro Powers bundle only skills and MCP servers |
-| Director as main agent everywhere | Custom agent on IDE and CLI, skill on Web | Kiro Web runs custom agents only as sub-agents |
-| Nested delegation by specialists | Disabled by tool configuration | Undocumented in Kiro outside Workflows; configuration is enforceable, prompts are not |
-| Native activation telemetry | Not available | Evaluations measure simulated selection and say so |
+- Engine and browser parts of `character`, `input` and `loop` are adapter files beside the pure implementations.
+- New in this release: `combat/health`, `audio/voices` and `camera/shots`. Camera shake stays in `feedback`. Mixing, music layers and combat beyond health and damage are not built.
+- Unity, Godot and Unreal Engine have profiles with status `unknown`. No code or tests exist for them.
+- Live activation in Kiro, Codex and Claude Code has not been run in this repository.
+- The 2.0 evaluation results remain valid for the 2.0 layout only. Activation, context-efficiency and portability evaluations are defined in `docs/EVALUATION.md` and have not been run.

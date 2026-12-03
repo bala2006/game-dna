@@ -1,5 +1,8 @@
 # <span style="color:#B84D73">🧬 GameDNA 2.0 capability catalog</span>
 
+> [!NOTE]
+> Verification status for the 3.0 branch is in `CHANGELOG.md` and `README.md`. Rows that name 2.0 facts (such as the 25 skills) describe the 2.0 release.
+
 This catalog lists what GameDNA 2.0 does, what is verified, what is not, and what is planned. Counts come from `npx vitest --run` on 28 November 2026: 409 tests in 45 files, all passing.
 
 Reading key for this document:
@@ -43,9 +46,9 @@ flowchart TD
 | Installer: copy, keep user edits, uninstall, dry run, CLI exit codes | `tests/install.test.ts` | 7 |
 | Evaluation dataset (495 cases) and scorer | `tests/evaluation.test.ts`, `npm run check:eval` in CI | 6 |
 | Scope check for files written by a delegated agent | `tests/scope-check.test.ts` | 6 |
-| Game Contracts in typed source | `packages/kit/tests/contracts.test.ts`, the Ridgeline Racer and Trail Walk contract tests | 9 |
+| Game Contracts in typed source | `library/gamedna/modules/core/contracts/implementation.test.ts`, the Ridgeline Racer and Trail Walk contract tests | 9 |
 | Kit modules: 24 modules in `packages/kit/src` | `packages/kit/tests/*.test.ts` | 241 |
-| Demo games: scenarios, property tests, the Gravity Shift squash, Ridgeline audio and reduced motion, Trail Walk and Ridgeline simulation | `apps/*/tests/*.test.ts` | 63 |
+| Demo games: scenarios, property tests, the Gravity Shift squash, Ridgeline audio and reduced motion, Trail Walk and Ridgeline simulation | `examples/*/tests/*.test.ts` | 63 |
 | Deterministic scenario runner, assertions and tuning-parameter checks | `packages/core/tests/*.test.ts` | 22 |
 | Starter fixed-step base and Phaser configuration | `packages/starter/tests/*.test.ts` | 12 |
 | Procedural asset generators and manifests | `packages/assets/tests/assets.test.ts` | 25 |
@@ -60,13 +63,13 @@ flowchart TD
 |---|---|---|
 | Per-specialist `skill://` scoping | Not enforced on Kiro Web, and not checked on Kiro IDE or CLI | In the observed Kiro Web runs, a specialist still listed all 25 skills (`evaluations/delegation/README.md`) |
 | Director as the main custom agent | Not run on Kiro IDE or CLI | Needs a Kiro IDE or CLI session |
-| Importing `power/` through the Powers panel | Not run for GameDNA 2.0 | Needs the Kiro Powers panel with the 2.0 folder |
+| Importing `distributions/kiro-power/` through the Powers panel | Not run for GameDNA 2.0 | Needs the Kiro Powers panel with the 2.0 folder |
 | `stage.dispose` | Checked once in Chromium with a throwaway harness | Not added to the test suite |
 | Phone input and audio: gamepad, multi-touch, audio unlock on `touchend` | Unit tests with fake objects only | Needs a phone and a gamepad |
 | Ridgeline Racer reduced motion and Kit shadow snapping | Unit tests only; no browser check of the picture | Needs a visual check |
 | Gravity Shift landing squash | Scene test with fake sprites; no browser check | Needs a visual check |
 | Terrain seams and octaves in `heightfieldGeometry` | Normals and positions agree in the Kit tests | Not rendered in a browser |
-| `single-file.mjs` for the Phaser games | Runtime-built loader paths are not inlined, so the packed Phaser games do not load from `file://` | Documented in `power/skills/threejs-kit/references/three.md` |
+| `single-file.mjs` for the Phaser games | Runtime-built loader paths are not inlined, so the packed Phaser games do not load from `file://` | Documented in `library/gamedna/engines/threejs/references/three.md` |
 
 ## <span style="color:#B84D73">📊 4. Experimental</span>
 
@@ -89,9 +92,9 @@ flowchart TD
 | `cell` option of `createPathIndex` | Accepted and ignored | Two app callers still pass it. Removing it is a follow-up that edits those callers. |
 | Terrain streaming and level of detail | Not built | Not in GameDNA 2.0 Requirement 4.1. |
 | Perception, attack tokens, wave budgets, suspension, an audio mixer with a voice limit, a texture-memory estimator and a 2D camera helper | Not built | Not in GameDNA 2.0 Requirement 4.1, and no demo game needs them. |
-| Power outside this repository | Ships only `power/kit` | No `@gamedna/starter` or `@gamedna/core` is installed there, so no scene helpers or runScenario. |
+| Power outside this repository | Ships only `distributions/kiro-power/kit` | No `@gamedna/starter` or `@gamedna/core` is installed there, so no scene helpers or runScenario. |
 | Phaser demo games | No development hook | Their browser test checks only that they boot. |
-| `npm run check:power` on Windows | Fails | The script uses the POSIX `test -z` command. CI on Linux runs the same freshness check and passes. |
+| `npm run check:distributions` on Windows | Fails | The script uses the POSIX `test -z` command. CI on Linux runs the same freshness check and passes. |
 | Entrant originality review and organizer rules | Pending | `docs/ORIGINALITY.md`, section 4. |
 
 ## <span style="color:#B84D73">🚀 6. Planned</span>

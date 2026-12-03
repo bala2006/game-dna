@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/<name>",
+  "category": "<category from library.json moduleCategories>",
+  "description": "<At least 40 characters: what the module does, in one sentence.>",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": ["kit/<name>"],
+  "dependencies": [],
+  "engines": ["portable"],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": ["library/gamedna/modules/<category>/<name>/implementation.test.ts"]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

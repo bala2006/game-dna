@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/collision",
+  "category": "physics",
+  "description": "Collision tests, push-outs, casts, a tile-grid mover and a spatial hash.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/collision"
+  ],
+  "dependencies": [
+    "kit/random"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "implementation.test.ts"
+    ],
+    "integrationTests": [
+      "packages/kit/tests/controller.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

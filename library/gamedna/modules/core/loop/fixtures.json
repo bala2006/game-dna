@@ -1,0 +1,39 @@
+{
+  "module": "kit/loop",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "fixed-steps-at-60-hz",
+      "construct": {
+        "fn": "FixedStepClock",
+        "args": [
+          60
+        ],
+        "new": true
+      },
+      "steps": [
+        {
+          "method": "advance",
+          "args": [
+            50
+          ],
+          "expect": 3
+        },
+        {
+          "method": "advance",
+          "args": [
+            10
+          ],
+          "expect": 0
+        },
+        {
+          "method": "advance",
+          "args": [
+            10
+          ],
+          "expect": 1
+        }
+      ]
+    }
+  ]
+}

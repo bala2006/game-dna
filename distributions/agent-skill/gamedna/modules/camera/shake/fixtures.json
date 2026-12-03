@@ -1,0 +1,121 @@
+{
+  "module": "kit/shake",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "add-clamps-trauma-to-one",
+      "construct": {
+        "fn": "createShake",
+        "args": [
+          {
+            "seed": 1
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "add",
+          "args": [
+            5
+          ]
+        },
+        {
+          "get": "trauma",
+          "expect": 1
+        }
+      ]
+    },
+    {
+      "id": "trauma-decays-at-its-rate",
+      "construct": {
+        "fn": "createShake",
+        "args": [
+          {
+            "seed": 1,
+            "decay": 1
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "add",
+          "args": [
+            0.8
+          ]
+        },
+        {
+          "method": "update",
+          "args": [
+            0.5
+          ]
+        },
+        {
+          "get": "trauma",
+          "expect": 0.3
+        }
+      ]
+    },
+    {
+      "id": "reduced-motion-gives-no-offset-but-still-decays",
+      "construct": {
+        "fn": "createShake",
+        "args": [
+          {
+            "seed": 1,
+            "reducedMotion": true,
+            "decay": 1
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "add",
+          "args": [
+            1
+          ]
+        },
+        {
+          "method": "update",
+          "args": [
+            0.1
+          ],
+          "expect": {
+            "x": 0,
+            "y": 0,
+            "angle": 0
+          }
+        },
+        {
+          "get": "trauma",
+          "expect": 0.9
+        }
+      ]
+    },
+    {
+      "id": "reset-clears-trauma",
+      "construct": {
+        "fn": "createShake",
+        "args": [
+          {
+            "seed": 1
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "add",
+          "args": [
+            0.5
+          ]
+        },
+        {
+          "method": "reset"
+        },
+        {
+          "get": "trauma",
+          "expect": 0
+        }
+      ]
+    }
+  ]
+}

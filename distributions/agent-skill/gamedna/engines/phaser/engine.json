@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/engine.schema.json",
+  "id": "phaser",
+  "name": "Phaser",
+  "version": "3.90.0",
+  "language": "typescript",
+  "status": "reference-tested",
+  "detection": { "strong": ["package.json dependency phaser", "imports from 'phaser'"], "supporting": ["vite.config", "index.html entry point"] },
+  "profile": "profile.md",
+  "evidence": ["library/gamedna/engines/phaser/profile.md", "packages/starter/tests", "examples/gravity-shift/tests", "examples/neon-survivor/tests"],
+  "notes": "2D reference games. Tested only at the version above."
+}

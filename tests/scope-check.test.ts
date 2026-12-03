@@ -4,9 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 // @ts-expect-error plain ESM script without type declarations
-import { classify, globToRegExp } from '../power/skills/gamedna-director/scripts/scope-check.mjs';
+import { classify, globToRegExp } from '../library/gamedna/scripts/scope-check.mjs';
 
-const script = path.resolve(import.meta.dirname, '../power/skills/gamedna-director/scripts/scope-check.mjs');
+const script = path.resolve(import.meta.dirname, '../library/gamedna/scripts/scope-check.mjs');
 const tmp = mkdtempSync(path.join(os.tmpdir(), 'gamedna-scope-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 

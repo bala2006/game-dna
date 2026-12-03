@@ -1,0 +1,50 @@
+{
+  "category": "architecture",
+  "skills": [
+    {
+      "id": "game-architecture",
+      "category": "architecture",
+      "description": "How game code is organized. Update order, flow states, scene setup and teardown, entity records, gameplay events, asset loading, data-driven content, saves and migrations. Use when restarts leak state, systems call each other mid-update or saves break. Not for the timestep (fixed-step-simulation) or rule design (game-mechanics).",
+      "path": "skills/architecture/game-architecture/SKILL.md",
+      "owner": "gameplay-engineer",
+      "topics": [
+        "game loop structure",
+        "scene lifecycle",
+        "state machines",
+        "entity architecture",
+        "gameplay events",
+        "resource loading",
+        "data-driven content",
+        "save and load",
+        "serialization and migration"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/fsm",
+        "kit/events",
+        "kit/save",
+        "kit/contracts",
+        "kit/pool",
+        "starter"
+      ],
+      "requires": [],
+      "related": [
+        "enemy-ai",
+        "fixed-step-simulation",
+        "game-mechanics"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ],
+      "notFor": "the timestep (fixed-step-simulation) or rule design (game-mechanics).",
+      "verifySummary": "`snapshot()` after a restart equals `snapshot()` after `reset` with the same seed."
+    }
+  ],
+  "roles": [
+    "gameplay-engineer"
+  ]
+}

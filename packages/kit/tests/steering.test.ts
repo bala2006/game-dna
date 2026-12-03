@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { createRng } from '../src/random.js';
-import { arrive, avoidObstacles, combine, createWander, evade, flee, integrate, pursue, seek, separation, truncate, vec2, wander, type Agent } from '../src/steering.js';
+import { createRng } from '../../../library/gamedna/modules/math/random/implementation.js';
+import { arrive, avoidObstacles, combine, createWander, evade, flee, integrate, pursue, seek, separation, truncate, vec2, wander, type Agent } from '../../../library/gamedna/modules/ai/steering/implementation.js';
 
 const agent = (x = 0, y = 0, vx = 0, vy = 0): Agent => ({ x, y, vx, vy });
 const dt = 1 / 60;

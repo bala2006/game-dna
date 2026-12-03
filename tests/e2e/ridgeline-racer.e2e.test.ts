@@ -25,7 +25,7 @@ const racing = (page: Page) => until(page, () => (window as unknown as Win).__ga
 const bearing = (s: State) => { const b = Math.atan2(s.car[0] - s.camera[0], s.car[1] - s.camera[2]) - s.heading; return Math.abs(Math.atan2(Math.sin(b), Math.cos(b))); };
 
 beforeAll(async () => {
-  server = await serveDist(path.join(root, 'apps/ridgeline-racer/dist'));
+  server = await serveDist(path.join(root, 'examples/ridgeline-racer/dist'));
   browser = await launchChromium();
 });
 afterAll(async () => {

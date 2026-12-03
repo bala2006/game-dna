@@ -1,0 +1,202 @@
+{
+  "module": "kit/contracts",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "id": "valid-contract-has-no-problems",
+      "call": "validateContracts",
+      "args": [
+        {
+          "name": "demo",
+          "spatial": {
+            "unit": "meter",
+            "up": "+y",
+            "forward": "+z",
+            "ground": "xz"
+          },
+          "simulation": {
+            "hz": 60,
+            "deterministic": true,
+            "order": [
+              "input",
+              "movement",
+              "rules"
+            ]
+          }
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "reports-each-problem-in-field-order",
+      "call": "validateContracts",
+      "args": [
+        {
+          "name": "",
+          "spatial": {
+            "unit": "inch",
+            "up": "+y",
+            "ground": "xz"
+          },
+          "simulation": {
+            "hz": -1,
+            "deterministic": true,
+            "order": [
+              "movement",
+              "movement"
+            ]
+          }
+        }
+      ],
+      "expect": [
+        "name must be a non-empty string",
+        "spatial.unit \"inch\" must be meter, pixel or tile",
+        "simulation.hz -1 must be an integer from 10 to 1000",
+        "simulation.order has duplicate systems"
+      ]
+    },
+    {
+      "id": "forward-axis-may-not-lie-on-up",
+      "call": "validateContracts",
+      "args": [
+        {
+          "name": "demo",
+          "spatial": {
+            "unit": "meter",
+            "up": "+y",
+            "forward": "+y",
+            "ground": "xz"
+          },
+          "simulation": {
+            "hz": 60,
+            "deterministic": true,
+            "order": [
+              "rules"
+            ]
+          }
+        }
+      ],
+      "expect": [
+        "spatial.forward must not lie on the up axis"
+      ]
+    },
+    {
+      "id": "frame-time-must-leave-room-for-rendering",
+      "call": "validateContracts",
+      "args": [
+        {
+          "name": "demo",
+          "spatial": {
+            "unit": "meter",
+            "up": "+y",
+            "ground": "xz"
+          },
+          "simulation": {
+            "hz": 60,
+            "deterministic": true,
+            "order": [
+              "rules"
+            ]
+          },
+          "performance": {
+            "targetFps": 60,
+            "targetHardware": "phone",
+            "simulationBudgetMs": 17
+          }
+        }
+      ],
+      "expect": [
+        "performance.simulationBudgetMs must leave frame time for rendering"
+      ]
+    },
+    {
+      "id": "ticks-for-50-ms-at-60-hz",
+      "call": "ticksFor",
+      "args": [
+        {
+          "simulation": {
+            "hz": 60
+          }
+        },
+        50
+      ],
+      "expect": 3
+    },
+    {
+      "id": "zero-ms-is-zero-ticks",
+      "call": "ticksFor",
+      "args": [
+        {
+          "simulation": {
+            "hz": 60
+          }
+        },
+        0
+      ],
+      "expect": 0
+    },
+    {
+      "id": "tiny-positive-time-is-one-tick",
+      "call": "ticksFor",
+      "args": [
+        {
+          "simulation": {
+            "hz": 60
+          }
+        },
+        1
+      ],
+      "expect": 1
+    },
+    {
+      "id": "step-seconds-at-60-hz",
+      "call": "stepSeconds",
+      "args": [
+        {
+          "simulation": {
+            "hz": 60
+          }
+        }
+      ],
+      "expect": 0.016666666666666666
+    },
+    {
+      "id": "budget-overrun-names-the-measured-cost",
+      "call": "checkBudget",
+      "args": [
+        {
+          "targetFps": 60,
+          "targetHardware": "phone",
+          "simulationBudgetMs": 4
+        },
+        {
+          "simulationMs": 5
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "overruns": [
+          "simulation 5.00 ms > 4 ms"
+        ]
+      }
+    },
+    {
+      "id": "budget-within-limit-passes",
+      "call": "checkBudget",
+      "args": [
+        {
+          "targetFps": 60,
+          "targetHardware": "phone",
+          "simulationBudgetMs": 4
+        },
+        {
+          "simulationMs": 3
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "overruns": []
+      }
+    }
+  ]
+}

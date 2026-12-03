@@ -1,0 +1,157 @@
+{
+  "category": "simulation",
+  "skills": [
+    {
+      "id": "character-movement",
+      "category": "simulation",
+      "description": "Platformer and on-foot 3D controllers. Acceleration and stopping, jump height and arc, coyote time, jump buffering, slopes, steps and surface friction. Use when movement feels floaty, slippery, stiff or unfair. Not for walls and tunneling (collision-and-response), cars (vehicle-dynamics) or juice (game-feel).",
+      "path": "skills/simulation/character-movement/GUIDE.md",
+      "owner": "simulation-engineer",
+      "topics": [
+        "character controllers",
+        "platformer movement",
+        "ground movement",
+        "jump tuning",
+        "coyote time",
+        "jump buffering",
+        "slopes and steps",
+        "momentum and friction"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/controller",
+        "kit/collision",
+        "starter",
+        "core"
+      ],
+      "requires": [],
+      "related": [
+        "collision-and-response",
+        "fixed-step-simulation",
+        "game-feel",
+        "input-and-controls"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ],
+      "notFor": "walls and tunneling (collision-and-response), cars (vehicle-dynamics) or juice (game-feel).",
+      "verifySummary": "`computeMetrics` from `@gamedna/core` on a jump scenario: `jump.apexHeight` within 6 px of `v²/2g`, `jump.timeToApex` near `T`."
+    },
+    {
+      "id": "collision-and-response",
+      "category": "simulation",
+      "description": "Collision shapes, contact detection and resolution, and broad phase. Use when bodies tunnel through walls, snag on seams, jitter in contact or overlap checks get slow. Not for movement feel (character-movement), driving (vehicle-dynamics) or the timestep (fixed-step-simulation).",
+      "path": "skills/simulation/collision-and-response/GUIDE.md",
+      "owner": "simulation-engineer",
+      "topics": [
+        "collision detection",
+        "collision response",
+        "collision shapes",
+        "broad phase",
+        "raycasts"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/collision",
+        "kit/contracts"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-movement",
+        "vehicle-dynamics"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ],
+      "notFor": "movement feel (character-movement), driving (vehicle-dynamics) or the timestep (fixed-step-simulation).",
+      "verifySummary": "Property test: from random start positions and velocities up to the game's maximum, a body never ends a tick inside a solid tile or box."
+    },
+    {
+      "id": "fixed-step-simulation",
+      "category": "simulation",
+      "description": "Tick rate, accumulator, integration order, render interpolation, determinism and seeded randomness. Use when speed or jump height changes with frame rate, motion stutters on fast displays, or replays diverge. Not for contacts (collision-and-response), movement tuning (character-movement) or frame cost (performance-budgets).",
+      "path": "skills/simulation/fixed-step-simulation/GUIDE.md",
+      "owner": "simulation-engineer",
+      "topics": [
+        "fixed timestep",
+        "numerical integration",
+        "render interpolation",
+        "determinism",
+        "seeded randomness",
+        "simulation and presentation separation"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/loop",
+        "kit/random",
+        "kit/contracts",
+        "starter",
+        "core"
+      ],
+      "requires": [],
+      "related": [
+        "collision-and-response",
+        "game-architecture",
+        "performance-budgets"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ],
+      "notFor": "contacts (collision-and-response), movement tuning (character-movement) or frame cost (performance-budgets).",
+      "verifySummary": "Five same-seed runs give `assessReproducibility(runs).status === 'stable'`."
+    },
+    {
+      "id": "vehicle-dynamics",
+      "category": "simulation",
+      "description": "Car handling with throttle, braking, speed-dependent steering, tire grip, drift, surface limits, wall hits and suspension. Use when a car pivots on the spot, feels on rails or on ice, spins out or sticks to walls. Not for car models (vehicle-design), chase cameras (camera-systems) or the timestep (fixed-step-simulation).",
+      "path": "skills/simulation/vehicle-dynamics/GUIDE.md",
+      "owner": "simulation-engineer",
+      "topics": [
+        "vehicle handling",
+        "tire grip",
+        "drift",
+        "suspension",
+        "braking",
+        "steering response"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/handling",
+        "kit/random",
+        "kit/contracts"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "collision-and-response",
+        "game-feel",
+        "vehicle-design"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ],
+      "notFor": "car models (vehicle-design), chase cameras (camera-systems) or the timestep (fixed-step-simulation).",
+      "verifySummary": "Full throttle from rest reaches 100 km/h within 10 percent of the target time."
+    }
+  ],
+  "roles": [
+    "simulation-engineer"
+  ]
+}

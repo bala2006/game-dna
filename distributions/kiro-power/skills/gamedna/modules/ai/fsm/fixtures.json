@@ -1,0 +1,74 @@
+{
+  "module": "kit/fsm",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "table-driven-transitions",
+      "construct": {
+        "fn": "createStateMachine",
+        "args": [
+          {
+            "initial": "idle",
+            "transitions": {
+              "idle": {
+                "start": "run"
+              },
+              "run": {
+                "stop": "idle"
+              }
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "send",
+          "args": [
+            "start"
+          ],
+          "expect": true
+        },
+        {
+          "get": "state",
+          "expect": "run"
+        },
+        {
+          "method": "send",
+          "args": [
+            "start"
+          ],
+          "expect": false
+        },
+        {
+          "get": "rejected",
+          "expect": 1
+        },
+        {
+          "method": "tick"
+        },
+        {
+          "method": "tick"
+        },
+        {
+          "get": "timeInState",
+          "expect": 2
+        },
+        {
+          "method": "send",
+          "args": [
+            "stop"
+          ],
+          "expect": true
+        },
+        {
+          "get": "state",
+          "expect": "idle"
+        },
+        {
+          "get": "timeInState",
+          "expect": 0
+        }
+      ]
+    }
+  ]
+}

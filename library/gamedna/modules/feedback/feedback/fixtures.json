@@ -1,0 +1,54 @@
+{
+  "module": "kit/feedback",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "id": "linear-identity",
+      "call": "linear",
+      "args": [
+        0.3
+      ],
+      "expect": 0.3
+    },
+    {
+      "id": "quad-out-half",
+      "call": "quadOut",
+      "args": [
+        0.5
+      ],
+      "expect": 0.75
+    },
+    {
+      "id": "cubic-out-half",
+      "call": "cubicOut",
+      "args": [
+        0.5
+      ],
+      "expect": 0.875
+    },
+    {
+      "id": "back-out-ends-at-one",
+      "call": "backOut",
+      "args": [
+        1
+      ],
+      "expect": 1
+    },
+    {
+      "id": "elastic-out-start",
+      "call": "elasticOut",
+      "args": [
+        0
+      ],
+      "expect": 0
+    },
+    {
+      "id": "elastic-out-end",
+      "call": "elasticOut",
+      "args": [
+        1
+      ],
+      "expect": 1
+    }
+  ]
+}

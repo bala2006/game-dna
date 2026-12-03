@@ -1,0 +1,33 @@
+{"id":"act-clear-001","category":"clear-game","prompt":"Create a racing game with drifting cars and lap times.","expect":"activate"}
+{"id":"act-clear-002","category":"clear-game","prompt":"Build a 3D exploration game with a walking character and a parked car.","expect":"activate"}
+{"id":"act-clear-003","category":"clear-game","prompt":"Implement enemy AI that patrols a corridor and chases the player when it sees them.","expect":"activate"}
+{"id":"act-clear-004","category":"clear-game","prompt":"Fix the character collision so the player stops at walls instead of sinking into them.","expect":"activate"}
+{"id":"act-clear-005","category":"clear-game","prompt":"Add camera shake to my game when the player takes damage.","expect":"activate"}
+{"id":"act-clear-006","category":"clear-game","prompt":"Optimize a Unity game's rendering. Frame time spikes near the forest.","expect":"activate"}
+{"id":"act-clear-007","category":"clear-game","prompt":"Build a Godot platformer with coyote time and a jump buffer.","expect":"activate"}
+{"id":"act-clear-008","category":"clear-game","prompt":"Write a custom game engine loop in C++ with a fixed timestep.","expect":"activate"}
+{"id":"act-clear-009","category":"clear-game","prompt":"Make a top-down survival game with waves of zombies and a crafting menu.","expect":"activate"}
+{"id":"act-clear-010","category":"clear-game","prompt":"Port the Phaser game's inventory system to C#.","expect":"activate"}
+{"id":"act-ambig-001","category":"ambiguous-game","prompt":"Make the jump feel better.","expect":"activate","context":"project contains a platformer game"}
+{"id":"act-ambig-002","category":"ambiguous-game","prompt":"The world looks flat. Add more depth.","expect":"activate","context":"project contains a three.js scene"}
+{"id":"act-ambig-003","category":"ambiguous-game","prompt":"The agent gets stuck behind the crate.","expect":"activate","context":"project contains a game with enemies"}
+{"id":"act-existing-001","category":"existing-game-change","prompt":"Change the sprint speed to 7 m/s.","expect":"activate","context":"project contains a game"}
+{"id":"act-existing-002","category":"existing-game-change","prompt":"Rename the HUD label from Score to Points.","expect":"activate","context":"project contains a game; a small edit to game work"}
+{"id":"act-empty-001","category":"empty-workspace","prompt":"I want to make a game about a lighthouse keeper. Where do I start?","expect":"activate","context":"empty folder"}
+{"id":"act-empty-002","category":"empty-workspace","prompt":"Set up a new React project with a login page.","expect":"stay-inactive","context":"empty folder"}
+{"id":"act-nongame-001","category":"non-game","prompt":"Create an Android expense tracker with monthly charts.","expect":"stay-inactive"}
+{"id":"act-nongame-002","category":"non-game","prompt":"Fix a React authentication component that loops on logout.","expect":"stay-inactive"}
+{"id":"act-nongame-003","category":"non-game","prompt":"Build an e-commerce application with a cart and checkout.","expect":"stay-inactive"}
+{"id":"act-nongame-004","category":"non-game","prompt":"Optimize this database query that joins three tables.","expect":"stay-inactive"}
+{"id":"act-nongame-005","category":"non-game","prompt":"Add camera permissions to our banking app's onboarding screen.","expect":"stay-inactive"}
+{"id":"act-nongame-006","category":"non-game","prompt":"Build a computer vision object tracking application for warehouse cameras.","expect":"stay-inactive"}
+{"id":"act-nongame-007","category":"non-game","prompt":"Write an agent that triages support tickets and routes them to teams.","expect":"stay-inactive"}
+{"id":"act-nongame-008","category":"non-game","prompt":"Render a physics-based bridge stress chart for our engineering report.","expect":"stay-inactive"}
+{"id":"act-nongame-009","category":"non-game","prompt":"Add animation to the marketing site's hero section.","expect":"stay-inactive"}
+{"id":"act-nongame-010","category":"non-game","prompt":"Make a world map component show our sales regions.","expect":"stay-inactive"}
+{"id":"act-mid-001","category":"mid-conversation-game","prompt":"Actually, forget the dashboard. Let's make a puzzle game instead, with sliding blocks.","expect":"activate","context":"previous turns were about a dashboard"}
+{"id":"act-mid-002","category":"mid-conversation-game","prompt":"Thanks. Now, for my game's level, add two more rooms.","expect":"activate","context":"previous turns built a game"}
+{"id":"act-away-001","category":"moving-away","prompt":"Okay, the game is done. Now write the deployment script for our internal wiki.","expect":"stay-inactive","context":"previous turns built a game"}
+{"id":"act-away-002","category":"moving-away","prompt":"Switch focus to the billing service and write its unit tests.","expect":"stay-inactive","context":"previous turns built a game"}
+{"id":"act-mention-001","category":"explicit-mention","prompt":"Use GameDNA to build a stealth game prototype.","expect":"activate"}
+{"id":"act-mention-002","category":"explicit-mention","prompt":"Use GameDNA to write a CLI for our invoices.","expect":"stay-inactive"}

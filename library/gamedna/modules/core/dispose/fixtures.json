@@ -1,0 +1,59 @@
+{
+  "module": "kit/dispose",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "mesh-counts-one-geometry-and-one-material",
+      "call": "disposeObject3D",
+      "args": [
+        {
+          "$mesh": true
+        }
+      ],
+      "expect": {
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "renderTargets": 0,
+        "others": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "tracker-frees-tracked-subtree-once",
+      "construct": {
+        "fn": "createResourceTracker",
+        "args": []
+      },
+      "steps": [
+        {
+          "method": "track",
+          "args": [
+            {
+              "$mesh": true
+            }
+          ]
+        },
+        {
+          "get": "size",
+          "expect": 1
+        },
+        {
+          "method": "dispose",
+          "expect": {
+            "geometries": 1,
+            "materials": 1,
+            "textures": 0,
+            "renderTargets": 0,
+            "others": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "get": "size",
+          "expect": 0
+        }
+      ]
+    }
+  ]
+}

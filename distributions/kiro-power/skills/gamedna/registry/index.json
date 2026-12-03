@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "library": "gamedna",
+  "version": "3.0.0-dev",
+  "root": "SKILL.md",
+  "counts": {
+    "skills": 22,
+    "agents": 12,
+    "modules": 32,
+    "engines": 6,
+    "categories": 12
+  },
+  "files": {
+    "skills": "registry/skills.json",
+    "agents": "registry/agents.json",
+    "modules": "registry/modules.json",
+    "engines": "registry/engines.json",
+    "categories": "registry/categories/"
+  },
+  "categories": [
+    {
+      "id": "architecture",
+      "file": "registry/categories/architecture.json",
+      "skills": 1
+    },
+    {
+      "id": "game-design",
+      "file": "registry/categories/game-design.json",
+      "skills": 1
+    },
+    {
+      "id": "gameplay",
+      "file": "registry/categories/gameplay.json",
+      "skills": 2
+    },
+    {
+      "id": "simulation",
+      "file": "registry/categories/simulation.json",
+      "skills": 4
+    },
+    {
+      "id": "graphics",
+      "file": "registry/categories/graphics.json",
+      "skills": 3
+    },
+    {
+      "id": "animation",
+      "file": "registry/categories/animation.json",
+      "skills": 2
+    },
+    {
+      "id": "world-design",
+      "file": "registry/categories/world-design.json",
+      "skills": 2
+    },
+    {
+      "id": "interaction",
+      "file": "registry/categories/interaction.json",
+      "skills": 2
+    },
+    {
+      "id": "user-experience",
+      "file": "registry/categories/user-experience.json",
+      "skills": 2
+    },
+    {
+      "id": "audio",
+      "file": "registry/categories/audio.json",
+      "skills": 1
+    },
+    {
+      "id": "optimization",
+      "file": "registry/categories/optimization.json",
+      "skills": 1
+    },
+    {
+      "id": "verification",
+      "file": "registry/categories/verification.json",
+      "skills": 1
+    }
+  ],
+  "roles": [
+    "animation-engineer",
+    "audio-engineer",
+    "director",
+    "experience-designer",
+    "gameplay-engineer",
+    "graphics-engineer",
+    "interaction-engineer",
+    "performance-engineer",
+    "producer",
+    "quality-engineer",
+    "simulation-engineer",
+    "world-designer"
+  ],
+  "engines": [
+    "generic",
+    "godot",
+    "phaser",
+    "threejs",
+    "unity",
+    "unreal"
+  ],
+  "rules": [
+    "Read this index first, then one category file or one registry query result.",
+    "Use every path field exactly as written. Paths are relative to the library root, except `evidence` and `integrationTests`, which name repository paths that a distribution does not ship.",
+    "Load a skill guide only when a decision needs it."
+  ]
+}

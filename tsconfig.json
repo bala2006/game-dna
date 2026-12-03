@@ -26,12 +26,13 @@
   "include": [
     "packages/*/src/**/*",
     "packages/*/tests/**/*",
-    "apps/*/src/**/*",
-    "apps/*/tests/**/*",
-    "apps/*/scripts/**/*.ts",
-    "apps/*/vite.config.ts",
+    "examples/*/src/**/*",
+    "examples/*/tests/**/*",
+    "examples/*/scripts/**/*.ts",
+    "examples/*/vite.config.ts",
     "vitest.config.ts",
     "tests/**/*.ts",
-    "vitest.e2e.config.ts"
+    "vitest.e2e.config.ts",
+    "library/gamedna/modules/**/*"
   ]
 }

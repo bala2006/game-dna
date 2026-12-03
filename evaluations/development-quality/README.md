@@ -59,3 +59,11 @@ Notes:
 2. Send the brief; save the agent's final report.
 3. Re-run the three commands, the runtime smoke and the metrics yourself.
 4. Copy each build to `blind/<letter>/` without `.gamedna/`, `.kiro/` and READMEs, shuffle letters, and have a reviewer who did not build them score with `rubric.md`.
+
+## Dataset and tools (added 2026-12-03)
+
+- `dataset/briefs.jsonl` holds five briefs. `lantern-keeper` is the 2026-11-27 brief, quoted from above. The other four are written for this dataset from the demo games in `examples/` (a platformer, a racer, a survivor and an exploration walk). Each names its definition-of-done commands and the rubric criteria it should exercise. None of the four has been built or scored.
+- `check.mjs` (`npm run check:quality`) validates the dataset: unique ids, briefs of at least 200 characters, a definition of done, provenance, and rubric criteria that exist in `rubric.md`. It builds and scores nothing.
+- `measure.mjs <project-dir>` prints the objective metrics from the Measurements table as JSON: source lines and files outside `src/kit/`, test files and cases, distinct Kit imports, and commit count. It reads files only. Run on `examples/gravity-shift`, it reports 6 source files, 644 lines, 4 test files with 12 test cases, and the `collision` and `controller` Kit modules. The counts were checked against grep.
+
+Not yet done: running the four configurations on the new briefs, the runtime smoke test, and the blind review. The blind review needs reviewers who did not build the games, and no live host run exists for GameDNA 3.0.

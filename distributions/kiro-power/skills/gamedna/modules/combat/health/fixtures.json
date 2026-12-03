@@ -1,0 +1,186 @@
+{
+  "module": "kit/health",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "armor-before-resistance",
+      "call": "resolveDamage",
+      "args": [
+        20,
+        {
+          "armor": 5,
+          "resistance": 0.5
+        }
+      ],
+      "expect": 7.5
+    },
+    {
+      "id": "armor-floors-at-zero",
+      "call": "resolveDamage",
+      "args": [
+        4,
+        {
+          "armor": 10
+        }
+      ],
+      "expect": 0
+    },
+    {
+      "id": "resistance-clamped-to-0.9",
+      "call": "resolveDamage",
+      "args": [
+        100,
+        {
+          "resistance": 2
+        }
+      ],
+      "expect": 10
+    },
+    {
+      "id": "invulnerability-in-ticks",
+      "scenario": "health",
+      "create": {
+        "max": 100,
+        "invulnerableTicks": 3
+      },
+      "steps": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "expect": {
+            "applied": 10,
+            "ignored": false,
+            "killed": false
+          }
+        },
+        {
+          "op": "damage",
+          "amount": 10,
+          "expect": {
+            "applied": 0,
+            "ignored": true,
+            "killed": false
+          }
+        },
+        {
+          "op": "tick",
+          "times": 3
+        },
+        {
+          "op": "damage",
+          "amount": 10,
+          "expect": {
+            "applied": 10,
+            "ignored": false,
+            "killed": false
+          }
+        },
+        {
+          "op": "expect",
+          "current": 80,
+          "alive": true
+        }
+      ]
+    },
+    {
+      "id": "killed-once-then-ignored",
+      "scenario": "health",
+      "create": {
+        "max": 10
+      },
+      "steps": [
+        {
+          "op": "damage",
+          "amount": 25,
+          "expect": {
+            "applied": 10,
+            "ignored": false,
+            "killed": true
+          }
+        },
+        {
+          "op": "damage",
+          "amount": 5,
+          "expect": {
+            "applied": 0,
+            "ignored": true,
+            "killed": false
+          }
+        },
+        {
+          "op": "heal",
+          "amount": 5,
+          "expect": 0
+        },
+        {
+          "op": "expect",
+          "current": 0,
+          "alive": false
+        }
+      ]
+    },
+    {
+      "id": "heal-caps-at-max",
+      "scenario": "health",
+      "create": {
+        "max": 50,
+        "start": 40
+      },
+      "steps": [
+        {
+          "op": "heal",
+          "amount": 30,
+          "expect": 10
+        },
+        {
+          "op": "expect",
+          "current": 50,
+          "alive": true
+        }
+      ]
+    },
+    {
+      "id": "invulnerability-exact-window",
+      "scenario": "health",
+      "create": {
+        "max": 100,
+        "invulnerableTicks": 2
+      },
+      "steps": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "expect": {
+            "applied": 10,
+            "ignored": false,
+            "killed": false
+          }
+        },
+        {
+          "op": "tick"
+        },
+        {
+          "op": "damage",
+          "amount": 10,
+          "expect": {
+            "applied": 0,
+            "ignored": true,
+            "killed": false
+          }
+        },
+        {
+          "op": "tick"
+        },
+        {
+          "op": "damage",
+          "amount": 10,
+          "expect": {
+            "applied": 10,
+            "ignored": false,
+            "killed": false
+          }
+        }
+      ]
+    }
+  ]
+}

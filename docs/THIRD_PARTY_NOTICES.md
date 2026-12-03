@@ -1,5 +1,8 @@
 # <span style="color:#B84D73">🧬 GameDNA third-party notices</span>
 
+> [!NOTE]
+> Paths use the 3.0 layout. The shipped games and their bundles are unchanged by the 3.0 restructure.
+
 GameDNA's own code is MIT licensed (see `LICENSE`). This file lists third-party code that GameDNA redistributes, the notices it requires, and the third-party material used for the Kiroween submission outside the games. It was checked against fresh game builds from `npm run build:apps` on 30 November 2026.
 
 Reading key for this document:
@@ -11,23 +14,23 @@ Reading key for this document:
 
 ## <span style="color:#B84D73">⚖️ 1. License notices</span>
 
-The four games in `apps/*` are the only builds GameDNA ships. The table lists every third-party component found inside their JavaScript bundles. Section 2 explains how each one was found.
+The four games in `examples/*` are the only builds GameDNA ships. The table lists every third-party component found inside their JavaScript bundles. Section 2 explains how each one was found.
 
 | Component | Version | License | Copyright holder | Redistributed in | In `dist/THIRD_PARTY_LICENSES.txt` |
 |---|---|---|---|---|---|
-| Phaser | 3.90.0 | MIT | Richard Davey, Phaser Studio Inc., 2024 | `apps/gravity-shift/dist` and `apps/neon-survivor/dist` | Yes |
+| Phaser | 3.90.0 | MIT | Richard Davey, Phaser Studio Inc., 2024 | `examples/gravity-shift/dist` and `examples/neon-survivor/dist` | Yes |
 | Matter.js, inside Phaser | 0.20.0 | MIT | Liam Brummitt and contributors | Both Phaser games | No |
 | eventemitter3, inside Phaser | Inlined by Phaser, which declares `^5.0.1`. 5.0.4 is installed | MIT | Arnout Kazemier, 2014 | Both Phaser games | No |
 | Earcut, inside Phaser | 2.2.4 | ISC | Mapbox, 2016 | Both Phaser games | No |
 | poly-decomp, inside Phaser | Not stated in Phaser's source | MIT | Stefan Hedman, 2013 | Both Phaser games | No |
 | RBush, forked as Phaser's `RTree` | Not stated in Phaser's source | MIT | Vladimir Agafonkin | Both Phaser games | No |
-| three.js, including the `three/addons` files the games import | 0.170.0 | MIT | three.js authors, 2010-2024 | `apps/ridgeline-racer/dist` and `apps/trail-walk/dist` | Yes |
+| three.js, including the `three/addons` files the games import | 0.170.0 | MIT | three.js authors, 2010-2024 | `examples/ridgeline-racer/dist` and `examples/trail-walk/dist` | Yes |
 | Vite module preload polyfill, 710 to 738 bytes minified | 7.3.8 | MIT | VoidZero Inc. and Vite contributors, 2019-present | All four games | No |
 
 The MIT and ISC licenses require the copyright notice and the permission notice to travel with redistributed copies. Each game build writes the full license text of its engine to `dist/THIRD_PARTY_LICENSES.txt`. The minified bundles keep no license comments, so the notices in Phaser's source files do not reach the build.
 
 > [!WARNING]
-> `dist/THIRD_PARTY_LICENSES.txt` lists only the engine. The six components marked "No" have no notice in the shipped builds yet. Section 1.1 holds their notice texts. The fix belongs in the build scripts in `apps/*/package.json` or `scripts/copy-licenses.mjs`, which this audit did not edit. `docs/ORIGINALITY.md` section 4 tracks it.
+> `dist/THIRD_PARTY_LICENSES.txt` lists only the engine. The six components marked "No" have no notice in the shipped builds yet. Section 1.1 holds their notice texts. The fix belongs in the build scripts in `examples/*/package.json` or `scripts/copy-licenses.mjs`, which this audit did not edit. `docs/ORIGINALITY.md` section 4 tracks it.
 
 Playwright, Vitest, TypeScript, tsx, fast-check and Zod are not redistributed. They run only during development and testing. Vite runs at build time, and only its module preload polyfill reaches the bundles. The game builds contain no Zod code and no development bridge. The Phaser games contain no three.js code, and the three.js games contain no Phaser code.
 
@@ -63,7 +66,7 @@ THIS SOFTWARE.
 
 ## <span style="color:#B84D73">🗜️ 2. Bundled code</span>
 
-The flowchart below shows the steps that each game's `build` script runs, as written in `apps/*/package.json`.
+The flowchart below shows the steps that each game's `build` script runs, as written in `examples/*/package.json`.
 
 ```mermaid
 flowchart TD
@@ -83,10 +86,10 @@ Each build has one JavaScript bundle in `dist/assets/`. The sizes are the ones V
 
 | Build | Bundle size | Third-party code found |
 |---|---|---|
-| `apps/gravity-shift/dist` | 1,229.39 kB | Phaser with Matter.js, eventemitter3, Earcut, poly-decomp and RBush; Vite polyfill |
-| `apps/neon-survivor/dist` | 1,226.96 kB | Phaser with Matter.js, eventemitter3, Earcut, poly-decomp and RBush; Vite polyfill |
-| `apps/ridgeline-racer/dist` | 599.57 kB | three.js; Vite polyfill |
-| `apps/trail-walk/dist` | 580.60 kB | three.js; Vite polyfill |
+| `examples/gravity-shift/dist` | 1,229.39 kB | Phaser with Matter.js, eventemitter3, Earcut, poly-decomp and RBush; Vite polyfill |
+| `examples/neon-survivor/dist` | 1,226.96 kB | Phaser with Matter.js, eventemitter3, Earcut, poly-decomp and RBush; Vite polyfill |
+| `examples/ridgeline-racer/dist` | 599.57 kB | three.js; Vite polyfill |
+| `examples/trail-walk/dist` | 580.60 kB | three.js; Vite polyfill |
 
 Vite resolves `phaser` to `node_modules/phaser/dist/phaser.esm.js` (the `module` field in Phaser's `package.json`). That file is prebuilt and has no imports. It already contains eventemitter3, Matter.js, poly-decomp, Earcut and RBush, so these reach both Phaser bundles. The bundles contain Matter.js warning strings (`Matter.Engine.update`, `Matter.Runner`), poly-decomp's `quickDecomp` and `makeCCW`, and eventemitter3's `prefixed` property. Phaser's `src/polyfills/AudioContextMonkeyPatch.js` (Apache-2.0, Chris Wilson) is not part of `phaser.esm.js`, and no string from it appears in the bundles.
 

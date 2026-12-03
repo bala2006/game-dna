@@ -1,0 +1,910 @@
+{
+  "modules": [
+    {
+      "id": "kit/behavior",
+      "category": "ai",
+      "description": "Behavior trees and utility scoring for agents, with per-agent run state.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/ai/behavior/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/ai/behavior/fixtures.json",
+      "guide": "modules/ai/behavior/GUIDE.md",
+      "tests": [
+        "modules/ai/behavior/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [
+        "enemy-ai"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/budget",
+      "category": "core",
+      "description": "Frame budgets: rolling frame statistics and a quality governor that steps quality down and back up.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/contracts"
+      ],
+      "implementation": "modules/core/budget/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/core/budget/fixtures.json",
+      "guide": "modules/core/budget/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/budget.test.ts"
+      ],
+      "skills": [
+        "performance-budgets"
+      ],
+      "roles": [
+        "performance-engineer"
+      ]
+    },
+    {
+      "id": "kit/camera",
+      "category": "camera",
+      "description": "Camera rigs with follow, orbit, fixed and mount views, field-of-view and pitch limits.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/camera/camera/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/camera/fixtures.json",
+      "guide": "modules/camera/camera/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/kit.test.ts",
+        "packages/kit/tests/stage.test.ts"
+      ],
+      "skills": [
+        "camera-systems"
+      ],
+      "roles": [
+        "interaction-engineer"
+      ]
+    },
+    {
+      "id": "kit/character",
+      "category": "animation",
+      "description": "Humanoid proportions, gait phase and pose math in implementation.ts (portable). The three.js rig, pose application and first-person hiding live in rig.ts.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "portable",
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/camera",
+        "kit/random"
+      ],
+      "implementation": "modules/animation/character/implementation.ts",
+      "adapters": [
+        "modules/animation/character/rig.ts"
+      ],
+      "fixtures": "modules/animation/character/fixtures.json",
+      "guide": "modules/animation/character/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
+      "skills": [
+        "art-direction",
+        "character-animation"
+      ],
+      "roles": [
+        "animation-engineer",
+        "graphics-engineer"
+      ]
+    },
+    {
+      "id": "kit/chase",
+      "category": "camera",
+      "description": "Chase camera pose: the camera sits behind the target on a circle of the chosen distance, following the heading. A yaw offset looks around without moving the camera.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/shots"
+      ],
+      "implementation": "modules/camera/chase/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/chase/fixtures.json",
+      "guide": "modules/camera/chase/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
+    },
+    {
+      "id": "kit/collision",
+      "category": "physics",
+      "description": "Collision tests, push-outs, casts, a tile-grid mover and a spatial hash.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/physics/collision/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/physics/collision/fixtures.json",
+      "guide": "modules/physics/collision/GUIDE.md",
+      "tests": [
+        "modules/physics/collision/implementation.test.ts"
+      ],
+      "integrationTests": [
+        "packages/kit/tests/controller.test.ts"
+      ],
+      "skills": [
+        "character-movement",
+        "collision-and-response",
+        "enemy-ai"
+      ],
+      "roles": [
+        "gameplay-engineer",
+        "simulation-engineer"
+      ]
+    },
+    {
+      "id": "kit/contracts",
+      "category": "core",
+      "description": "Game Contracts: typed, frozen shared facts (units, timestep, update order, events, budgets) validated at startup.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/contracts/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/core/contracts/fixtures.json",
+      "guide": "modules/core/contracts/GUIDE.md",
+      "tests": [
+        "modules/core/contracts/implementation.test.ts"
+      ],
+      "integrationTests": [
+        "packages/kit/tests/budget.test.ts",
+        "packages/kit/tests/events.test.ts"
+      ],
+      "skills": [
+        "collision-and-response",
+        "fixed-step-simulation",
+        "game-architecture",
+        "game-feel",
+        "game-mechanics",
+        "input-and-controls",
+        "pacing-and-onboarding",
+        "performance-budgets",
+        "vehicle-dynamics"
+      ],
+      "roles": [
+        "experience-designer",
+        "gameplay-engineer",
+        "interaction-engineer",
+        "performance-engineer",
+        "simulation-engineer"
+      ]
+    },
+    {
+      "id": "kit/controller",
+      "category": "character",
+      "description": "Platformer and on-foot character step functions over plain state, with no rendering or clocks.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/collision",
+        "kit/random"
+      ],
+      "implementation": "modules/character/controller/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/character/controller/fixtures.json",
+      "guide": "modules/character/controller/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/controller.test.ts"
+      ],
+      "skills": [
+        "character-movement",
+        "level-design"
+      ],
+      "roles": [
+        "simulation-engineer",
+        "world-designer"
+      ]
+    },
+    {
+      "id": "kit/dispose",
+      "category": "core",
+      "description": "Frees three.js geometries, materials and textures exactly once each, through a resource tracker.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/dispose/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/core/dispose/fixtures.json",
+      "guide": "modules/core/dispose/GUIDE.md",
+      "tests": [
+        "modules/core/dispose/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [
+        "performance-budgets",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "graphics-engineer",
+        "performance-engineer"
+      ]
+    },
+    {
+      "id": "kit/events",
+      "category": "core",
+      "description": "Typed event queue. Systems emit during a tick; handlers run on flush in emission order.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/events/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/core/events/fixtures.json",
+      "guide": "modules/core/events/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/events.test.ts"
+      ],
+      "skills": [
+        "game-architecture",
+        "game-mechanics",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "experience-designer",
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/feedback",
+      "category": "feedback",
+      "description": "Trauma screen shake, hit stop, hit flashes, easing curves and number tweens, with seeded shake noise.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/contracts",
+        "kit/random",
+        "kit/shake"
+      ],
+      "implementation": "modules/feedback/feedback/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/feedback/feedback/fixtures.json",
+      "guide": "modules/feedback/feedback/GUIDE.md",
+      "tests": [
+        "modules/feedback/feedback/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [
+        "game-feel"
+      ],
+      "roles": [
+        "experience-designer"
+      ]
+    },
+    {
+      "id": "kit/first-person",
+      "category": "camera",
+      "description": "First-person camera pose: the eye at a height above the target, looking along the heading and the look pitch.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/shots"
+      ],
+      "implementation": "modules/camera/first-person/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/first-person/fixtures.json",
+      "guide": "modules/camera/first-person/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
+    },
+    {
+      "id": "kit/fsm",
+      "category": "ai",
+      "description": "Finite state machine with a fixed transition table. Ignores unlisted events and counts time in ticks.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/ai/fsm/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/ai/fsm/fixtures.json",
+      "guide": "modules/ai/fsm/GUIDE.md",
+      "tests": [
+        "modules/ai/fsm/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [
+        "enemy-ai",
+        "game-architecture"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/handling",
+      "category": "vehicle",
+      "description": "Arcade vehicle handling on the ground plane: forward speed, lateral slide, grip and drift.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/vehicle/handling/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/vehicle/handling/fixtures.json",
+      "guide": "modules/vehicle/handling/GUIDE.md",
+      "tests": [
+        "modules/vehicle/handling/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [
+        "vehicle-dynamics"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ]
+    },
+    {
+      "id": "kit/health",
+      "category": "combat",
+      "description": "Hit points with invulnerability frames, healing and death, and the armor and resistance formula that sets the damage a hit deals. Pure; time is counted in ticks.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/combat/health/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/combat/health/fixtures.json",
+      "guide": "modules/combat/health/GUIDE.md",
+      "tests": [
+        "modules/combat/health/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [],
+      "roles": []
+    },
+    {
+      "id": "kit/input",
+      "category": "input",
+      "description": "Maps keyboard, mouse, gamepad and touch to semantic actions, with bindings, dead zones and touch layouts. Pure resolution is in implementation.ts; browser listeners and the DOM touch layout live in device.ts.",
+      "status": "unit-tested",
+      "runtime": "browser-hooks",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/input/input/implementation.ts",
+      "adapters": [
+        "modules/input/input/device.ts"
+      ],
+      "fixtures": "modules/input/input/fixtures.json",
+      "guide": "modules/input/input/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
+      "skills": [
+        "game-verification",
+        "hud-and-menus",
+        "input-and-controls",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "experience-designer",
+        "interaction-engineer",
+        "quality-engineer"
+      ]
+    },
+    {
+      "id": "kit/inventory",
+      "category": "inventory",
+      "description": "Slot inventory with per-item stack limits, optional weight limits and a deterministic fill order.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/inventory/inventory/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/inventory/inventory/fixtures.json",
+      "guide": "modules/inventory/inventory/GUIDE.md",
+      "tests": [
+        "modules/inventory/inventory/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [
+        "game-mechanics"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/loop",
+      "category": "core",
+      "description": "Fixed-step clock and loop that turn elapsed time into a bounded number of simulation ticks. Browser helpers for page visibility, the first user gesture and a development hook live in an adapter file.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/loop/implementation.ts",
+      "adapters": [
+        "modules/core/loop/browser.ts"
+      ],
+      "fixtures": "modules/core/loop/fixtures.json",
+      "guide": "modules/core/loop/GUIDE.md",
+      "tests": [
+        "modules/core/loop/implementation.test.ts"
+      ],
+      "integrationTests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
+      "skills": [
+        "audio-design",
+        "camera-systems",
+        "fixed-step-simulation",
+        "game-verification",
+        "hud-and-menus",
+        "input-and-controls"
+      ],
+      "roles": [
+        "audio-engineer",
+        "experience-designer",
+        "interaction-engineer",
+        "quality-engineer",
+        "simulation-engineer"
+      ]
+    },
+    {
+      "id": "kit/nav",
+      "category": "navigation",
+      "description": "Grid A* paths, line of sight, path smoothing and flow fields for many agents.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/navigation/nav/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/navigation/nav/fixtures.json",
+      "guide": "modules/navigation/nav/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/nav.test.ts",
+        "packages/kit/tests/rooms.test.ts"
+      ],
+      "skills": [
+        "enemy-ai",
+        "level-design",
+        "world-generation"
+      ],
+      "roles": [
+        "gameplay-engineer",
+        "world-designer"
+      ]
+    },
+    {
+      "id": "kit/orbit",
+      "category": "camera",
+      "description": "Orbit camera pose: the camera circles the target at a set distance, placed by its own yaw and pitch. The target heading does not move it.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/shots"
+      ],
+      "implementation": "modules/camera/orbit/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/orbit/fixtures.json",
+      "guide": "modules/camera/orbit/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
+    },
+    {
+      "id": "kit/pool",
+      "category": "core",
+      "description": "Capped object pool and fixed ring buffer for hot paths, so a busy frame allocates nothing.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/pool/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/core/pool/fixtures.json",
+      "guide": "modules/core/pool/GUIDE.md",
+      "tests": [
+        "modules/core/pool/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [
+        "game-architecture",
+        "performance-budgets",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "gameplay-engineer",
+        "graphics-engineer",
+        "performance-engineer"
+      ]
+    },
+    {
+      "id": "kit/random",
+      "category": "math",
+      "description": "Seeded PRNG, value noise and shaping helpers (clamp, lerp, smoothstep, wrapAngle, easing). Deterministic on every engine.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/math/random/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/math/random/fixtures.json",
+      "guide": "modules/math/random/GUIDE.md",
+      "tests": [
+        "modules/math/random/implementation.test.ts"
+      ],
+      "integrationTests": [
+        "packages/kit/tests/budget.test.ts",
+        "packages/kit/tests/kit.test.ts",
+        "packages/kit/tests/nav.test.ts",
+        "packages/kit/tests/rooms.test.ts",
+        "packages/kit/tests/save.test.ts",
+        "packages/kit/tests/steering.test.ts"
+      ],
+      "skills": [
+        "art-direction",
+        "audio-design",
+        "camera-systems",
+        "character-animation",
+        "enemy-ai",
+        "fixed-step-simulation",
+        "game-mechanics",
+        "procedural-assets",
+        "vehicle-dynamics",
+        "world-generation"
+      ],
+      "roles": [
+        "animation-engineer",
+        "audio-engineer",
+        "gameplay-engineer",
+        "graphics-engineer",
+        "interaction-engineer",
+        "simulation-engineer",
+        "world-designer"
+      ]
+    },
+    {
+      "id": "kit/rooms",
+      "category": "world",
+      "description": "Seeded dungeon generator: rooms joined by corridors, with reachability checked before return.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/world/rooms/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/world/rooms/fixtures.json",
+      "guide": "modules/world/rooms/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/rooms.test.ts"
+      ],
+      "skills": [
+        "enemy-ai",
+        "level-design",
+        "world-generation"
+      ],
+      "roles": [
+        "gameplay-engineer",
+        "world-designer"
+      ]
+    },
+    {
+      "id": "kit/save",
+      "category": "persistence",
+      "description": "Versioned saves: one checksummed string, migrations, refusal of newer saves and injected storage.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/persistence/save/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/persistence/save/fixtures.json",
+      "guide": "modules/persistence/save/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/save.test.ts"
+      ],
+      "skills": [
+        "game-architecture",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "experience-designer",
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/shake",
+      "category": "camera",
+      "description": "Trauma screen shake: one value that decays over time, with an offset and roll along seeded noise. Moved out of feedback; feedback re-exports it.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/camera/shake/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/shake/fixtures.json",
+      "guide": "modules/camera/shake/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
+    },
+    {
+      "id": "kit/shots",
+      "category": "camera",
+      "description": "Camera pose math for first-person, third-person, chase, orbit and top-down shots, with frame-rate independent smoothing and occlusion pull-in. Pure: returns positions and targets, not a three.js camera.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/camera/shots/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/shots/fixtures.json",
+      "guide": "modules/camera/shots/GUIDE.md",
+      "tests": [
+        "modules/camera/shots/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [],
+      "roles": []
+    },
+    {
+      "id": "kit/stage",
+      "category": "rendering",
+      "description": "three.js stage: scene setup, shadow framing, procedural surfaces and post-processing.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/camera",
+        "kit/dispose"
+      ],
+      "implementation": "modules/rendering/stage/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/rendering/stage/fixtures.json",
+      "guide": "modules/rendering/stage/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/stage.test.ts"
+      ],
+      "skills": [
+        "art-direction",
+        "procedural-assets",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "graphics-engineer"
+      ]
+    },
+    {
+      "id": "kit/steering",
+      "category": "ai",
+      "description": "2D steering behaviors (seek, flee, arrive, pursue, evade, wander, separation, obstacle avoidance) and integration.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/ai/steering/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/ai/steering/fixtures.json",
+      "guide": "modules/ai/steering/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/steering.test.ts"
+      ],
+      "skills": [
+        "enemy-ai"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/top-down",
+      "category": "camera",
+      "description": "Top-down camera pose: the camera sits straight above the target, looking down at it. Heading and pitch do not change the pose.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/shots"
+      ],
+      "implementation": "modules/camera/top-down/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/top-down/fixtures.json",
+      "guide": "modules/camera/top-down/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
+    },
+    {
+      "id": "kit/vehicle",
+      "category": "vehicle",
+      "description": "three.js car model and view: real dimensions, wheels, cockpit view and motion animation.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/camera",
+        "kit/random"
+      ],
+      "implementation": "modules/vehicle/vehicle/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/vehicle/vehicle/fixtures.json",
+      "guide": "modules/vehicle/vehicle/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
+      "skills": [
+        "vehicle-design"
+      ],
+      "roles": [
+        "animation-engineer"
+      ]
+    },
+    {
+      "id": "kit/voices",
+      "category": "audio",
+      "description": "Voice limiter for sound playback: a fixed voice count, priorities, stealing of the lowest priority and a per-sound cap. Pure; it decides what plays and leaves the audio API to the engine.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/audio/voices/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/audio/voices/fixtures.json",
+      "guide": "modules/audio/voices/GUIDE.md",
+      "tests": [
+        "modules/audio/voices/implementation.test.ts"
+      ],
+      "integrationTests": [],
+      "skills": [],
+      "roles": []
+    },
+    {
+      "id": "kit/world",
+      "category": "world",
+      "description": "Height fields, path indexes, ribbon and scatter helpers for terrain geometry.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/world/world/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/world/world/fixtures.json",
+      "guide": "modules/world/world/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
+      "skills": [
+        "level-design",
+        "rendering-and-lighting",
+        "world-generation"
+      ],
+      "roles": [
+        "graphics-engineer",
+        "world-designer"
+      ]
+    }
+  ]
+}

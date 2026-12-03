@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/voices",
+  "category": "audio",
+  "description": "Voice limiter for sound playback: a fixed voice count, priorities, stealing of the lowest priority and a per-sound cap. Pure; it decides what plays and leaves the audio API to the engine.",
+  "version": "1.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/voices"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "implementation.test.ts"
+    ],
+    "integrationTests": []
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

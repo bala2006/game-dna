@@ -1,0 +1,49 @@
+{
+  "module": "kit/first-person",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "eye-at-height-looking-along-heading",
+      "call": "firstPersonPose",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        0
+      ],
+      "expect": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "lookAt": [
+          0,
+          1.6,
+          1
+        ]
+      }
+    },
+    {
+      "id": "quarter-turn-looks-along-x",
+      "call": "firstPersonPose",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        1.5707963267948966
+      ],
+      "expect": {
+        "lookAt": [
+          1,
+          1.6,
+          0
+        ]
+      }
+    }
+  ]
+}

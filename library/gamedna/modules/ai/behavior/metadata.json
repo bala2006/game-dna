@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/behavior",
+  "category": "ai",
+  "description": "Behavior trees and utility scoring for agents, with per-agent run state.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/behavior"
+  ],
+  "dependencies": [
+    "kit/random"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "implementation.test.ts"
+    ],
+    "integrationTests": []
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

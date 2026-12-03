@@ -59,7 +59,7 @@ describe('judge prompt builder', () => {
     const collision = cat.skills.find((s: { name: string }) => s.name === 'collision-and-response').description;
     expect(batch!.header).toContain(collision);
     expect(batch!.header).not.toContain(gameFeel);
-    expect(batch!.header).toContain('- game-feel (experience)');
+    expect(batch!.header).toContain('- game-feel (experience-designer)');
     expect(JSON.stringify(batch!.cases)).not.toContain('"expected"');
   });
   it('shows every description in global mode', () => {

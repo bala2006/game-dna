@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/events",
+  "category": "core",
+  "description": "Typed event queue. Systems emit during a tick; handlers run on flush in emission order.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/events"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [],
+    "integrationTests": [
+      "packages/kit/tests/events.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamedna.dev/schemas/game-contract.schema.json",
+  "title": "GameDNA Game Contracts (typed facts shared across systems)",
+  "description": "The language-neutral form of the facts in src/contracts.ts. Only boundary facts belong here: units, timestep, update order, action names, budgets and event names.",
+  "type": "object",
+  "required": ["name", "spatial", "simulation", "interaction", "performance", "events"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "spatial": {
+      "type": "object",
+      "required": ["unit", "up", "forward", "ground"],
+      "properties": {
+        "unit": { "enum": ["meter", "pixel", "tile"] },
+        "up": { "enum": ["+x", "-x", "+y", "-y", "+z", "-z"] },
+        "forward": { "enum": ["+x", "-x", "+y", "-y", "+z", "-z"] },
+        "ground": { "type": "string", "description": "The ground plane, such as xz for 3D or xy for 2D." },
+        "scales": { "type": "object", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } }
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "required": ["hz", "deterministic", "order"],
+      "properties": {
+        "hz": { "type": "number", "exclusiveMinimum": 0 },
+        "maxStepsPerFrame": { "type": "integer", "minimum": 1 },
+        "deterministic": { "type": "boolean" },
+        "order": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "owners": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "required": ["actions"],
+      "properties": {
+        "actions": { "type": "object", "additionalProperties": { "type": "object", "required": ["kind", "devices"], "properties": { "kind": { "enum": ["button", "axis", "look"] }, "devices": { "type": "array", "items": { "enum": ["keyboard", "mouse", "gamepad", "touch"] } } } } },
+        "minTouchTargetPx": { "type": "number", "minimum": 0 },
+        "reducedMotion": { "type": "boolean" }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "required": ["targetFps"],
+      "properties": {
+        "targetFps": { "type": "number", "exclusiveMinimum": 0 },
+        "targetHardware": { "type": "string" },
+        "simulationBudgetMs": { "type": "number", "minimum": 0 },
+        "maxDrawCalls": { "type": "integer", "minimum": 0 },
+        "quality": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "events": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][A-Za-z]*$" }, "uniqueItems": true }
+  }
+}

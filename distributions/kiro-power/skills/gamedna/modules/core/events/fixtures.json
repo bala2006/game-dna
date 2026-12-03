@@ -1,0 +1,151 @@
+{
+  "module": "kit/events",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "queue-rejects-past-capacity",
+      "construct": {
+        "fn": "createEventQueue",
+        "args": [
+          {
+            "capacity": 2,
+            "allowed": [
+              "hit",
+              "jump"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "emit",
+          "args": [
+            "hit",
+            {
+              "n": 1
+            }
+          ],
+          "expect": true
+        },
+        {
+          "method": "emit",
+          "args": [
+            "hit",
+            {
+              "n": 2
+            }
+          ],
+          "expect": true
+        },
+        {
+          "method": "emit",
+          "args": [
+            "jump",
+            {}
+          ],
+          "expect": false
+        },
+        {
+          "get": "size",
+          "expect": 2
+        },
+        {
+          "get": "dropped",
+          "expect": 1
+        },
+        {
+          "get": "rejected",
+          "expect": 0
+        }
+      ]
+    },
+    {
+      "id": "unknown-event-name-rejected",
+      "construct": {
+        "fn": "createEventQueue",
+        "args": [
+          {
+            "capacity": 8,
+            "allowed": [
+              "hit"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "emit",
+          "args": [
+            "boom",
+            {}
+          ],
+          "expect": false
+        },
+        {
+          "get": "size",
+          "expect": 0
+        },
+        {
+          "get": "rejected",
+          "expect": 1
+        }
+      ]
+    },
+    {
+      "id": "drain-returns-emit-order-then-empties",
+      "construct": {
+        "fn": "createEventQueue",
+        "args": [
+          {
+            "capacity": 8,
+            "allowed": [
+              "hit",
+              "jump"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "emit",
+          "args": [
+            "hit",
+            {
+              "n": 1
+            }
+          ]
+        },
+        {
+          "method": "emit",
+          "args": [
+            "jump",
+            {}
+          ]
+        },
+        {
+          "method": "drain",
+          "expect": [
+            {
+              "type": "hit",
+              "payload": {
+                "n": 1
+              },
+              "tick": 0,
+              "seq": 0
+            },
+            {
+              "type": "jump",
+              "payload": {},
+              "tick": 0,
+              "seq": 1
+            }
+          ]
+        },
+        {
+          "method": "drain",
+          "expect": []
+        }
+      ]
+    }
+  ]
+}

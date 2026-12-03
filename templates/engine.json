@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/engine.schema.json",
+  "id": "<engine-id, lowercase letters only>",
+  "name": "<Display name>",
+  "version": null,
+  "language": "<language>",
+  "status": "unknown",
+  "detection": {
+    "strong": ["<a file or dependency that proves the engine>"],
+    "supporting": ["<files that confirm it>"]
+  },
+  "profile": "profile.md",
+  "evidence": [],
+  "notes": "<What is verified, and what is only guidance. Use reference-tested only with evidence paths that exist.>"
+}

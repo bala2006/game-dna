@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/stage",
+  "category": "rendering",
+  "description": "three.js stage: scene setup, shadow framing, procedural surfaces and post-processing.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/stage"
+  ],
+  "dependencies": [
+    "kit/camera",
+    "kit/dispose"
+  ],
+  "engines": [
+    "three@0.170.0"
+  ],
+  "runtime": "three.js",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [],
+    "integrationTests": [
+      "packages/kit/tests/stage.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

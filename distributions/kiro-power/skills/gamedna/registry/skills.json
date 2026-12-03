@@ -1,0 +1,866 @@
+{
+  "skills": [
+    {
+      "id": "art-direction",
+      "category": "graphics",
+      "description": "Sets a game's look before assets exist. Look sheet, brightness and saturation budgets, seeded palette and hue jobs, shape language, visual scale and consistency, look development. Use when a game looks generic, flat, fake or inconsistent. Not for lights and materials (rendering-and-lighting) or making files (procedural-assets).",
+      "path": "skills/graphics/art-direction/GUIDE.md",
+      "owner": "graphics-engineer",
+      "topics": [
+        "art direction",
+        "shape language",
+        "color palette",
+        "visual scale",
+        "visual consistency",
+        "look development"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "assets",
+        "kit/stage",
+        "kit/random",
+        "kit/character"
+      ],
+      "requires": [],
+      "related": [
+        "character-animation",
+        "hud-and-menus",
+        "procedural-assets",
+        "rendering-and-lighting",
+        "vehicle-design"
+      ],
+      "roles": [
+        "graphics-engineer"
+      ],
+      "notFor": "lights and materials (rendering-and-lighting) or making files (procedural-assets).",
+      "verifySummary": "Measure each area: `ffmpeg -i shot.png -vf signalstats,metadata=print -f null -`. Mean = (YAVG - 16) / 219, spread = (YHIGH - YLOW) / 219, saturation = SATAVG / 117 and SATMAX / 117. Each falls inside the sheet's band."
+    },
+    {
+      "id": "audio-design",
+      "category": "audio",
+      "description": "Sound effects, generated sound, adaptive music, mixing buses, ducking, spatial audio and the browser audio unlock. Use when a game is silent on phones, sounds stack into noise, music fights effects or positional sound misleads. Not for visual impact (game-feel) or caption and settings screens (hud-and-menus).",
+      "path": "skills/audio/audio-design/GUIDE.md",
+      "owner": "audio-engineer",
+      "topics": [
+        "sound effects",
+        "generated sound",
+        "adaptive music",
+        "audio mixing",
+        "spatial audio",
+        "audio unlock"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/loop",
+        "kit/random",
+        "assets",
+        "starter",
+        "starter/phaser"
+      ],
+      "requires": [],
+      "related": [
+        "art-direction",
+        "game-feel",
+        "hud-and-menus"
+      ],
+      "roles": [
+        "audio-engineer"
+      ],
+      "notFor": "visual impact (game-feel) or caption and settings screens (hud-and-menus).",
+      "verifySummary": "Browser, touch context: tap once and assert `ctx.state === 'running'` through the dev hook."
+    },
+    {
+      "id": "camera-systems",
+      "category": "interaction",
+      "description": "Chase, cockpit, first-person, third-person, top-down and side cameras with framing, smoothing, FOV and near plane per view, wall collision and view switching. Use when adding a view or when the camera jitters, clips, lags or hides what is ahead. Not for look input (input-and-controls) or impact shake (game-feel).",
+      "path": "skills/interaction/camera-systems/GUIDE.md",
+      "owner": "interaction-engineer",
+      "topics": [
+        "camera framing",
+        "follow cameras",
+        "first-person cameras",
+        "third-person cameras",
+        "vehicle cameras",
+        "top-down and side cameras",
+        "camera collision",
+        "camera smoothing"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/camera",
+        "kit/random",
+        "kit/loop"
+      ],
+      "requires": [],
+      "related": [
+        "character-animation",
+        "game-feel",
+        "input-and-controls",
+        "vehicle-design"
+      ],
+      "roles": [
+        "interaction-engineer"
+      ],
+      "notFor": "look input (input-and-controls) or impact shake (game-feel).",
+      "verifySummary": "Screenshot every view at rest and at top speed; the target projected with `Vector3.project(camera)` keeps |x| and |y| under 0.6."
+    },
+    {
+      "id": "character-animation",
+      "category": "animation",
+      "description": "Builds and animates bodies. Measured proportions, joint rigs, locomotion cycles, blends, IK and planted feet, anticipation, follow-through, secondary motion and creatures. Use when a character looks the wrong size, slides, pops or moves stiffly. Not for speed and jumps (character-movement) or cars (vehicle-design).",
+      "path": "skills/animation/character-animation/GUIDE.md",
+      "owner": "animation-engineer",
+      "topics": [
+        "character construction",
+        "body proportions",
+        "skeletal rigs",
+        "procedural animation",
+        "locomotion animation",
+        "animation blending",
+        "inverse kinematics",
+        "foot placement",
+        "anticipation and follow-through",
+        "secondary motion",
+        "creature motion"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/character",
+        "kit/random"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-movement",
+        "collision-and-response",
+        "game-feel"
+      ],
+      "roles": [
+        "animation-engineer"
+      ],
+      "notFor": "speed and jumps (character-movement) or cars (vehicle-design).",
+      "verifySummary": "Layout landmarks within 1% of their shares for the realistic style."
+    },
+    {
+      "id": "character-movement",
+      "category": "simulation",
+      "description": "Platformer and on-foot 3D controllers. Acceleration and stopping, jump height and arc, coyote time, jump buffering, slopes, steps and surface friction. Use when movement feels floaty, slippery, stiff or unfair. Not for walls and tunneling (collision-and-response), cars (vehicle-dynamics) or juice (game-feel).",
+      "path": "skills/simulation/character-movement/GUIDE.md",
+      "owner": "simulation-engineer",
+      "topics": [
+        "character controllers",
+        "platformer movement",
+        "ground movement",
+        "jump tuning",
+        "coyote time",
+        "jump buffering",
+        "slopes and steps",
+        "momentum and friction"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/controller",
+        "kit/collision",
+        "starter",
+        "core"
+      ],
+      "requires": [],
+      "related": [
+        "collision-and-response",
+        "fixed-step-simulation",
+        "game-feel",
+        "input-and-controls"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ],
+      "notFor": "walls and tunneling (collision-and-response), cars (vehicle-dynamics) or juice (game-feel).",
+      "verifySummary": "`computeMetrics` from `@gamedna/core` on a jump scenario: `jump.apexHeight` within 6 px of `v²/2g`, `jump.timeToApex` near `T`."
+    },
+    {
+      "id": "collision-and-response",
+      "category": "simulation",
+      "description": "Collision shapes, contact detection and resolution, and broad phase. Use when bodies tunnel through walls, snag on seams, jitter in contact or overlap checks get slow. Not for movement feel (character-movement), driving (vehicle-dynamics) or the timestep (fixed-step-simulation).",
+      "path": "skills/simulation/collision-and-response/GUIDE.md",
+      "owner": "simulation-engineer",
+      "topics": [
+        "collision detection",
+        "collision response",
+        "collision shapes",
+        "broad phase",
+        "raycasts"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/collision",
+        "kit/contracts"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-movement",
+        "vehicle-dynamics"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ],
+      "notFor": "movement feel (character-movement), driving (vehicle-dynamics) or the timestep (fixed-step-simulation).",
+      "verifySummary": "Property test: from random start positions and velocities up to the game's maximum, a body never ends a tick inside a solid tile or box."
+    },
+    {
+      "id": "enemy-ai",
+      "category": "gameplay",
+      "description": "How enemies sense, decide and move. State machines, behavior trees, utility scoring, perception, pathfinding, flow fields, steering, waves and encounters. Use when enemies stack, jitter, cheat, get stuck or spawn unfairly. Not for damage rules (game-mechanics), contacts (collision-and-response) or room layout (level-design).",
+      "path": "skills/gameplay/enemy-ai/GUIDE.md",
+      "owner": "gameplay-engineer",
+      "topics": [
+        "enemy behavior",
+        "behavior trees",
+        "utility ai",
+        "perception",
+        "pathfinding",
+        "steering behaviors",
+        "procedural encounters",
+        "wave spawning"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/behavior",
+        "kit/steering",
+        "kit/nav",
+        "kit/fsm",
+        "kit/random",
+        "kit/rooms",
+        "kit/collision"
+      ],
+      "requires": [],
+      "related": [
+        "collision-and-response",
+        "game-mechanics",
+        "level-design",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ],
+      "notFor": "damage rules (game-mechanics), contacts (collision-and-response) or room layout (level-design).",
+      "verifySummary": "Same seed and inputs give the same spawns and paths (`assessReproducibility`)."
+    },
+    {
+      "id": "fixed-step-simulation",
+      "category": "simulation",
+      "description": "Tick rate, accumulator, integration order, render interpolation, determinism and seeded randomness. Use when speed or jump height changes with frame rate, motion stutters on fast displays, or replays diverge. Not for contacts (collision-and-response), movement tuning (character-movement) or frame cost (performance-budgets).",
+      "path": "skills/simulation/fixed-step-simulation/GUIDE.md",
+      "owner": "simulation-engineer",
+      "topics": [
+        "fixed timestep",
+        "numerical integration",
+        "render interpolation",
+        "determinism",
+        "seeded randomness",
+        "simulation and presentation separation"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/loop",
+        "kit/random",
+        "kit/contracts",
+        "starter",
+        "core"
+      ],
+      "requires": [],
+      "related": [
+        "collision-and-response",
+        "game-architecture",
+        "performance-budgets"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ],
+      "notFor": "contacts (collision-and-response), movement tuning (character-movement) or frame cost (performance-budgets).",
+      "verifySummary": "Five same-seed runs give `assessReproducibility(runs).status === 'stable'`."
+    },
+    {
+      "id": "game-architecture",
+      "category": "architecture",
+      "description": "How game code is organized. Update order, flow states, scene setup and teardown, entity records, gameplay events, asset loading, data-driven content, saves and migrations. Use when restarts leak state, systems call each other mid-update or saves break. Not for the timestep (fixed-step-simulation) or rule design (game-mechanics).",
+      "path": "skills/architecture/game-architecture/GUIDE.md",
+      "owner": "gameplay-engineer",
+      "topics": [
+        "game loop structure",
+        "scene lifecycle",
+        "state machines",
+        "entity architecture",
+        "gameplay events",
+        "resource loading",
+        "data-driven content",
+        "save and load",
+        "serialization and migration"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/fsm",
+        "kit/events",
+        "kit/save",
+        "kit/contracts",
+        "kit/pool",
+        "starter"
+      ],
+      "requires": [],
+      "related": [
+        "enemy-ai",
+        "fixed-step-simulation",
+        "game-mechanics"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ],
+      "notFor": "the timestep (fixed-step-simulation) or rule design (game-mechanics).",
+      "verifySummary": "`snapshot()` after a restart equals `snapshot()` after `reset` with the same seed."
+    },
+    {
+      "id": "game-feel",
+      "category": "user-experience",
+      "description": "Impact feedback with numbers. Hit-stop, trauma screen shake, hit flashes, knockback, squash and stretch and easing, keyed to simulation events and honoring reduced motion. Use when hits feel weak, landings flat or effects chaotic. Not for jump arcs (character-movement), damage rules (game-mechanics) or sound (audio-design).",
+      "path": "skills/user-experience/game-feel/GUIDE.md",
+      "owner": "experience-designer",
+      "topics": [
+        "game feel",
+        "hit-stop",
+        "screen shake",
+        "impact feedback",
+        "knockback feel",
+        "squash and stretch"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/feedback",
+        "kit/contracts",
+        "starter",
+        "starter/phaser"
+      ],
+      "requires": [],
+      "related": [
+        "audio-design",
+        "character-movement",
+        "game-mechanics",
+        "hud-and-menus",
+        "procedural-assets"
+      ],
+      "roles": [
+        "experience-designer"
+      ],
+      "notFor": "jump arcs (character-movement), damage rules (game-mechanics) or sound (audio-design).",
+      "verifySummary": "Unit: two `HitStop.request` calls in one tick freeze for the longer one, and no run exceeds `cap`."
+    },
+    {
+      "id": "game-mechanics",
+      "category": "gameplay",
+      "description": "Rules players act through. Core loop, verbs, protected rules, combat, progression, inventory, equipment, rewards, economy, difficulty, quests, dialogue and objectives. Use when deciding what players do and how the game answers. Not for hit feedback (game-feel), enemy behavior (enemy-ai) or tutorials (pacing-and-onboarding).",
+      "path": "skills/gameplay/game-mechanics/GUIDE.md",
+      "owner": "gameplay-engineer",
+      "topics": [
+        "core loop",
+        "player actions",
+        "game rules",
+        "combat",
+        "progression",
+        "inventory",
+        "equipment",
+        "rewards",
+        "economy",
+        "difficulty balancing",
+        "quests",
+        "dialogue",
+        "objectives"
+      ],
+      "engines": [
+        "portable"
+      ],
+      "kit": [
+        "kit/inventory",
+        "kit/random",
+        "kit/events",
+        "kit/contracts",
+        "starter",
+        "core"
+      ],
+      "requires": [],
+      "related": [
+        "enemy-ai",
+        "game-architecture",
+        "game-feel",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ],
+      "notFor": "hit feedback (game-feel), enemy behavior (enemy-ai) or tutorials (pacing-and-onboarding).",
+      "verifySummary": "Cooldown: hold attack every tick; `minEventInterval` on `attack` with `minMsFromParam: 'attack.cooldownMs'`."
+    },
+    {
+      "id": "game-verification",
+      "category": "verification",
+      "description": "Proof that a game works. Scenario JSON runs, fast-check property tests, replay determinism, Playwright tests through the dev hook, screenshot review and regression runs. Use before claiming a change works or when chasing a regression. Not for frame budgets (performance-budgets) or rule design (game-mechanics).",
+      "path": "skills/verification/game-verification/GUIDE.md",
+      "owner": "quality-engineer",
+      "topics": [
+        "scenario tests",
+        "property tests",
+        "replay determinism",
+        "browser tests",
+        "visual inspection",
+        "integration review",
+        "regression testing"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "core",
+        "starter",
+        "kit/loop",
+        "kit/input"
+      ],
+      "requires": [],
+      "related": [
+        "fixed-step-simulation",
+        "game-mechanics",
+        "performance-budgets"
+      ],
+      "roles": [
+        "quality-engineer"
+      ],
+      "notFor": "frame budgets (performance-budgets) or rule design (game-mechanics).",
+      "verifySummary": "`npx vitest --run examples/<app>`, `npm run typecheck`, then `npm run build` and `npm run test:e2e` after `npx playwright install chromium`."
+    },
+    {
+      "id": "hud-and-menus",
+      "category": "user-experience",
+      "description": "HUD readouts, prompts, notifications, pause and settings menus that stay readable on phones and desktops, with safe areas, text sizes and accessibility settings. Use when players miss information, the HUD clutters or menus fail on a device. Not for controls (input-and-controls) or impact effects (game-feel).",
+      "path": "skills/user-experience/hud-and-menus/GUIDE.md",
+      "owner": "experience-designer",
+      "topics": [
+        "hud",
+        "menus",
+        "responsive ui",
+        "pause and settings",
+        "notifications",
+        "accessibility"
+      ],
+      "engines": [
+        "portable",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/input",
+        "kit/loop",
+        "starter",
+        "starter/phaser"
+      ],
+      "requires": [],
+      "related": [
+        "art-direction",
+        "game-feel",
+        "input-and-controls",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "experience-designer"
+      ],
+      "notFor": "controls (input-and-controls) or impact effects (game-feel).",
+      "verifySummary": "`auditTouchLayout(measureTouchLayout())` returns nothing at 667x375, 844x390 and 932x430 with a notch inset."
+    },
+    {
+      "id": "input-and-controls",
+      "category": "interaction",
+      "description": "Maps keyboard, mouse, gamepad and touch onto semantic actions sampled per tick, with latched taps, dead zones, touch overlays, remapping and device prompts. Use when adding a device or when input feels missed, laggy or awkward. Not for look feel (camera-systems), movement (character-movement) or HUD layout (hud-and-menus).",
+      "path": "skills/interaction/input-and-controls/GUIDE.md",
+      "owner": "interaction-engineer",
+      "topics": [
+        "input abstraction",
+        "semantic actions",
+        "keyboard and mouse",
+        "gamepads",
+        "touch controls",
+        "input latching",
+        "dead zones",
+        "remapping",
+        "device prompts"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/input",
+        "kit/loop",
+        "kit/contracts",
+        "starter",
+        "starter/phaser"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-movement",
+        "hud-and-menus"
+      ],
+      "roles": [
+        "interaction-engineer"
+      ],
+      "notFor": "look feel (camera-systems), movement (character-movement) or HUD layout (hud-and-menus).",
+      "verifySummary": "Unit: a key only in `raw.taps` resolves as held, so a sub-tick tap fires `pressed` once."
+    },
+    {
+      "id": "level-design",
+      "category": "world-design",
+      "description": "Level layout, critical path, connectivity, reachability under the real movement rules, landmarks and sightlines, optional paths and secrets. Use when building or reviewing a level, track, map or arena. Not for terrain and generators (world-generation), teaching order (pacing-and-onboarding) or jump tuning (character-movement).",
+      "path": "skills/world-design/level-design/GUIDE.md",
+      "owner": "world-designer",
+      "topics": [
+        "level layout",
+        "critical path",
+        "level connectivity",
+        "reachability",
+        "landmarks and sightlines",
+        "optional paths and secrets"
+      ],
+      "engines": [
+        "portable"
+      ],
+      "kit": [
+        "kit/rooms",
+        "kit/nav",
+        "kit/controller",
+        "kit/world"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-movement",
+        "pacing-and-onboarding",
+        "world-generation"
+      ],
+      "roles": [
+        "world-designer"
+      ],
+      "notFor": "terrain and generators (world-generation), teaching order (pacing-and-onboarding) or jump tuning (character-movement).",
+      "verifySummary": "One scenario per level replays a recorded input sequence to `levelComplete`. Rerun every playthrough after any movement or tuning change."
+    },
+    {
+      "id": "pacing-and-onboarding",
+      "category": "game-design",
+      "description": "Session rhythm, the first minutes, contextual tutorials, guidance, wayfinding and environmental storytelling, with timings and checks. Use when players quit early, get lost, miss a rule or find a session monotonous. Not for room layout (level-design), difficulty values (game-mechanics) or HUD markers (hud-and-menus).",
+      "path": "skills/game-design/pacing-and-onboarding/GUIDE.md",
+      "owner": "experience-designer",
+      "topics": [
+        "pacing",
+        "onboarding",
+        "tutorials",
+        "player guidance",
+        "wayfinding",
+        "environmental storytelling"
+      ],
+      "engines": [
+        "portable"
+      ],
+      "kit": [
+        "kit/events",
+        "kit/save",
+        "kit/input",
+        "kit/contracts"
+      ],
+      "requires": [],
+      "related": [
+        "game-mechanics",
+        "hud-and-menus",
+        "level-design",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "experience-designer"
+      ],
+      "notFor": "room layout (level-design), difficulty values (game-mechanics) or HUD markers (hud-and-menus).",
+      "verifySummary": "Scenario: `eventUnique` on `tipShown` with `key: \"tipId\"` proves no tip is introduced twice; `eventCount` on `phase` matches the beat plan."
+    },
+    {
+      "id": "performance-budgets",
+      "category": "optimization",
+      "description": "Frame, draw-call, memory and simulation budgets for web games, and the profiling, pooling, instancing, culling, disposal and adaptive quality that meet them. Use when a game stutters, leaks or must hold its frame rate on a phone. Not for visual choices (rendering-and-lighting) or the timestep (fixed-step-simulation).",
+      "path": "skills/optimization/performance-budgets/GUIDE.md",
+      "owner": "performance-engineer",
+      "topics": [
+        "profiling",
+        "frame budgets",
+        "draw calls",
+        "instancing",
+        "batching",
+        "culling",
+        "object pooling",
+        "memory management",
+        "texture budgets",
+        "asset streaming",
+        "adaptive quality",
+        "resource disposal"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/contracts",
+        "kit/budget",
+        "kit/pool",
+        "kit/dispose"
+      ],
+      "requires": [],
+      "related": [
+        "fixed-step-simulation",
+        "game-verification",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "performance-engineer"
+      ],
+      "notFor": "visual choices (rendering-and-lighting) or the timestep (fixed-step-simulation).",
+      "verifySummary": "Governor test: 90 frames at 40 ms step one level down, then 180 at 16.7 ms step back up."
+    },
+    {
+      "id": "procedural-assets",
+      "category": "graphics",
+      "description": "Generates and records art from code and seeds. Asset specs, 2D sprites, tiles, icons and backgrounds from style packs, procedural textures and geometry for three.js, validation and provenance. Use when a game needs art files or generated surfaces. Not for the look itself (art-direction) or lighting them (rendering-and-lighting).",
+      "path": "skills/graphics/procedural-assets/GUIDE.md",
+      "owner": "graphics-engineer",
+      "topics": [
+        "procedural textures",
+        "procedural geometry",
+        "generated sprites and tiles",
+        "asset specifications",
+        "asset provenance"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "assets",
+        "assets/node",
+        "kit/stage",
+        "kit/random"
+      ],
+      "requires": [],
+      "related": [
+        "art-direction",
+        "audio-design",
+        "character-animation",
+        "rendering-and-lighting",
+        "vehicle-design"
+      ],
+      "roles": [
+        "graphics-engineer"
+      ],
+      "notFor": "the look itself (art-direction) or lighting them (rendering-and-lighting).",
+      "verifySummary": "Generating the same request twice gives the same `assetHash`; each manifest `sha256` equals the hash of the file on disk."
+    },
+    {
+      "id": "rendering-and-lighting",
+      "category": "graphics",
+      "description": "Renderer and color pipeline, PBR materials, light rigs, shadows, shaders, post-processing, fog, reflections and particles. Use when a scene looks plastic, washed out or too dark, shadows crawl, or everything glows. Not for palettes (art-direction), generated textures (procedural-assets) or frame cost (performance-budgets).",
+      "path": "skills/graphics/rendering-and-lighting/GUIDE.md",
+      "owner": "graphics-engineer",
+      "topics": [
+        "rendering setup",
+        "materials",
+        "physically based rendering",
+        "lighting",
+        "shadows",
+        "shaders",
+        "post-processing",
+        "atmosphere and fog",
+        "reflections",
+        "particles"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/stage",
+        "kit/world",
+        "kit/dispose",
+        "kit/pool"
+      ],
+      "requires": [],
+      "related": [
+        "art-direction",
+        "game-feel",
+        "performance-budgets",
+        "procedural-assets"
+      ],
+      "roles": [
+        "graphics-engineer"
+      ],
+      "notFor": "palettes (art-direction), generated textures (procedural-assets) or frame cost (performance-budgets).",
+      "verifySummary": "A test walks every material: `map` and `emissiveMap` are `SRGBColorSpace`, no other map is."
+    },
+    {
+      "id": "vehicle-design",
+      "category": "animation",
+      "description": "Builds what the player sees of a vehicle. Real dimensions and proportions, part hierarchy, materials, cockpit, wheel spin and steer, body roll and pitch, lights and damage presentation. Use when a vehicle looks like a box, the wrong size or rigid. Not for grip and handling (vehicle-dynamics) or camera views (camera-systems).",
+      "path": "skills/animation/vehicle-design/GUIDE.md",
+      "owner": "animation-engineer",
+      "topics": [
+        "vehicle construction",
+        "vehicle proportions",
+        "wheel and body animation",
+        "vehicle damage presentation"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/vehicle"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-animation",
+        "rendering-and-lighting",
+        "vehicle-dynamics"
+      ],
+      "roles": [
+        "animation-engineer"
+      ],
+      "notFor": "grip and handling (vehicle-dynamics) or camera views (camera-systems).",
+      "verifySummary": "`measureCar` within 2% of the spec for every preset, wherever the car stands (`packages/kit/tests/kit.test.ts`)."
+    },
+    {
+      "id": "vehicle-dynamics",
+      "category": "simulation",
+      "description": "Car handling with throttle, braking, speed-dependent steering, tire grip, drift, surface limits, wall hits and suspension. Use when a car pivots on the spot, feels on rails or on ice, spins out or sticks to walls. Not for car models (vehicle-design), chase cameras (camera-systems) or the timestep (fixed-step-simulation).",
+      "path": "skills/simulation/vehicle-dynamics/GUIDE.md",
+      "owner": "simulation-engineer",
+      "topics": [
+        "vehicle handling",
+        "tire grip",
+        "drift",
+        "suspension",
+        "braking",
+        "steering response"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/handling",
+        "kit/random",
+        "kit/contracts"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "collision-and-response",
+        "game-feel",
+        "vehicle-design"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ],
+      "notFor": "car models (vehicle-design), chase cameras (camera-systems) or the timestep (fixed-step-simulation).",
+      "verifySummary": "Full throttle from rest reaches 100 km/h within 10 percent of the target time."
+    },
+    {
+      "id": "world-generation",
+      "category": "world-design",
+      "description": "Seeded terrain, noise, roads and paths, vegetation scatter, dungeons, navigation grids, spatial indexes, streaming and terrain level of detail. Use when building the ground a game happens on, or when it looks tiled, empty or wrong in size. Not for routes and gating (level-design) or surface shading (rendering-and-lighting).",
+      "path": "skills/world-design/world-generation/GUIDE.md",
+      "owner": "world-designer",
+      "topics": [
+        "terrain",
+        "noise functions",
+        "seeded generation",
+        "roads and paths",
+        "vegetation scatter",
+        "procedural dungeons",
+        "environment placement",
+        "navigation grids",
+        "spatial partitioning",
+        "world streaming",
+        "terrain level of detail"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/world",
+        "kit/random",
+        "kit/rooms",
+        "kit/nav"
+      ],
+      "requires": [],
+      "related": [
+        "enemy-ai",
+        "level-design",
+        "performance-budgets",
+        "procedural-assets"
+      ],
+      "roles": [
+        "world-designer"
+      ],
+      "notFor": "routes and gating (level-design) or surface shading (rendering-and-lighting).",
+      "verifySummary": "Same seed, same layout hash; another seed differs."
+    }
+  ]
+}

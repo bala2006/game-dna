@@ -1,0 +1,46 @@
+{
+  "category": "audio",
+  "skills": [
+    {
+      "id": "audio-design",
+      "category": "audio",
+      "description": "Sound effects, generated sound, adaptive music, mixing buses, ducking, spatial audio and the browser audio unlock. Use when a game is silent on phones, sounds stack into noise, music fights effects or positional sound misleads. Not for visual impact (game-feel) or caption and settings screens (hud-and-menus).",
+      "path": "skills/audio/audio-design/SKILL.md",
+      "owner": "audio-engineer",
+      "topics": [
+        "sound effects",
+        "generated sound",
+        "adaptive music",
+        "audio mixing",
+        "spatial audio",
+        "audio unlock"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/loop",
+        "kit/random",
+        "assets",
+        "starter",
+        "starter/phaser"
+      ],
+      "requires": [],
+      "related": [
+        "art-direction",
+        "game-feel",
+        "hud-and-menus"
+      ],
+      "roles": [
+        "audio-engineer"
+      ],
+      "notFor": "visual impact (game-feel) or caption and settings screens (hud-and-menus).",
+      "verifySummary": "Browser, touch context: tap once and assert `ctx.state === 'running'` through the dev hook."
+    }
+  ],
+  "roles": [
+    "audio-engineer"
+  ]
+}

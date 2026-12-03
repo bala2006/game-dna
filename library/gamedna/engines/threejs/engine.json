@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/engine.schema.json",
+  "id": "threejs",
+  "name": "three.js",
+  "version": "0.170.0",
+  "language": "typescript",
+  "status": "reference-tested",
+  "detection": { "strong": ["package.json dependency three", "imports from 'three'"], "supporting": ["vite.config", "index.html entry point"] },
+  "profile": "profile.md",
+  "evidence": ["library/gamedna/engines/threejs/profile.md", "packages/kit/tests", "examples/ridgeline-racer/tests", "examples/trail-walk/tests"],
+  "notes": "3D reference games built on the GameDNA Kit. Tested only at the version above."
+}

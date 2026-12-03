@@ -1,0 +1,82 @@
+{
+  "method": "Estimates: characters divided by 4 of the files each arm would read. No host telemetry.",
+  "bulkFiles": 149,
+  "bulkChars": 468202,
+  "tasks": [
+    {
+      "task": "camera",
+      "request": "Add a smooth third-person camera that avoids walls",
+      "topSkill": "camera-systems",
+      "roles": [
+        "interaction-engineer"
+      ],
+      "estTokens": {
+        "armA_noGameDNA": 0,
+        "armB_bulk": 117051,
+        "armC_dynamic": 3903,
+        "armD_delegated_total": 6121,
+        "armD_delegated_largest_agent": 3903
+      }
+    },
+    {
+      "task": "vehicle",
+      "request": "Improve the drifting and braking of the car",
+      "topSkill": "vehicle-dynamics",
+      "roles": [
+        "simulation-engineer"
+      ],
+      "estTokens": {
+        "armA_noGameDNA": 0,
+        "armB_bulk": 117051,
+        "armC_dynamic": 4566,
+        "armD_delegated_total": 6903,
+        "armD_delegated_largest_agent": 4566
+      }
+    },
+    {
+      "task": "enemy",
+      "request": "Make enemies patrol and chase the player when they see them",
+      "topSkill": "procedural-assets",
+      "roles": [
+        "graphics-engineer"
+      ],
+      "estTokens": {
+        "armA_noGameDNA": 0,
+        "armB_bulk": 117051,
+        "armC_dynamic": 4376,
+        "armD_delegated_total": 6592,
+        "armD_delegated_largest_agent": 4376
+      }
+    },
+    {
+      "task": "audio",
+      "request": "Limit the number of sound effects playing at once",
+      "topSkill": "game-feel",
+      "roles": [
+        "experience-designer"
+      ],
+      "estTokens": {
+        "armA_noGameDNA": 0,
+        "armB_bulk": 117051,
+        "armC_dynamic": 3909,
+        "armD_delegated_total": 6171,
+        "armD_delegated_largest_agent": 3909
+      }
+    },
+    {
+      "task": "performance",
+      "request": "Reduce frame spikes when many objects spawn",
+      "topSkill": "enemy-ai",
+      "roles": [
+        "gameplay-engineer"
+      ],
+      "estTokens": {
+        "armA_noGameDNA": 0,
+        "armB_bulk": 117051,
+        "armC_dynamic": 4009,
+        "armD_delegated_total": 6410,
+        "armD_delegated_largest_agent": 4009
+      }
+    }
+  ]
+}

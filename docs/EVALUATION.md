@@ -77,3 +77,26 @@ The complete configuration took about five times the wall-clock span of ordinary
 - Recall and combined-selection targets with scoped discovery; precision and near-miss targets with global discovery.
 - Human playtesting: none.
 - Each held-out batch was judged once, so run-to-run variance is unknown.
+
+## <span style="color:#B84D73">📊 3.0 evaluation status</span>
+
+The 2.0 results above describe the 2.0 layout, through the 2.0 labels. The scorer maps those labels to 3.0 names, and the dataset is unchanged. Its check passes with 495 cases.
+
+The 3.0 evaluations are defined and not yet run:
+
+- `evaluations/activation/`: whether each host activates GameDNA for game requests only.
+- `evaluations/context-efficiency/`: four arms compared on total and per-agent tokens. See `docs/CONTEXT-EFFICIENCY.md`.
+- `evaluations/portability/`: shared fixtures across targets. Only Phaser and three.js have runs in this repository.
+
+No 3.0 result is reported until a run records the host, version, model, date and raw counts.
+
+## <span style="color:#B84D73">📊 3.0 run record</span>
+
+What has been run, with the file that holds each result:
+
+- Activation dataset: 33 cases checked by `evaluations/activation/check-dataset.mjs` (19 expect activation, 14 expect no activation). No host has been run, so there are no activation results.
+- Context size: `evaluations/context-efficiency/results/estimate-2026-12-03.json` records estimates of knowledge text per arm, from characters divided by four. These are not host token counts. See `docs/CONTEXT-EFFICIENCY.md`.
+- Portability: `evaluations/portability/results/python-fixtures.json` records 22 of 22 fixture cases passing in Python 3.11 for `kit/health`, `kit/voices` and `kit/shots`.
+- Skill selection: the 2.0 dataset still checks with 495 cases under the 3.0 aliases. No new selection run was made.
+
+Not run: live activation in Kiro, Codex or Claude Code; delegation runs; the four-arm context comparison with real usage reports; quality comparisons on games; native Unity, Godot and Unreal builds.

@@ -5,20 +5,26 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import * as core from '@gamedna/core/prng';
 import { FixedStepClock as StarterClock } from '@gamedna/starter';
-import { VIEW_PRESETS, createCameraRig } from '../src/camera.js';
-import { BODY_RATIOS, PROPORTION_STYLES, advanceGait, animateHumanoid, applyPose, buildHumanoid, gaitPose, gaitStride, humanoidLayout, type ProportionStyle } from '../src/character.js';
-import { BINDINGS, TOUCH_LAYOUTS, auditTouchLayout, createRawState, promptLabel, radialDeadzone, resolveFrame, resolveLook, touchLayoutRects } from '../src/input.js';
-import { FixedStepClock } from '../src/loop.js';
-import { createNoise, createRng, deriveSeed } from '../src/random.js';
-import { CAR_PRESETS, buildCar, carLayout, measureCar, type CarPreset } from '../src/vehicle.js';
-import { createHeightField, createPathIndex, heightfieldGeometry, pathFrames, ribbonGeometry, scatter, type GroundPoint } from '../src/world.js';
+import { VIEW_PRESETS, createCameraRig } from '../../../library/gamedna/modules/camera/camera/implementation.js';
+import { BODY_RATIOS, PROPORTION_STYLES, advanceGait, gaitPose, gaitStride, humanoidLayout, type ProportionStyle } from '../../../library/gamedna/modules/animation/character/implementation.js';
+import { animateHumanoid, applyPose, buildHumanoid } from '../../../library/gamedna/modules/animation/character/rig.js';
+import { BINDINGS, TOUCH_LAYOUTS, auditTouchLayout, createRawState, promptLabel, radialDeadzone, resolveFrame, resolveLook, touchLayoutRects } from '../../../library/gamedna/modules/input/input/implementation.js';
+import { FixedStepClock } from '../../../library/gamedna/modules/core/loop/implementation.js';
+import { createNoise, createRng, deriveSeed } from '../../../library/gamedna/modules/math/random/implementation.js';
+import { CAR_PRESETS, buildCar, carLayout, measureCar, type CarPreset } from '../../../library/gamedna/modules/vehicle/vehicle/implementation.js';
+import { createHeightField, createPathIndex, heightfieldGeometry, pathFrames, ribbonGeometry, scatter, type GroundPoint } from '../../../library/gamedna/modules/world/world/implementation.js';
 
 describe('random', () => {
-  it('imports only its own modules and three, so power/kit can ship it verbatim', () => {
-    const dir = path.join(import.meta.dirname, '../src');
-    for (const file of readdirSync(dir)) {
-      for (const [, spec] of readFileSync(path.join(dir, file), 'utf8').matchAll(/(?:from|import)\s*'([^']+)'/g)) {
-        expect(/^\.\/[a-z]+\.js$|^three$|^three\/addons\//.test(spec ?? ''), `${file} imports ${spec}`).toBe(true);
+  it('imports only other modules and three, so a flattened copy can ship it verbatim', () => {
+    const modules = path.join(import.meta.dirname, '../../../library/gamedna/modules');
+    const files = readdirSync(modules, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
+    expect(files.length).toBe(35); // 32 implementations plus 3 adapter files
+    for (const rel of files) {
+      const file = path.join(modules, rel);
+      for (const m of readFileSync(file, 'utf8').matchAll(/(?:from|import)\s*'([^']+)'/g)) {
+        const spec = m[1] ?? '';
+        const ok = spec === 'three' || spec.startsWith('three/addons/') || (spec.startsWith('.') && path.resolve(path.dirname(file), spec).startsWith(modules));
+        expect(ok, `${rel} imports ${spec}`).toBe(true);
       }
     }
   });

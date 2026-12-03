@@ -1,0 +1,349 @@
+{
+  "agents": [
+    {
+      "id": "animation-engineer",
+      "title": "Animation Engineer",
+      "description": "Builds and animates characters, creatures and vehicles: proportions, rigs, procedural animation, locomotion, blending, inverse kinematics, poses, wheels and body motion. Delegate anything with a body that moves.",
+      "path": "agents/animation-engineer.md",
+      "skills": [
+        "character-animation",
+        "vehicle-design"
+      ],
+      "modules": [
+        "animation",
+        "character",
+        "vehicle"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "audio-engineer",
+      "title": "Audio Engineer",
+      "description": "Implements game audio: sound effects, music layers, audio feedback timing, mixing and audio unlock on the first user gesture. Delegate sound and music integration here.",
+      "path": "agents/audio-engineer.md",
+      "skills": [
+        "audio-design"
+      ],
+      "modules": [
+        "audio",
+        "feedback"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "director",
+      "title": "Director",
+      "description": "Plans a complete game or a multi-system feature, sets the player experience, writes the shared Game Contracts, orders the systems by dependency and integrates the specialists' results. Use for a new game, a feature that spans several systems, or integration of parallel work. Not for a single-system change.",
+      "path": "agents/director.md",
+      "skills": [],
+      "modules": [],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "experience-designer",
+      "title": "Experience Designer",
+      "description": "Shapes how the game feels and communicates: game feel, hit-stop, screen shake, HUDs, menus, settings, accessibility, pacing, onboarding and player guidance. Delegate feedback, UI and onboarding here. Audio belongs to the Audio Engineer.",
+      "path": "agents/experience-designer.md",
+      "skills": [
+        "game-feel",
+        "hud-and-menus",
+        "pacing-and-onboarding"
+      ],
+      "modules": [
+        "feedback",
+        "input"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "gameplay-engineer",
+      "title": "Gameplay Engineer",
+      "description": "Implements game rules: core mechanics, combat, player abilities, enemy behavior, inventory, economy, progression, objectives, game-state transitions, difficulty and saves. Delegate rule systems and enemy AI here.",
+      "path": "agents/gameplay-engineer.md",
+      "skills": [
+        "enemy-ai",
+        "game-architecture",
+        "game-mechanics"
+      ],
+      "modules": [
+        "ai",
+        "combat",
+        "core",
+        "inventory",
+        "persistence"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "graphics-engineer",
+      "title": "Graphics Engineer",
+      "description": "Owns the look and the renderer: art direction, materials, lighting, shadows, shaders, particles, post-processing and generated textures, sprites and geometry. Delegate visual quality and rendering here.",
+      "path": "agents/graphics-engineer.md",
+      "skills": [
+        "art-direction",
+        "procedural-assets",
+        "rendering-and-lighting"
+      ],
+      "modules": [
+        "assets",
+        "rendering"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "interaction-engineer",
+      "title": "Interaction Engineer",
+      "description": "Implements input and cameras: semantic actions, keyboard, mouse, gamepads, touch, remapping, follow, first-person, third-person, vehicle and top-down cameras with collision. Delegate controls and camera work here.",
+      "path": "agents/interaction-engineer.md",
+      "skills": [
+        "camera-systems",
+        "input-and-controls"
+      ],
+      "modules": [
+        "camera",
+        "input"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "performance-engineer",
+      "title": "Performance Engineer",
+      "description": "Measures and fixes cost: CPU and GPU profiling, frame budgets, memory, draw calls, instancing, batching, culling, pooling, resource disposal, streaming and adaptive quality. Delegate slow frames, leaks and budget work here.",
+      "path": "agents/performance-engineer.md",
+      "skills": [
+        "performance-budgets"
+      ],
+      "modules": [
+        "core",
+        "rendering"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "producer",
+      "title": "Producer",
+      "description": "Plans scope, milestones, dependencies, schedule and progress for a large game project with several independent work streams or several sessions. Use when the Director needs a schedule or a task graph for a complete game. Not for technical design or for single-system work.",
+      "path": "agents/producer.md",
+      "skills": [],
+      "modules": [],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "quality-engineer",
+      "title": "Quality Engineer",
+      "description": "Independently reviews and verifies game work: game-system correctness, cross-system integration, gameplay defects, determinism, browser checks and regressions. Delegate review of risky changes and final verification here. It did not write the code it checks.",
+      "path": "agents/quality-engineer.md",
+      "skills": [
+        "game-verification"
+      ],
+      "modules": [
+        "core"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "simulation-engineer",
+      "title": "Simulation Engineer",
+      "description": "Implements the fixed-step simulation: timestep, physics, collision, character controllers, vehicle dynamics, movement, constraints, numerical stability and determinism. Delegate anything that moves or collides here.",
+      "path": "agents/simulation-engineer.md",
+      "skills": [
+        "character-movement",
+        "collision-and-response",
+        "fixed-step-simulation",
+        "vehicle-dynamics"
+      ],
+      "modules": [
+        "character",
+        "core",
+        "navigation",
+        "physics",
+        "vehicle"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    },
+    {
+      "id": "world-designer",
+      "title": "World Designer",
+      "description": "Builds the world: terrain, procedural environments, roads, level layouts, navigation data, vegetation, spatial organization, streaming and terrain detail. Delegate world and level construction here.",
+      "path": "agents/world-designer.md",
+      "skills": [
+        "level-design",
+        "world-generation"
+      ],
+      "modules": [
+        "core",
+        "navigation",
+        "world"
+      ],
+      "sections": [
+        "Identity",
+        "Purpose",
+        "Responsibilities",
+        "Non-responsibilities",
+        "Skill categories",
+        "Module categories",
+        "Delegation criteria",
+        "Inputs",
+        "Outputs",
+        "File ownership",
+        "Verification",
+        "Context management",
+        "Failure handling"
+      ]
+    }
+  ]
+}

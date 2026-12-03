@@ -1,0 +1,274 @@
+{
+  "runtime": "python 3.11.15",
+  "modules": {
+    "kit/behavior": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/fsm": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/steering": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/character": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/voices": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/camera": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": [],
+      "skips": [
+        {
+          "id": "set-view-by-index-and-wrap",
+          "reason": "kit/camera.createCameraRig is not ported"
+        },
+        {
+          "id": "chase-view-at-rest-looks-straight-ahead",
+          "reason": "kit/camera.createCameraRig is not ported"
+        }
+      ]
+    },
+    "kit/chase": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/first-person": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/orbit": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/shake": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/shots": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/top-down": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/controller": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/health": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/budget": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/contracts": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/dispose": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": [],
+      "skips": [
+        {
+          "id": "mesh-counts-one-geometry-and-one-material",
+          "reason": "kit/dispose.disposeObject3D is not ported"
+        },
+        {
+          "id": "tracker-frees-tracked-subtree-once",
+          "reason": "kit/dispose.createResourceTracker is not ported"
+        }
+      ]
+    },
+    "kit/events": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/loop": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/pool": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/feedback": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/input": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/inventory": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/random": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/nav": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/save": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/collision": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/stage": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3,
+      "failures": [],
+      "skips": [
+        {
+          "id": "hue-0-full-saturation-is-red",
+          "reason": "kit/stage.hsv is not ported"
+        },
+        {
+          "id": "hue-120-is-green",
+          "reason": "kit/stage.hsv is not ported"
+        },
+        {
+          "id": "hue-240-is-blue",
+          "reason": "kit/stage.hsv is not ported"
+        }
+      ]
+    },
+    "kit/handling": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/vehicle": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": [],
+      "skips": [
+        {
+          "id": "coupe-measures-within-2-cm-of-its-preset",
+          "reason": "kit/vehicle.buildCar is not ported"
+        },
+        {
+          "id": "hatch-has-four-wheels",
+          "reason": "kit/vehicle.carLayout is not ported"
+        }
+      ]
+    },
+    "kit/rooms": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/world": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    }
+  },
+  "totals": {
+    "passed": 108,
+    "failed": 0,
+    "skipped": 9
+  }
+}

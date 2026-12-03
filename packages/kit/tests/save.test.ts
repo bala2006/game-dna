@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createRng, restoreRng } from '../src/random.js';
-import { createSaveSystem, fnv1a, memoryStorage, type StorageLike } from '../src/save.js';
+import { createRng, restoreRng } from '../../../library/gamedna/modules/math/random/implementation.js';
+import { createSaveSystem, fnv1a, memoryStorage, type StorageLike } from '../../../library/gamedna/modules/persistence/save/implementation.js';
 
 interface V3 { name: string; gold: number; level: number; rng: number }
 const isV3 = (d: unknown): d is V3 => typeof d === 'object' && d !== null && typeof (d as V3).name === 'string' && typeof (d as V3).level === 'number';

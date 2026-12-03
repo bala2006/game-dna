@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Deterministic validator for GameDNA's knowledge system: skills in power/skills/ and agents in
-// integration/kiro/agents/. Implements the rules listed in CONTRIBUTING.md. Prints one line per
-// problem and exits 1 if any are found. This is repository development tooling, not a runtime.
+// Deterministic validator for GameDNA skills in library/gamedna/skills/<category>/<skill>/SKILL.md.
+// Implements the skill rules in CONTRIBUTING.md. Agent, registry and host checks live in
+// scripts/validate-library.mjs. Prints one line per problem and exits 1 if any are found.
+// This is repository development tooling, not a runtime.
 //
 //   node scripts/validate-knowledge.mjs [--root <dir>] [--no-compile] [--json] [--stats]
 import { spawnSync } from 'node:child_process';
@@ -9,14 +10,12 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, wri
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const OWNERS = ['director', 'gameplay', 'simulation', 'world', 'visual', 'motion', 'interaction', 'experience', 'performance', 'quality', 'engine'];
+export const OWNERS = ['director', 'producer', 'gameplay-engineer', 'simulation-engineer', 'world-designer', 'graphics-engineer', 'animation-engineer', 'interaction-engineer', 'experience-designer', 'audio-engineer', 'performance-engineer', 'quality-engineer'];
 export const SKILL_FIELDS = ['name', 'description', 'license', 'compatibility', 'metadata'];
 export const METADATA_KEYS = ['owner', 'topics', 'engines', 'kit'];
 export const BODY_SECTIONS = ['Scope', 'Decisions', 'Mistakes', 'Reuse', 'Engines', 'Verify'];
-export const AGENT_FIELDS = ['name', 'description', 'tools', 'resources', 'model', 'includeMcpJson', 'includePowers', 'permissions', 'welcomeMessage', 'excludedTools', 'mcpServers', 'prompt'];
 const MAX_BODY_TOKENS = 1600;
 const DESCRIPTION_RANGE = [100, 330];
-const SPECIALIST_PROMPT_TOKENS = [150, 400];
 const CONDITION = /\b(when|if|only|unless|for|whenever|once)\b/i;
 const LOAD_VERB = /\b(load|loads|read|reads|open|opens|activate|activates|consult|consults|follow|follows)\b/i;
 const VERSION_CONTEXT = /\b(not|unsupported|untested|removed|deprecated|since|before|after|newer|older|introduced|renamed|replaced)\b/i;
@@ -165,9 +164,14 @@ const pinnedVersion = (root, pkg) => {
 const majorMinor = (v) => (v ?? '').replace(/^[^\d]*/, '').split('.').slice(0, 2).join('.');
 
 export function loadSkills(root) {
-  const dir = path.join(root, 'power', 'skills');
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).sort().filter((d) => existsSync(path.join(dir, d, 'SKILL.md'))).map((d) => {
+  const base = path.join(root, 'library', 'gamedna', 'skills');
+  if (!existsSync(base)) return [];
+  const found = [];
+  for (const cat of readdirSync(base).sort()) for (const d of readdirSync(path.join(base, cat)).sort()) {
+    if (existsSync(path.join(base, cat, d, 'SKILL.md'))) found.push({ cat, d });
+  }
+  return found.map(({ cat, d }) => {
+    const dir = path.join(base, cat);
     const file = path.join(dir, d, 'SKILL.md');
     const text = read(file);
     const fm = parseFrontmatter(text);
@@ -187,17 +191,6 @@ export function loadSkills(root) {
   });
 }
 
-export function loadAgents(root) {
-  const dir = path.join(root, 'integration', 'kiro', 'agents');
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).sort().filter((f) => f.endsWith('.md')).map((f) => {
-    const file = path.join(dir, f);
-    const text = read(file);
-    const fm = parseFrontmatter(text);
-    return { file, name: f.replace(/\.md$/, ''), fm: fm.data ?? {}, fmErrors: fm.errors, body: fm.body, raw: fm.raw };
-  });
-}
-
 const list = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(',').map((s) => s.trim()).filter(Boolean) : []);
 const normalizeLine = (t) => t.toLowerCase().replace(/[`*_>#|]/g, ' ').replace(/^\s*([-+]|\d+\.)\s+/, '').replace(/\s+/g, ' ').trim();
 
@@ -206,7 +199,6 @@ export function validate(root, { compile = true, tsc: tscPath } = {}) {
   const problems = [];
   const add = (file, rule, message, line) => problems.push({ file: relTo(root, file), line, rule, message });
   const skills = loadSkills(root);
-  const agents = loadAgents(root);
   const exports = packageExports(root);
   const names = new Set(skills.map((s) => s.dir));
   const pins = { three: majorMinor(pinnedVersion(root, 'three')), phaser: majorMinor(pinnedVersion(root, 'phaser')) };
@@ -311,69 +303,6 @@ export function validate(root, { compile = true, tsc: tscPath } = {}) {
     }
   }
 
-  // Agents.
-  const agentNames = new Set(agents.map((a) => a.name));
-  const discoveredBy = new Map();
-  for (const a of agents) {
-    for (const e of a.fmErrors) add(a.file, 'frontmatter', e);
-    const fm = a.fm;
-    for (const k of Object.keys(fm)) {
-      if (k === 'hooks') add(a.file, 'agent', 'inline "hooks" are not allowed; the IDE ignores agents that contain them');
-      else if (!AGENT_FIELDS.includes(k)) add(a.file, 'agent', `field "${k}" is not a documented agent field`);
-    }
-    if (fm.name !== a.name) add(a.file, 'agent', `name "${fm.name}" must equal the file name "${a.name}"`);
-    if (typeof fm.description !== 'string' || fm.description.length < 40) add(a.file, 'agent', 'description must say when to delegate to this agent');
-    const rawDesc = (a.raw ?? '').match(/^description:\s*(.*)$/m)?.[1] ?? '';
-    if (/: | #/.test(rawDesc) && !/^["'].*["']$/.test(rawDesc)) add(a.file, 'agent', 'description contains ": " or " #" and must be quoted');
-    const tools = list(fm.tools);
-    const isDirector = a.name === 'gamedna-director';
-    for (const t of tools) {
-      if (t === '*' || t === '@builtin') add(a.file, 'agent', `tool "${t}" grants every built-in, including unrestricted sub-agents`);
-      const sub = t.match(/^subagent(?:\/(.+))?$/);
-      if (sub && !isDirector) add(a.file, 'agent', `specialists must not delegate (tool "${t}")`);
-      if (sub && isDirector && !sub[1]) add(a.file, 'agent', 'the Director must name each specialist as subagent/<name>');
-      if (sub?.[1] && !agentNames.has(sub[1])) add(a.file, 'agent', `subagent/${sub[1]} is not an agent in integration/kiro/agents`);
-    }
-    for (const r of list(fm.resources)) {
-      const sk = r.match(/^skill:\/\/\.kiro\/skills\/([a-z0-9-]+)\/SKILL\.md$/);
-      if (r.startsWith('skill://')) {
-        if (!sk) add(a.file, 'agent', `resource "${r}" must be skill://.kiro/skills/<name>/SKILL.md`);
-        else if (!names.has(sk[1])) add(a.file, 'agent', `resource "${r}" names a skill that does not exist`);
-        else if (!discoveredBy.has(sk[1])) discoveredBy.set(sk[1], [a.name]);
-        else discoveredBy.get(sk[1]).push(a.name);
-      } else if (r.startsWith('file://')) {
-        const own = r.match(/^file:\/\/\.kiro\/skills\/([a-z0-9-]+)\/SKILL\.md$/);
-        if (own && names.has(own[1])) { if (!discoveredBy.has(own[1])) discoveredBy.set(own[1], [a.name]); else discoveredBy.get(own[1]).push(a.name); }
-        const p = r.slice('file://'.length).replace(/^\.kiro\/skills\//, 'power/skills/').replace(/^\.kiro\/agents\//, 'integration/kiro/agents/');
-        if (!p.includes('*') && !existsSync(path.join(root, p))) add(a.file, 'agent', `resource "${r}" does not resolve`);
-      } else add(a.file, 'agent', `resource "${r}" must use skill:// or file://`);
-    }
-    if (!isDirector) {
-      const t = tokens(a.body);
-      if (t < SPECIALIST_PROMPT_TOKENS[0] || t > SPECIALIST_PROMPT_TOKENS[1]) add(a.file, 'agent', `specialist prompt is about ${t} tokens; keep it within ${SPECIALIST_PROMPT_TOKENS.join(' to ')}`);
-    }
-  }
-  if (agents.length) {
-    for (const s of skills) {
-      const owner = s.fm.metadata?.owner;
-      const by = discoveredBy.get(s.dir) ?? [];
-      const specialists = by.filter((n) => n !== 'gamedna-director');
-      if (owner === 'engine') { if (specialists.length < agents.length - 2) add(s.file, 'discovery', `engine skill is discovered by only ${specialists.length} specialists`); }
-      else if (owner === 'director') { if (!by.includes('gamedna-director')) add(s.file, 'discovery', 'the Director agent must list this skill'); }
-      else if (specialists.length !== 1) add(s.file, 'discovery', `domain skill must be discovered by exactly one specialist, found ${specialists.length} (${specialists.join(', ') || 'none'})`);
-      else if (`gamedna-${owner}` !== specialists[0]) add(s.file, 'discovery', `owner "${owner}" but discovered by ${specialists[0]}`);
-    }
-  }
-
-  // Installed steering: short, always-on, and naming only real skills.
-  const steeringDir = path.join(root, 'integration', 'kiro', 'steering');
-  if (existsSync(steeringDir)) for (const f of readdirSync(steeringDir).filter((x) => x.endsWith('.md'))) {
-    const file = path.join(steeringDir, f), text = read(file), fm = parseFrontmatter(text);
-    if (!['always', 'auto', 'manual', 'fileMatch'].includes(fm.data?.inclusion)) add(file, 'steering', 'inclusion must be always, auto, manual or fileMatch');
-    if (fm.data?.inclusion === 'always' && tokens(fm.body) > 200) add(file, 'steering', `always-on steering is about ${tokens(fm.body)} tokens; keep it under 200`);
-    for (const m of fm.body.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)+)`/g)) if (!names.has(m[1]) && !m[1].startsWith('gamedna-') && !agentNames.has(m[1])) add(file, 'steering', `names "${m[1]}", which is not a skill or agent`);
-  }
-
   // Compile-checked code samples.
   if (compile && compileBlocks.length) {
     const dir = path.join(root, '.scratch', 'knowledge-check');
@@ -393,21 +322,16 @@ export function validate(root, { compile = true, tsc: tscPath } = {}) {
       if (!problems.some((p) => p.rule === 'compile')) add(dir, 'compile', `tsc failed: ${(r.stdout || r.stderr).slice(0, 300)}`);
     }
   }
-  return { problems, skills, agents, compiled: compile ? compileBlocks.length : 0 };
+  return { problems, skills, compiled: compile ? compileBlocks.length : 0 };
 }
 
-/** Discovery-context sizes: what each agent sees before any skill body loads. */
+/** Discovery-context sizes: the metadata every host loads before any skill body. */
 export function discoveryStats(root) {
-  const skills = loadSkills(root), agents = loadAgents(root);
+  const skills = loadSkills(root);
   const meta = new Map(skills.map((s) => [s.dir, `${s.fm.name ?? ''}\n${s.fm.description ?? ''}`]));
   const all = [...meta.values()].join('\n');
-  const perAgent = agents.map((a) => {
-    const own = list(a.fm.resources).map((r) => r.match(/skills\/([a-z0-9-]+)\//)?.[1]).filter(Boolean);
-    const text = own.map((n) => meta.get(n) ?? '').join('\n');
-    return { agent: a.name, skills: own.length, chars: text.length, tokens: tokens(text) };
-  });
   const bodies = skills.map((s) => ({ skill: s.dir, bodyTokens: tokens(s.body), references: s.references.length }));
-  return { skills: skills.length, catalogChars: all.length, catalogTokens: tokens(all), perAgent, bodies };
+  return { skills: skills.length, catalogChars: all.length, catalogTokens: tokens(all), bodies };
 }
 
 const isMain = import.meta.url === pathToFileURL(process.argv[1] ?? '').href;
@@ -419,9 +343,9 @@ if (isMain) {
     console.log(JSON.stringify(discoveryStats(root), null, 2));
     process.exit(0);
   }
-  const { problems, skills, agents, compiled } = validate(root, { compile: !argv.includes('--no-compile') });
+  const { problems, skills, compiled } = validate(root, { compile: !argv.includes('--no-compile') });
   if (argv.includes('--json')) console.log(JSON.stringify(problems, null, 2));
   else for (const p of problems) console.error(`${p.file}${p.line ? `:${p.line}` : ''}: [${p.rule}] ${p.message}`);
-  console.log(`validate-knowledge: ${skills.length} skill(s), ${agents.length} agent(s), ${compiled} compiled sample(s), ${problems.length} problem(s)`);
+  console.log(`validate-knowledge: ${skills.length} skill(s), ${compiled} compiled sample(s), ${problems.length} problem(s)`);
   process.exit(problems.length ? 1 : 0);
 }

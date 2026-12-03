@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/controller",
+  "category": "character",
+  "description": "Platformer and on-foot character step functions over plain state, with no rendering or clocks.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/controller"
+  ],
+  "dependencies": [
+    "kit/collision",
+    "kit/random"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [],
+    "integrationTests": [
+      "packages/kit/tests/controller.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

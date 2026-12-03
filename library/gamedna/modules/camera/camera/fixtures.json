@@ -1,0 +1,96 @@
+{
+  "module": "kit/camera",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "set-view-by-index-and-wrap",
+      "construct": {
+        "fn": "createCameraRig",
+        "args": [
+          {
+            "$camera": true
+          },
+          {
+            "views": [
+              {
+                "$view": "chase"
+              },
+              {
+                "$view": "topDown"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "get": "index",
+          "expect": 0
+        },
+        {
+          "method": "setView",
+          "args": [
+            1
+          ]
+        },
+        {
+          "get": "index",
+          "expect": 1
+        },
+        {
+          "get": "view",
+          "expect": {
+            "name": "Top down",
+            "kind": "fixed"
+          }
+        },
+        {
+          "method": "next"
+        },
+        {
+          "get": "index",
+          "expect": 0
+        }
+      ]
+    },
+    {
+      "id": "chase-view-at-rest-looks-straight-ahead",
+      "construct": {
+        "fn": "createCameraRig",
+        "args": [
+          {
+            "$camera": true
+          },
+          {
+            "views": [
+              {
+                "$view": "chase"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "update",
+          "args": [
+            0.016,
+            {
+              "object": {
+                "$object": true
+              }
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "expect": {
+            "heading": 0,
+            "pitch": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "runtime": "dotnet 9.0.21",
+  "modules": {
+    "kit/steering": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/events": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/pool": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/input": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    },
+    "kit/random": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "skips": []
+    }
+  },
+  "totals": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0
+  }
+}

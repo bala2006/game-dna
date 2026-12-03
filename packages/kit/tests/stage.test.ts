@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import type { Point3 } from '../src/camera.js';
-import { shadowFrame } from '../src/stage.js';
+import type { Point3 } from '../../../library/gamedna/modules/camera/camera/implementation.js';
+import { shadowFrame } from '../../../library/gamedna/modules/rendering/stage/implementation.js';
 
 const EXTENT = 55, MAP = 2048, TEXEL = (2 * EXTENT) / MAP, DISTANCE = 150;
 const sunDirection = new THREE.Vector3(-0.55, 0.34, -0.76).normalize();

@@ -1,0 +1,54 @@
+{
+  "module": "kit/top-down",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "directly-above-the-target",
+      "call": "topDownPose",
+      "args": [
+        [
+          5,
+          0,
+          5
+        ],
+        0
+      ],
+      "expect": {
+        "position": [
+          5,
+          18,
+          5
+        ],
+        "lookAt": [
+          5,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "id": "heading-does-not-change-the-pose",
+      "call": "topDownPose",
+      "args": [
+        [
+          5,
+          0,
+          5
+        ],
+        2
+      ],
+      "expect": {
+        "position": [
+          5,
+          18,
+          5
+        ],
+        "lookAt": [
+          5,
+          0,
+          5
+        ]
+      }
+    }
+  ]
+}

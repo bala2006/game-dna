@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/contracts",
+  "category": "core",
+  "description": "Game Contracts: typed, frozen shared facts (units, timestep, update order, events, budgets) validated at startup.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/contracts"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "implementation.test.ts"
+    ],
+    "integrationTests": [
+      "packages/kit/tests/budget.test.ts",
+      "packages/kit/tests/events.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

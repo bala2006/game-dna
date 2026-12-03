@@ -1,5 +1,8 @@
 # <span style="color:#B84D73">🧬 GameDNA dependency inventory</span>
 
+> [!NOTE]
+> Paths below use the 3.0 layout (`examples/`, `library/gamedna/`, `distributions/`). The dependency list itself is unchanged in 3.0.
+
 This inventory lists every direct third-party dependency, its pinned version, purpose and license. It was checked against `package-lock.json` and the installed `node_modules` on 30 November 2026. The lockfile is committed and pins every transitive package. Section 3 lists the third-party material used for the Kiroween submission outside the npm workspace.
 
 Reading key for this document:
@@ -13,8 +16,8 @@ Reading key for this document:
 
 | Package | Version | Purpose | License | Source | Ships in |
 |---|---|---|---|---|---|
-| `phaser` | 3.90.0 | Game engine for the Phaser demo games | MIT | https://github.com/phaserjs/phaser | `apps/gravity-shift` and `apps/neon-survivor` builds; peer dependency of `packages/starter` |
-| `three` | 0.170.0 | 3D rendering for the GameDNA Kit and its two apps | MIT | https://github.com/mrdoob/three.js | `apps/ridgeline-racer` and `apps/trail-walk` builds; peer dependency of `packages/kit` |
+| `phaser` | 3.90.0 | Game engine for the Phaser demo games | MIT | https://github.com/phaserjs/phaser | `examples/gravity-shift` and `examples/neon-survivor` builds; peer dependency of `packages/starter` |
+| `three` | 0.170.0 | 3D rendering for the GameDNA Kit and its two apps | MIT | https://github.com/mrdoob/three.js | `examples/ridgeline-racer` and `examples/trail-walk` builds; peer dependency of `packages/kit` |
 | `zod` | 4.6.7 | Schema validation for `@gamedna/core` | MIT | https://github.com/colinhacks/zod | Not in any build; used by `packages/core` in development and tests |
 | `playwright` | 1.65.1 | Headless Chromium for the browser end-to-end tests and the real-world benchmark harness | Apache-2.0 | https://github.com/microsoft/playwright | Not bundled |
 | `vite` | 7.3.8 | Dev server and production builds of the games | MIT | https://github.com/vitejs/vite | Build tool. Its module preload polyfill, 710 to 738 bytes minified, is in every game bundle (`docs/THIRD_PARTY_NOTICES.md` section 1) |
@@ -24,7 +27,7 @@ Reading key for this document:
 | `tsx` | 4.23.15 | Runs TypeScript asset scripts and tools | MIT | https://github.com/privatenumber/tsx | Development only |
 | `@types/node`, `@types/three` | 22.20.5, 0.170.0 | Type definitions | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped | Development only |
 
-These are all the direct dependencies. They are declared in the root `package.json` (`devDependencies`), `packages/core` (`zod`), `packages/kit` (`three` as peer and dev dependency), `packages/starter` (`phaser` as peer dependency) and `apps/*` (`phaser` or `three`, and `vite`). Each one is still used. For the less obvious ones: `fast-check` is imported by tests in `apps/gravity-shift/tests`, `apps/neon-survivor/tests` and `packages/assets/tests`, `tsx` runs the `assets` scripts of the two Phaser apps, `@types/node` is listed in `tsconfig.json` `types`, and `playwright` is imported by `tests/e2e`.
+These are all the direct dependencies. They are declared in the root `package.json` (`devDependencies`), `packages/core` (`zod`), `packages/kit` (`three` as peer and dev dependency), `packages/starter` (`phaser` as peer dependency) and `examples/*` (`phaser` or `three`, and `vite`). Each one is still used. For the less obvious ones: `fast-check` is imported by tests in `examples/gravity-shift/tests`, `examples/neon-survivor/tests` and `packages/assets/tests`, `tsx` runs the `assets` scripts of the two Phaser apps, `@types/node` is listed in `tsconfig.json` `types`, and `playwright` is imported by `tests/e2e`.
 
 `esbuild` 0.28.2 (MIT) is not a direct dependency. The lockfile installs it under `tsx` and `vite` for development. It is not in any build.
 
@@ -55,11 +58,11 @@ flowchart TD
   CORE["packages/core"] --> ZOD["zod"]
   KIT["packages/kit"] -.->|"peer"| THREE["three"]
   STARTER["packages/starter"] -.->|"peer"| PH["phaser"]
-  GS["apps/gravity-shift"] --> PH
-  NS["apps/neon-survivor"] --> PH
-  RR["apps/ridgeline-racer"] --> KIT
+  GS["examples/gravity-shift"] --> PH
+  NS["examples/neon-survivor"] --> PH
+  RR["examples/ridgeline-racer"] --> KIT
   RR --> THREE
-  TW["apps/trail-walk"] --> KIT
+  TW["examples/trail-walk"] --> KIT
   TW --> THREE
   E2E["tests/e2e"] -.->|"test only"| PW["playwright"]
   RW["evaluations/real-world harness"] -.->|"test only"| PW
@@ -71,7 +74,7 @@ flowchart TD
   class ZOD,THREE,PH,PW game
 ```
 
-Game builds contain the engine each game uses, the Vite module preload polyfill and first-party code. On 30 November 2026, a search of the built JavaScript in `apps/*/dist` found no `zod` code and no development bridge. Each build's `THIRD_PARTY_LICENSES.txt` lists only its engine. `docs/THIRD_PARTY_NOTICES.md` section 1 lists the other third-party code that Phaser's prebuilt file brings into the two Phaser bundles.
+Game builds contain the engine each game uses, the Vite module preload polyfill and first-party code. On 30 November 2026, a search of the built JavaScript in `examples/*/dist` found no `zod` code and no development bridge. Each build's `THIRD_PARTY_LICENSES.txt` lists only its engine. `docs/THIRD_PARTY_NOTICES.md` section 1 lists the other third-party code that Phaser's prebuilt file brings into the two Phaser bundles.
 
 ## <span style="color:#B84D73">🗃️ 3. Submission material outside the games</span>
 
@@ -82,7 +85,7 @@ The flowchart below shows how the items in sections 3.1 to 3.3 connect.
 ```mermaid
 flowchart TD
   SITE["Project website in site/"] --> FONTS["Google Fonts from fonts.googleapis.com"]
-  SITE --> DEMOS["Four demo games from apps/*"]
+  SITE --> DEMOS["Four demo games from examples/*"]
   SITE --> BENCH["Four benchmark game builds made by Kiro"]
   BENCH --> THREE["three 0.170.0"]
   HARNESS["Benchmark harness in evaluations/real-world"] -.->|"measures"| BENCH
@@ -107,7 +110,7 @@ The project website is published with GitHub Pages from `site/`. It hosts the fo
 | Anton | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/anton/OFL.txt) |
 | Courier Prime | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/courierprime/OFL.txt) |
 | Inter | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt) |
-| Four demo games | Builds of `apps/*` | As in `docs/THIRD_PARTY_NOTICES.md` section 1 | Hosted on the site | This repository |
+| Four demo games | Builds of `examples/*` | As in `docs/THIRD_PARTY_NOTICES.md` section 1 | Hosted on the site | This repository |
 | Four benchmark game builds | three 0.170.0 | MIT | Hosted on the site. Each build bundles three.js | Section 3.2 |
 
 ### <span style="color:#9A7B5F">3.2 Real-world benchmark</span>
@@ -127,7 +130,7 @@ The four builds' `package.json` files were checked on 30 November 2026: each pin
 
 ### <span style="color:#9A7B5F">3.3 Demo video tools</span>
 
-The demo video is `video/gamedna-demo.mp4` on branch `video/demo`. It is not on `main`. Version 2 (pull request #5 into `video/demo`) has an MP4 header length of 146.5 seconds (2:26), under the 3:00 limit; version 1 was 167.4 seconds. It has a scene, `kiro`, on how Kiro was used to build GameDNA: specs, steering, hooks and custom agents (`examples/gamedna-demo/spec.voiced.json` in Vox-Style-Motion-mcp). The file is identical to `examples/gamedna-demo/gamedna-demo.mp4` in that repository (same MD5 hash). The tools below were run only to make the video. None of them is in this repository or distributed with GameDNA.
+The demo video is `video/gamedna-demo.mp4` on branch `video/demo`. It is not on `main`. Version 2 (pull request #5 into `video/demo`) has an MP4 header length of 146.5 seconds (2:26), under the 3:00 limit; version 1 was 167.4 seconds. It has a scene, `kiro`, on how Kiro was used to build GameDNA: specs, steering, hooks and custom agents (the 2.0 demo spec (not present in 3.0) in Vox-Style-Motion-mcp). The file is identical to `examples/gamedna-demo/gamedna-demo.mp4` in that repository (same MD5 hash). The tools below were run only to make the video. None of them is in this repository or distributed with GameDNA.
 
 | Tool | Version | License | Use | Source |
 |---|---|---|---|---|
@@ -144,7 +147,7 @@ The demo video is `video/gamedna-demo.mp4` on branch `video/demo`. It is not on 
 | `espeakng-loader` | 0.2.4 | Loader code MIT. It loads the espeak-ng library, which is GPL-3.0-or-later | Pinned in `requirements-tts.txt` | [espeakng-loader on PyPI](https://pypi.org/project/espeakng-loader/); [espeak-ng license](https://github.com/espeak-ng/espeak-ng#license-information) |
 | `soxr` | 1.1.0 | LGPL-2.1-or-later | Pinned in `requirements-converter.txt` | [soxr on PyPI](https://pypi.org/project/soxr/1.1.0/) |
 | `certifi`, `tqdm` | 2026.11.20, 4.70.1 | MPL-2.0; MPL-2.0 AND MIT | Pinned in `requirements-converter.txt` | [certifi on PyPI](https://pypi.org/project/certifi/); [tqdm on PyPI](https://pypi.org/project/tqdm/) |
-| Playwright | 1.65.1 from this repository's checkout | Apache-2.0 | Captures game footage and site screenshots (`examples/gamedna-demo/tools/` in Vox-Style-Motion-mcp) | Section 1 |
+| Playwright | 1.65.1 from this repository's checkout | Apache-2.0 | Captures game footage and site screenshots (the 2.0 demo tools (not present in 3.0) in Vox-Style-Motion-mcp) | Section 1 |
 | faster-whisper, with CTranslate2 | 1.2.1, with CTranslate2 4.9.1 | MIT; MIT | Aligns the narration words with the final audio, for the video's word timings | [faster-whisper on PyPI](https://pypi.org/project/faster-whisper/); [CTranslate2 on PyPI](https://pypi.org/project/ctranslate2/) |
 | Whisper `small.en`, CTranslate2 conversion `Systran/faster-whisper-small.en` | Hugging Face main branch, 30 November 2026 | MIT | Speech model for the alignment | [Model card](https://huggingface.co/Systran/faster-whisper-small.en) |
 

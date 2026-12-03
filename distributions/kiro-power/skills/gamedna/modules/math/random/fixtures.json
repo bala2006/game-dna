@@ -1,0 +1,112 @@
+{
+  "module": "kit/random",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "id": "seed-1-first-values",
+      "construct": {
+        "fn": "createRng",
+        "args": [
+          1
+        ]
+      },
+      "steps": [
+        {
+          "method": "next",
+          "expect": 0.189677288522944
+        },
+        {
+          "method": "next",
+          "expect": 0.317787635605782
+        },
+        {
+          "method": "next",
+          "expect": 0.783080809516832
+        }
+      ]
+    },
+    {
+      "id": "seed-42-dice-in-range",
+      "construct": {
+        "fn": "createRng",
+        "args": [
+          42
+        ]
+      },
+      "steps": [
+        {
+          "method": "int",
+          "args": [
+            1,
+            6
+          ],
+          "expect": 3
+        },
+        {
+          "method": "int",
+          "args": [
+            1,
+            6
+          ],
+          "expect": 6
+        },
+        {
+          "method": "int",
+          "args": [
+            1,
+            6
+          ],
+          "expect": 5
+        }
+      ]
+    },
+    {
+      "id": "clamp",
+      "call": "clamp",
+      "args": [
+        5,
+        0,
+        3
+      ],
+      "expect": 3
+    },
+    {
+      "id": "lerp-quarter",
+      "call": "lerp",
+      "args": [
+        0,
+        10,
+        0.25
+      ],
+      "expect": 2.5
+    },
+    {
+      "id": "smoothstep-midpoint",
+      "call": "smoothstep",
+      "args": [
+        0,
+        1,
+        0.5
+      ],
+      "expect": 0.5
+    },
+    {
+      "id": "ease-one-tau",
+      "call": "ease",
+      "args": [
+        1,
+        1
+      ],
+      "expect": 0.632120558828558
+    },
+    {
+      "id": "derive-seed-stable",
+      "call": "deriveSeed",
+      "args": [
+        7,
+        "enemy"
+      ],
+      "expect": 1331409582
+    }
+  ]
+}

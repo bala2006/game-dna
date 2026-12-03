@@ -1,0 +1,55 @@
+{
+  "module": "kit/orbit",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "yaw-places-the-camera-on-the-circle",
+      "call": "orbitPose",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        {
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "expect": {
+        "position": [
+          -5,
+          1.5,
+          0
+        ],
+        "lookAt": [
+          0,
+          1.5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "target-heading-is-ignored",
+      "call": "orbitPose",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        2.5,
+        {
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "expect": {
+        "position": [
+          -5,
+          1.5,
+          0
+        ]
+      }
+    }
+  ]
+}

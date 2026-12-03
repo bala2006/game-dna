@@ -21,7 +21,7 @@ afterAll(async () => {
 describe('Phaser production builds', () => {
   for (const app of ['gravity-shift', 'neon-survivor']) {
     it(`${app} loads, starts on a key press and runs without page errors`, async () => {
-      const server = await serveDist(path.join(root, 'apps', app, 'dist'));
+      const server = await serveDist(path.join(root, 'examples', app, 'dist'));
       const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
       const errors: string[] = [];
       page.on('pageerror', (err) => errors.push(String(err)));

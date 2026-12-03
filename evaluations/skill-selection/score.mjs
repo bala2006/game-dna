@@ -14,13 +14,28 @@ const repo = path.resolve(here, '..', '..');
 export const CATEGORIES = ['explicit', 'implicit', 'near-miss', 'combined', 'no-skill', 'engine', 'project-context', 'mid-task', 'pivot', 'cross-specialist', 'reuse'];
 export const ENGINE_SKILLS = { 'threejs-kit': 'three', 'phaser-starter': 'phaser' };
 
+// The 2.0 dataset uses the names of the 2.0 layout. Each legacy name maps to its 3.0 home, so
+// the cases stay unchanged and still score against the library. Remove an alias only after the
+// dataset is re-labelled with a new, recorded run.
+export const LEGACY_SKILL_NAMES = ['phaser-starter', 'threejs-kit', 'gamedna-director'];
+export const LEGACY_ROLE_NAMES = {
+  'gamedna-director': 'director', 'gamedna-gameplay': 'gameplay-engineer', 'gamedna-simulation': 'simulation-engineer',
+  'gamedna-world': 'world-designer', 'gamedna-visual': 'graphics-engineer', 'gamedna-motion': 'animation-engineer',
+  'gamedna-interaction': 'interaction-engineer', 'gamedna-experience': 'experience-designer',
+  'gamedna-performance': 'performance-engineer', 'gamedna-quality': 'quality-engineer',
+};
+
 export function skillNames(root = repo) {
-  const dir = path.join(root, 'power', 'skills');
-  return new Set(readdirSync(dir).filter((d) => existsSync(path.join(dir, d, 'SKILL.md'))));
+  const base = path.join(root, 'library', 'gamedna', 'skills');
+  const names = new Set(LEGACY_SKILL_NAMES);
+  for (const cat of readdirSync(base)) for (const d of readdirSync(path.join(base, cat))) if (existsSync(path.join(base, cat, d, 'SKILL.md'))) names.add(d);
+  return names;
 }
 export function agentNames(root = repo) {
-  const dir = path.join(root, 'integration', 'kiro', 'agents');
-  return new Set(readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)));
+  const dir = path.join(root, 'library', 'gamedna', 'agents');
+  const names = new Set(Object.keys(LEGACY_ROLE_NAMES));
+  for (const f of readdirSync(dir)) if (f.endsWith('.md')) names.add(f.slice(0, -3));
+  return names;
 }
 export function moduleNames(root = repo) {
   const out = new Set();

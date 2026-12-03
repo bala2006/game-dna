@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { createGrid, findPath, flowField, isWalkable, losClear, setCost, smoothPath, type Cell, type Grid } from '../src/nav.js';
-import { createRng } from '../src/random.js';
+import { createGrid, findPath, flowField, isWalkable, losClear, setCost, smoothPath, type Cell, type Grid } from '../../../library/gamedna/modules/navigation/nav/implementation.js';
+import { createRng } from '../../../library/gamedna/modules/math/random/implementation.js';
 
 /** Reference shortest-path cost: Dijkstra by linear scan, written independently of nav.ts. */
 function bruteCost(g: Grid, s: Cell, t: Cell, diagonal: boolean): number | null {
