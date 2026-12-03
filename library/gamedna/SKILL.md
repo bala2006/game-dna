@@ -4,7 +4,7 @@ description: Game development intelligence for video games, game engines, gamepl
 license: MIT
 metadata:
   library: gamedna
-  version: 3.0.0-rc.1
+  version: 3.0.0
 ---
 
 # GameDNA

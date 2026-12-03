@@ -1,4 +1,4 @@
-# GameDNA 3.0 release candidate: open verification
+# GameDNA 3.0 release: open verification
 
 The current submission checklist is [docs/SUBMISSION.md](docs/SUBMISSION.md). Historical 2.0 open work is preserved in [docs/archive/PENDING_2.0.md](docs/archive/PENDING_2.0.md); its status must not be read as the current release state.
 

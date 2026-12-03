@@ -88,7 +88,7 @@ The MVP code, skills, scenarios, assets and documents on `feat/mvp` were generat
 
 ## <span style="color:#B84D73">☑️ 4. Audit status</span>
 
-Historical license audit: 30 November 2026. Release-readiness review: 4 December 2026; entrant attestations and a fresh artifact audit remain open. Section 4.1 holds the license audit of that date.
+Historical license audit: 30 November 2026. Release-readiness review: 4 December 2026; the development-credit and in-competition 2.0 declarations are recorded below. Other entrant attestations and a fresh artifact audit remain open. Section 4.1 holds the license audit of that date.
 
 > [!IMPORTANT]
 > The entrant has not yet completed the originality review. Do not state that the zero-reuse policy is satisfied until every row below reads "Done".
@@ -107,6 +107,8 @@ Historical license audit: 30 November 2026. Release-readiness review: 4 December
 | Demo video length and content | Superseded | The 2.0 video (version 2, 146.5 seconds, pull request #5 into `video/demo`) was removed on 3 December 2026. The GameDNA 3.0 demo will be under the 3:00 limit. Earlier status: under the 3:00 limit. Its `kiro` scene shows how Kiro was used to build GameDNA |
 | Provenance of the 2.0 skill set | Pending | The entrant confirms the sources cited by the historical and current skill sources, including the 22 current domain guides |
 | Entrant review of first-party code and history | Pending | Entrant to read the diff and attest |
+| Development credits | Entrant confirmed | On 4 December 2026 the entrant confirmed that GameDNA used Kiroween-provided credits and did not use the Kiro Startup Grant. This declaration does not constitute organizer approval. |
+| GameDNA 2.0 timeline | Entrant confirmed | The entrant confirms that 2.0 was developed during the Kiroween competition window; the November 2026 Git history and Kiro records preserve the supporting evidence. |
 | Organizer rules reconfirmed before submission | Reviewed; entrant confirmation pending | Official rules reviewed 4 December 2026; entrant must confirm personal eligibility, permissions and compliance before submitting |
 
 ### <span style="color:#9A7B5F">4.1 License audit, 2026-11-30</span>

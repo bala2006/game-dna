@@ -14,7 +14,7 @@ Reading key for this document:
 
 ## <span style="color:#B84D73">⚖️ 1. License notices</span>
 
-The four games in `examples/*` are the only builds GameDNA ships. The table lists every third-party component found inside their JavaScript bundles. Section 2 explains how each one was found.
+This section covers the four games in `examples/*`. The separate historical benchmark builds are covered in section 3. The table lists every third-party component found inside their JavaScript bundles. Section 2 explains how each one was found.
 
 | Component | Version | License | Copyright holder | Redistributed in | In `dist/THIRD_PARTY_LICENSES.txt` |
 |---|---|---|---|---|---|
@@ -29,7 +29,7 @@ The four games in `examples/*` are the only builds GameDNA ships. The table list
 
 The MIT and ISC licenses require the copyright notice and the permission notice to travel with redistributed copies. Each game build writes the first-party MIT license and the full license text of its engine, Vite and applicable bundled dependencies to `dist/THIRD_PARTY_LICENSES.txt`. The minified bundles keep no license comments, so the notices in Phaser's source files do not reach the build.
 
-The earlier audit found missing notices. The current Phaser build scripts include eventemitter3, Vite and the bundled notices; the three.js builds include Vite. The release candidate adds the full first-party MIT license to generated notices and skill/Kit distributions. Verify fresh artifacts in CI.
+The earlier missing-notice findings were addressed in the build scripts. Phaser builds include eventemitter3, Vite and the bundled Matter.js, poly-decomp, RBush and Earcut notices; three.js builds include Vite. GameDNA 3.0.0 also includes the full first-party MIT license in generated notices and standalone skill and Kit distributions. The latest successful CI built all four games and checked the standalone distribution licenses; a full independent dependency and artifact audit is not claimed.
 
 Playwright, Vitest, TypeScript, tsx, fast-check and Zod are not redistributed. They run only during development and testing. Vite runs at build time, and only its module preload polyfill reaches the bundles. The game builds contain no Zod code and no development bridge. The Phaser games contain no three.js code, and the three.js games contain no Phaser code.
 
@@ -103,7 +103,7 @@ These items are part of the Kiroween submission. None of them is shipped inside 
 | Item | Third-party material | License | Notice needed |
 |---|---|---|---|
 | Project website in `site/`, published with GitHub Pages | Google Fonts Playfair Display, Anton, Courier Prime and Inter, loaded from `fonts.googleapis.com` | SIL Open Font License 1.1 | None while the site links to Google Fonts. The font files are not in this repository. If the site ever hosts the files itself, it must ship each family's `OFL.txt` with them |
-| The four demo games, hosted on the website | The components in section 1 | As in section 1 | Each hosted game keeps its `THIRD_PARTY_LICENSES.txt`, plus the missing notices from section 1 |
-| Four benchmark game builds made by Kiro, hosted on the website | three.js 0.170.0 | MIT | Each hosted build needs three.js's copyright and license text beside it |
+| The four demo games, hosted on the website | The components in section 1 | As in section 1 | Each hosted game keeps its generated `THIRD_PARTY_LICENSES.txt`, including the applicable notices listed in section 1 |
+| Four benchmark game builds made by Kiro, hosted on the website | three.js 0.170.0 | MIT | Each hosted benchmark build ships its `THIRD_PARTY_LICENSES.txt` with three.js and first-party MIT notices |
 | Benchmark harness in `evaluations/real-world/` | Playwright 1.65.1, a root devDependency | Apache-2.0 | None. Playwright runs locally and is not redistributed |
 | 2.0 demo video (removed 3 December 2026; branch `video/demo` deleted) | Rendered with Remotion 4.0.541. Narration made with Kokoro-82M, OpenVoice V2 and Resemble Perth. Encoded with FFmpeg | See `docs/DEPENDENCY_INVENTORY.md` section 3.3 | None for the tools: they were run only to make the video and are not distributed. The MP4 holds rendered pictures and sound, not their code |
