@@ -35,7 +35,8 @@
     "check:portability": "python3 evaluations/portability/python/run_fixtures.py",
     "measure:context": "node evaluations/context-efficiency/measure.mjs --write",
     "check:delegation": "node evaluations/delegation/check-dataset.mjs",
-    "check:quality": "node evaluations/development-quality/check.mjs"
+    "check:quality": "node evaluations/development-quality/check.mjs",
+    "check:portability:csharp": "dotnet run --project evaluations/portability/csharp/GameDna.Portability.csproj"
   },
   "devDependencies": {
     "@types/node": "22.20.5",

@@ -6,7 +6,8 @@ Checks that equivalent behavior holds across languages and engines. Status by ta
 | --- | --- | --- |
 | TypeScript (reference) | run in `npm test` | every module fixture, through `tests/fixtures.test.ts` |
 | Python | run by `npm run check:portability` | 108 cases passed, 0 failed, 9 skipped (see below) |
-| C#, GDScript, C++ | not ported | nothing |
+| C# | run by `npm run check:portability:csharp` | 24 cases passed, 0 failed, 0 skipped in the ported modules (`math/random`, `ai/steering`, `core/events`, `core/pool`, `input/input` helpers) |
+| GDScript, C++ | not ported | nothing |
 | Unity, Godot, Unreal Engine | not run | no engine builds in this repository's sandbox |
 
 ## Systems
@@ -18,6 +19,12 @@ Third-person camera, fixed-step simulation, character controller, vehicle moveme
 1. Read each module's `fixtures.json` in `library/gamedna/modules/<category>/<name>/`. The TypeScript runner is `tests/fixture-runner.mjs`. The Python runner is `python/run_fixtures.py`.
 2. Run each port against the cases it implements. A case that needs an object the port does not have is reported as skipped with its reason. A skip is never counted as a pass.
 3. Compare results within the fixture's `tolerance`. A port is verified only for the language version it ran on.
+
+## C# coverage
+
+`csharp/Ports.cs` ports the random generator (createRng, deriveSeed, clamp, lerp, smoothstep, ease), the steering forces, the event queue, the object pool and the pure input helpers. `csharp/Program.cs` reads the same fixtures and applies the same comparison rules. Modules outside those five are not ported in C# and are reported as skipped. The runner needs the .NET 9 SDK; it uses only the base class library.
+
+The ported C# random generator gives the same seeded values as the TypeScript recordings, so both agree on that generator within the fixture tolerance.
 
 ## Python coverage
 
