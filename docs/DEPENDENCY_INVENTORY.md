@@ -1,5 +1,8 @@
 # <span style="color:#B84D73">🧬 GameDNA dependency inventory</span>
 
+> [!NOTE]
+> Paths below use the 3.0 layout (`examples/`, `library/gamedna/`, `distributions/`). The dependency list itself is unchanged in 3.0.
+
 This inventory lists every direct third-party dependency, its pinned version, purpose and license. It was checked against `package-lock.json` and the installed `node_modules` on 30 November 2026. The lockfile is committed and pins every transitive package. Section 3 lists the third-party material used for the Kiroween submission outside the npm workspace.
 
 Reading key for this document:
@@ -13,8 +16,8 @@ Reading key for this document:
 
 | Package | Version | Purpose | License | Source | Ships in |
 |---|---|---|---|---|---|
-| `phaser` | 3.90.0 | Game engine for the Phaser demo games | MIT | https://github.com/phaserjs/phaser | `apps/gravity-shift` and `apps/neon-survivor` builds; peer dependency of `packages/starter` |
-| `three` | 0.170.0 | 3D rendering for the GameDNA Kit and its two apps | MIT | https://github.com/mrdoob/three.js | `apps/ridgeline-racer` and `apps/trail-walk` builds; peer dependency of `packages/kit` |
+| `phaser` | 3.90.0 | Game engine for the Phaser demo games | MIT | https://github.com/phaserjs/phaser | `examples/gravity-shift` and `examples/neon-survivor` builds; peer dependency of `packages/starter` |
+| `three` | 0.170.0 | 3D rendering for the GameDNA Kit and its two apps | MIT | https://github.com/mrdoob/three.js | `examples/ridgeline-racer` and `examples/trail-walk` builds; peer dependency of `packages/kit` |
 | `zod` | 4.6.7 | Schema validation for `@gamedna/core` | MIT | https://github.com/colinhacks/zod | Not in any build; used by `packages/core` in development and tests |
 | `playwright` | 1.65.1 | Headless Chromium for the browser end-to-end tests and the real-world benchmark harness | Apache-2.0 | https://github.com/microsoft/playwright | Not bundled |
 | `vite` | 7.3.8 | Dev server and production builds of the games | MIT | https://github.com/vitejs/vite | Build tool. Its module preload polyfill, 710 to 738 bytes minified, is in every game bundle (`docs/THIRD_PARTY_NOTICES.md` section 1) |
@@ -24,7 +27,7 @@ Reading key for this document:
 | `tsx` | 4.23.15 | Runs TypeScript asset scripts and tools | MIT | https://github.com/privatenumber/tsx | Development only |
 | `@types/node`, `@types/three` | 22.20.5, 0.170.0 | Type definitions | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped | Development only |
 
-These are all the direct dependencies. They are declared in the root `package.json` (`devDependencies`), `packages/core` (`zod`), `packages/kit` (`three` as peer and dev dependency), `packages/starter` (`phaser` as peer dependency) and `apps/*` (`phaser` or `three`, and `vite`). Each one is still used. For the less obvious ones: `fast-check` is imported by tests in `apps/gravity-shift/tests`, `apps/neon-survivor/tests` and `packages/assets/tests`, `tsx` runs the `assets` scripts of the two Phaser apps, `@types/node` is listed in `tsconfig.json` `types`, and `playwright` is imported by `tests/e2e`.
+These are all the direct dependencies. They are declared in the root `package.json` (`devDependencies`), `packages/core` (`zod`), `packages/kit` (`three` as peer and dev dependency), `packages/starter` (`phaser` as peer dependency) and `examples/*` (`phaser` or `three`, and `vite`). Each one is still used. For the less obvious ones: `fast-check` is imported by tests in `examples/gravity-shift/tests`, `examples/neon-survivor/tests` and `packages/assets/tests`, `tsx` runs the `assets` scripts of the two Phaser apps, `@types/node` is listed in `tsconfig.json` `types`, and `playwright` is imported by `tests/e2e`.
 
 `esbuild` 0.28.2 (MIT) is not a direct dependency. The lockfile installs it under `tsx` and `vite` for development. It is not in any build.
 
@@ -55,11 +58,11 @@ flowchart TD
   CORE["packages/core"] --> ZOD["zod"]
   KIT["packages/kit"] -.->|"peer"| THREE["three"]
   STARTER["packages/starter"] -.->|"peer"| PH["phaser"]
-  GS["apps/gravity-shift"] --> PH
-  NS["apps/neon-survivor"] --> PH
-  RR["apps/ridgeline-racer"] --> KIT
+  GS["examples/gravity-shift"] --> PH
+  NS["examples/neon-survivor"] --> PH
+  RR["examples/ridgeline-racer"] --> KIT
   RR --> THREE
-  TW["apps/trail-walk"] --> KIT
+  TW["examples/trail-walk"] --> KIT
   TW --> THREE
   E2E["tests/e2e"] -.->|"test only"| PW["playwright"]
   RW["evaluations/real-world harness"] -.->|"test only"| PW
@@ -71,7 +74,7 @@ flowchart TD
   class ZOD,THREE,PH,PW game
 ```
 
-Game builds contain the engine each game uses, the Vite module preload polyfill and first-party code. On 30 November 2026, a search of the built JavaScript in `apps/*/dist` found no `zod` code and no development bridge. Each build's `THIRD_PARTY_LICENSES.txt` lists only its engine. `docs/THIRD_PARTY_NOTICES.md` section 1 lists the other third-party code that Phaser's prebuilt file brings into the two Phaser bundles.
+Game builds contain the engine each game uses, the Vite module preload polyfill and first-party code. On 30 November 2026, a search of the built JavaScript in `examples/*/dist` found no `zod` code and no development bridge. Each build's `THIRD_PARTY_LICENSES.txt` lists only its engine. `docs/THIRD_PARTY_NOTICES.md` section 1 lists the other third-party code that Phaser's prebuilt file brings into the two Phaser bundles.
 
 ## <span style="color:#B84D73">🗃️ 3. Submission material outside the games</span>
 
@@ -82,7 +85,7 @@ The flowchart below shows how the items in sections 3.1 to 3.3 connect.
 ```mermaid
 flowchart TD
   SITE["Project website in site/"] --> FONTS["Google Fonts from fonts.googleapis.com"]
-  SITE --> DEMOS["Four demo games from apps/*"]
+  SITE --> DEMOS["Four demo games from examples/*"]
   SITE --> BENCH["Four benchmark game builds made by Kiro"]
   BENCH --> THREE["three 0.170.0"]
   HARNESS["Benchmark harness in evaluations/real-world"] -.->|"measures"| BENCH
@@ -107,7 +110,7 @@ The project website is published with GitHub Pages from `site/`. It hosts the fo
 | Anton | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/anton/OFL.txt) |
 | Courier Prime | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/courierprime/OFL.txt) |
 | Inter | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt) |
-| Four demo games | Builds of `apps/*` | As in `docs/THIRD_PARTY_NOTICES.md` section 1 | Hosted on the site | This repository |
+| Four demo games | Builds of `examples/*` | As in `docs/THIRD_PARTY_NOTICES.md` section 1 | Hosted on the site | This repository |
 | Four benchmark game builds | three 0.170.0 | MIT | Hosted on the site. Each build bundles three.js | Section 3.2 |
 
 ### <span style="color:#9A7B5F">3.2 Real-world benchmark</span>

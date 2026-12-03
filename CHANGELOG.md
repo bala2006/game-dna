@@ -16,6 +16,8 @@
 ### Added
 
 - Registry generation (`scripts/build-registry.mjs`) and its freshness check.
+- 24 reference modules under `library/gamedna/modules/`, each with a guide, metadata and implementation. `packages/kit/src` holds generated facades (`scripts/build-kit-facades.mjs`).
+- The open-world genre profile, a portable contract schema, and contributor templates in `templates/`.
 - Library validation (`scripts/validate-library.mjs`): root budget, role shape, host neutrality, dependency cycles, relative paths and engine evidence.
 - Host adapters under `integrations/` with a shared installer core: manifests, hashes, conflict handling, safe paths and symbolic-link refusal.
 - Generated distributions (`scripts/build-distributions.mjs`): the portable skill folder, the Kiro Power, and host agent files for Kiro, Codex and Claude Code.
@@ -26,7 +28,7 @@
 
 ### Not done
 
-- The reference modules still live in `packages/kit`. The `library/gamedna/modules/` layout is planned in the registry only.
+- Three modules still mix pure logic with three.js or browser code (`vehicle`, `character`, `input`).
 - Live activation in Kiro, Codex and Claude Code has not been run.
 - Unity, Godot and Unreal Engine have no code or tests.
 

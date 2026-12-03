@@ -1,6 +1,6 @@
 # <span style="color:#B84D73">🧬 Module system</span>
 
-A module is reusable game code with its tests. The reference modules are TypeScript, and they are the first choice when a game can use them directly. For other languages, the module's guide explains how to port it.
+A module is reusable game code with its guide and its tests. Each module lives in one folder under `library/gamedna/modules/`. The reference language is TypeScript. Its guide explains how to port the behavior to another language, and its fixtures are the test a port must pass.
 
 Reading key:
 
@@ -10,23 +10,37 @@ Reading key:
 | 🗂 | Catalog and mapping |
 | 🚧 | Current limits |
 
-## <span style="color:#B84D73">🗂 1. Where modules are today</span>
+## <span style="color:#B84D73">🏭 1. Module folder</span>
 
-The 24 Kit modules live in `packages/kit/src/`, with one test file per module. The registry (`registry/modules.json`) lists each one with its planned target category, its implementation path, its tests and the skills that use it. Module categories are defined in `library/gamedna/library.json`: core, math, camera, physics, character, vehicle, animation, combat, ai, navigation, world, rendering, input, audio, feedback, inventory, persistence and assets.
+```text
+library/gamedna/modules/<category>/<name>/
+  SKILL.md            the guide: use, interface, invariants, porting, failure cases
+  metadata.json       id, category, runtime, engines, dependencies, tests, license
+  implementation.ts   the reference code
+  implementation.test.ts   tests that touch only this module (when present)
+```
 
-## <span style="color:#B84D73">🏭 2. Module shape (target)</span>
+The public package path does not change. `packages/kit/src/<name>.ts` is a generated facade that re-exports the implementation, so `@gamedna/kit/<name>` keeps working for games and for the examples.
 
-A module in the target layout is a folder under `library/gamedna/modules/<category>/<module>/`:
+## <span style="color:#B84D73">🗂 2. Categories and runtimes</span>
 
-- `SKILL.md`: when to use the module, its interface, invariants and failure cases.
-- `metadata.json`: id, category, version, reference language, dependencies, engine compatibility, verification status and license.
-- `implementation.ts`: the reference code.
-- `implementation.test.ts`: behavior tests.
-- `fixtures.json`: language-independent inputs and expected outputs, so a port can be tested the same way.
-- `references/`: optional engine adaptation notes.
+Categories are listed in `library/gamedna/library.json`: core, math, camera, physics, character, vehicle, animation, combat, ai, navigation, world, rendering, input, audio, feedback, inventory, persistence and assets.
 
-## <span style="color:#B84D73">🚧 3. Current limits</span>
+| Runtime | Meaning | Modules |
+|---|---|---|
+| `portable` | Pure logic. No engine, DOM or clock calls. | 16 |
+| `browser-hooks` | Pure logic plus optional browser helpers | `loop`, `input` |
+| `three.js` | Builds three.js objects, depends on three 0.170.0 | `camera`, `character`, `dispose`, `stage`, `vehicle`, `world` |
 
-- The folder layout above is not in place. The Kit still holds the code, and `scripts/build-registry.mjs` maps it.
+The registry (`registry/modules.json`) lists each module with its guide, its implementation, its tests, the skills that use it and the roles that work with it.
+
+## <span style="color:#B84D73">🗂 3. Module tests</span>
+
+Each module's tests are listed in its `metadata.json`. Eleven modules have a colocated test file. The other 13 are covered by integration tests in `packages/kit/tests/` that use several modules. All 24 modules are `unit-tested` in the registry. The Kit test checks that every module imports only other modules or three.
+
+## <span style="color:#B84D73">🚧 4. Current limits</span>
+
+- Three.js modules still mix pure rules with rendering objects. `vehicle` and `character` each hold both. The split into a logic module and an adapter is planned, not done.
+- `input` and `loop` depend on browser APIs for their helpers. The core functions are pure.
 - Missing modules: first-person, chase, top-down and camera-shake presets, an audio module with a voice limit, and a combat module. Each needs code and tests before it is listed.
-- Several Kit modules depend on three.js or on the browser. The target layout separates their pure logic from the engine adapter. That split has not been done.
+- No module has a shared fixtures file yet. The guide names the fixture each module needs before it is ported.

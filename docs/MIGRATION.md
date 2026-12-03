@@ -18,7 +18,8 @@ Reading key:
 | `power/skills/phaser-starter`, `power/skills/threejs-kit` | `library/gamedna/engines/phaser/`, `library/gamedna/engines/threejs/` |
 | `power/skills/gamedna-director/` | `library/gamedna/agents/director.md`, `library/gamedna/orchestration/`, `library/gamedna/genres/`, `library/gamedna/contracts/` |
 | `power/plugin.json` | `integrations/kiro/power.json`, generated to `distributions/kiro-power/plugin.json` |
-| `power/kit/` (copy) | Generated to `distributions/kiro-power/kit/src/` |
+| `packages/kit/src/*.ts` (module code) | `library/gamedna/modules/<category>/<name>/implementation.ts`. `packages/kit/src/` holds generated facades. |
+| `power/kit/` (copy) | Generated to `distributions/kiro-power/kit/src/` (flattened) |
 | `integration/kiro/agents/*.md` (10 agents) | `library/gamedna/agents/*.md` (12 roles), generated to `distributions/kiro/agents/*.json` |
 | `integration/kiro/steering/gamedna.md` | Removed. Nothing is installed as always-on steering. |
 | `integration/kiro/installation/install.mjs` | `scripts/install.mjs`. The old path forwards to it. |
@@ -69,7 +70,8 @@ If you have a fork or a local clone of 2.0:
 
 ## <span style="color:#B84D73">🚧 5. What is not done</span>
 
-- The reference code is still in `packages/kit`, not in `library/gamedna/modules/`. The registry maps each module to its planned category.
+- Three modules still mix pure logic with three.js or browser code (`vehicle`, `character`, `input`). Splitting them is planned.
+- The first-person, chase, top-down and camera-shake presets, an audio module and a combat module do not exist yet.
 - Unity, Godot and Unreal Engine have profiles with status `unknown`. No code or tests exist for them.
 - Live activation in Kiro, Codex and Claude Code has not been run in this repository.
 - The 2.0 evaluation results remain valid for the 2.0 layout only. Activation, context-efficiency and portability evaluations are defined in `docs/EVALUATION.md` and have not been run.

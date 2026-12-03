@@ -26,11 +26,19 @@ Create `library/gamedna/engines/<engine>/` with `engine.json` and `profile.md`. 
 
 Create `library/gamedna/agents/<role>.md` with the required frontmatter and sections. Add the role id to `library.json`. Do not name a host or a host tool in the role text. Run the three generators and checks, as in step 4 of section 1.
 
-## <span style="color:#B84D73">🧪 4. Add a host</span>
+## <span style="color:#B84D73">🏭 4. Add a module</span>
 
-Create `integrations/<host>/adapter.mjs`. Register it in `integrations/index.mjs`. Add a test that installs into a temporary folder. Document the host's locations and discovery behavior in `docs/HOST-INTEGRATIONS.md`, with the source you checked.
+1. Copy `templates/module-SKILL.md` and `templates/module-metadata.json` into `library/gamedna/modules/<category>/<name>/`. The category must be in `library.json`.
+2. Write `implementation.ts` with its units, axes and assumptions in the opening comment. Import only other modules and three.
+3. Add a colocated `implementation.test.ts` when the module stands alone, or an integration test in `packages/kit/tests/` when it needs others.
+4. Run `node scripts/build-kit-facades.mjs`, then `npm run build:registry`, `npm run check:library` and `npm run check:registry`. The facade gives the public `@gamedna/kit/<name>` path.
+5. Run `npm run build:distributions` and commit the generated files.
 
-## <span style="color:#B84D73">🎯 5. Rules for every change</span>
+## <span style="color:#B84D73">🧪 5. Add a host</span>
+
+Copy `templates/host-adapter.mjs` to `integrations/<host>/adapter.mjs`. Register it in `integrations/index.mjs`. Add a test that installs into a temporary folder. Document the host's locations and discovery behavior in `docs/HOST-INTEGRATIONS.md`, with the source you checked.
+
+## <span style="color:#B84D73">🎯 6. Rules for every change</span>
 
 - Do not copy text from other projects. Record any inspiration in `docs/ORIGINALITY.md`.
 - Pin exact dependency versions and record each new one in `docs/DEPENDENCY_INVENTORY.md`.

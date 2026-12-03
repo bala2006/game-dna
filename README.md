@@ -122,7 +122,7 @@ Twelve roles exist: Director, Producer and ten specialists. Each specialist has 
 
 ## Reusable TypeScript code
 
-The Kit (`packages/kit`) has 24 tested modules for input, camera, vehicles, characters, world generation, collision, behavior, steering, navigation, events, saves, inventory, feedback, budgets and disposal. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
+The 24 reference modules in `library/gamedna/modules/` cover math, core loop and events, AI, navigation, collision, vehicles, characters, cameras, feedback, input, inventory, saves, world generation and rendering. Each module folder has a guide, metadata, the implementation and, for most, a test. The `@gamedna/kit/<name>` package paths stay the same. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
 
 ## Cross-language adaptation
 
@@ -148,7 +148,8 @@ Port behavior, not syntax. The checklist is in [orchestration/integration.md](li
 | `integrations/` | Host adapters and the host registry |
 | `distributions/` | Generated outputs for each host |
 | `scripts/` | Installer, generators and validators |
-| `packages/` | Kit, starter, scenario runner and asset generators |
+| `packages/` | Starter, scenario runner, asset generators, and the Kit package paths (generated facades) |
+| `templates/` | Contributor templates for skills, modules, engines, genres, roles, hosts and evaluation cases |
 | `examples/` | Four demo games |
 | `evaluations/` | Evaluation datasets, results and protocols |
 | `docs/` | Architecture, installation, workflow and system documents |
@@ -185,7 +186,8 @@ Not verified, and not run:
 
 ## Limitations
 
-- The reference modules are still in `packages/kit`. The planned `library/gamedna/modules/` layout is recorded in the registry but not built.
+- Three modules (`vehicle`, `character` and `input`) still mix pure logic with three.js or browser code. The split is planned.
+- The first-person, chase, top-down and camera-shake camera presets, an audio module and a combat module do not exist yet.
 - The 2.0 skill-selection results measured the 2.0 layout. Recall and combined selection were below their targets in 2.0 (see `PENDING.md`).
 - Engine profiles for Unity, Godot and Unreal Engine are guidance only.
 - The Kiro Power and the Kiro skill install both list GameDNA. Install only one.

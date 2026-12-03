@@ -46,8 +46,8 @@ Host behavior is isolated in `integrations/<host>/adapter.mjs`. A host's locatio
 ## Reference code
 
 - One job per module, a small surface, and a comment that states units, axes and assumptions.
-- A portable module imports nothing outside `packages/kit` and never touches the DOM. A three.js module imports `three` 0.170.0.
-- Add the export to `packages/kit/package.json`, the module table in `packages/kit/README.md`, and a test file in `packages/kit/tests/`.
+- A portable module imports only other modules in the library and never touches the DOM. A three.js module imports `three` 0.170.0.
+- Reference code lives in `library/gamedna/modules/<category>/<name>/`: `SKILL.md`, `metadata.json`, `implementation.ts` and a test. Add the module's export to `metadata.json`, then run `node scripts/build-kit-facades.mjs` and `npm run build:registry`. Follow `docs/EXTENDING-GAMEDNA.md`, section 4.
 - A change to the Kit must keep the examples passing. Say in the pull request which example behavior changed, and why.
 
 ## Evaluations

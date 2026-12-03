@@ -1,5 +1,8 @@
 # <span style="color:#B84D73">🧬 GameDNA Kiroween 2026 submission</span>
 
+> [!NOTE]
+> This is the record of the 2.0 Kiroween 2026 submission. It describes the 2.0 layout (`power/`, `apps/`) on purpose. For the current layout, see `docs/ARCHITECTURE.md` and `docs/MIGRATION.md`.
+
 This file holds the Devpost texts for GameDNA's Kiroween 2026 entry in the Skeleton Crew category, the benchmark evidence they cite, and the submission checklist. Copy the texts into Devpost as they are. Every number names its source in the repository.
 
 Reading key:

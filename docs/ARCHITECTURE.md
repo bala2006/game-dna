@@ -87,9 +87,9 @@ Delegation is adaptive. A one-line change runs without delegation. A single syst
 
 ## <span style="color:#B84D73">🏭 4. Reusable code</span>
 
-The reference TypeScript code is in `packages/kit`. It has 24 modules, each with tests. Each module is mapped to a target category in `registry/modules.json`. That mapping is the plan for the module layout. Only the mapping exists today. The code itself has not moved into `library/gamedna/modules/` yet, so the module categories in the registry are a plan, not a finished layout.
+The reusable TypeScript code is in `library/gamedna/modules/`. It has 24 modules. Each module folder holds its guide, its metadata, its implementation and, where it has one, its test file. `packages/kit/src/` contains one generated facade per module, so `@gamedna/kit/<name>` paths keep working.
 
-Engine-specific code is separated from pure logic in the target layout. Today the three.js and Phaser code still sits in the Kit and the starter packages.
+The registry lists each module with its runtime, its engine, its dependencies and its tests. Pure logic and three.js objects are separate modules for most capabilities. Three modules (`vehicle`, `character` and `input`) still mix the two, and splitting them is planned.
 
 ## <span style="color:#B84D73">📐 5. Contracts</span>
 
@@ -110,7 +110,8 @@ Host neutrality is enforced. The canonical library may not name a host's paths, 
 
 ## <span style="color:#B84D73">🚧 7. Limits</span>
 
-- The Kit still sits in `packages/kit`. The `library/gamedna/modules/` layout is planned, and the registry maps each Kit module to its planned category.
+- Three modules still mix pure logic with three.js or browser code. Splitting them is planned.
+- The first-person, chase, top-down and camera-shake camera presets, an audio module and a combat module do not exist yet.
 - Unity, Godot and Unreal Engine have profiles only. Their status is `unknown`, because no GameDNA code or tests exist for them.
 - Live activation in Kiro, Codex and Claude Code has not been run. The installer tests check the file layout in temporary folders. They do not prove the hosts discover the files.
 - The evaluation for activation, context use and portability is defined but not yet run. See `docs/EVALUATION.md`.
