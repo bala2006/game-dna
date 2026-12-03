@@ -89,7 +89,7 @@ flowchart TD
 | Website | <https://bala2006.github.io/game-dna/> |
 | Test lab | <https://bala2006.github.io/game-dna/lab.html> |
 | Demo games | <https://bala2006.github.io/game-dna/play/gravity-shift/>, <https://bala2006.github.io/game-dna/play/neon-survivor/>, <https://bala2006.github.io/game-dna/play/ridgeline-racer/>, <https://bala2006.github.io/game-dna/play/trail-walk/> |
-| Demo video | The YouTube link, once uploaded. The file is `video/gamedna-demo.mp4` on branch `video/demo` (2:26) |
+| Demo video | The YouTube link for the GameDNA 3.0 demo, once it is recorded and uploaded. The 2.0 demo video was removed from the repository on 3 December 2026 |
 | Built with | Kiro, TypeScript, three.js 0.170.0, Phaser 3.90.0, Vite 7.3.8, Vitest 4.1.12, Playwright 1.65.1, GitHub Actions, GitHub Pages |
 | Project description | Section 1 of this file |
 | How Kiro was used | Section 4 of this file |
@@ -107,6 +107,8 @@ The real-world benchmark is in `evaluations/real-world/`. Its README has every r
 | `dna-lastlight` | Kiro + GameDNA | 6 of 7 | 95 | 2,598 | 18 |
 | `kiro-apex` | Kiro alone | 5 of 5 | 115 | 3,774 | 0 |
 | `dna-apex` | Kiro + GameDNA | 5 of 5 | 105 | 2,341 | 17 |
+
+The `dna-*` builds were made with GameDNA 2.0 (`install.mjs --kit --no-agents`) on 30 November 2026. They have not been rebuilt for GameDNA 3.0, which needs a live Kiro session.
 
 The bar chart below shows the checks passed per build, from the table above.
 
@@ -184,7 +186,7 @@ Submissions close on 4 December 2026 at 2:00 PM PT.
 | Install documentation | Done | `docs/INSTALL.md` |
 | Originality and third-party license audit | Done, with entrant confirmations open | `docs/ORIGINALITY.md` section 4. The entrant confirms the skill sources, reviews the first-party code, confirms Remotion eligibility and rechecks the rules |
 | Working public game demo URLs | Done | Section 2. Live since 30 November 2026 from the `gh-pages` branch; all six pages loaded in Chromium with no errors. `.github/workflows/pages.yml` republishes the site on every push to `main` |
-| Public YouTube video under 3 minutes | Entrant step | Upload `video/gamedna-demo.mp4` (2:26) as public, then set `youtubeId` in `site/data/config.json` |
+| Public YouTube video under 3 minutes | Entrant step | Upload the GameDNA 3.0 demo as public, then set `youtubeId` in `site/data/config.json` |
 | Devpost project title and tagline | Done | Section 2 |
 | Detailed project description | Done | Section 1 |
 | Write-up explaining Kiro usage | Done | Section 4 |
