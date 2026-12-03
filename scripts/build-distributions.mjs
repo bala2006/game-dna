@@ -74,6 +74,11 @@ export function buildDistributions(root = ROOT) {
     out.set(dist, TEXT.test(rel) ? GUIDE(data.toString('utf8')) : data);
   }
 
+  // Include the complete first-party license in each independently copied artifact.
+  const license = readFileSync(path.join(root, 'LICENSE'));
+  out.set(`${SKILL_ROOT_DIST}/LICENSE`, license);
+  out.set('distributions/kit/src/LICENSE', license);
+
   // 2a. Flat Kit copy: one file per module export, with imports rewritten to sibling file names, so a
   // game can copy the folder as src/kit/ without the library tree.
   for (const [rel, text] of kitFlat(root)) out.set(`distributions/kit/src/${rel}`, text);
@@ -94,6 +99,9 @@ export function buildDistributions(root = ROOT) {
     if (rel.startsWith(`${SKILL_ROOT_DIST}/`)) out.set(`distributions/kiro-power/skills/gamedna/${rel.slice(SKILL_ROOT_DIST.length + 1)}`, data);
   }
   for (const [rel, text] of kitFlat(root)) out.set(`distributions/kiro-power/kit/src/${rel}`, text);
+
+  out.set('distributions/kiro-power/LICENSE', license);
+  out.set('distributions/kiro-power/kit/src/LICENSE', license);
 
   // 3. Host agents, rendered from the canonical roles.
   const roles = loadRoles(root);

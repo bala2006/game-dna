@@ -113,3 +113,15 @@ describe('flattened Kit copy', () => {
     }
   }, 120_000);
 });
+
+
+describe('redistributed first-party license', () => {
+  it('ships the full MIT notice with independently copied skill and Kit artifacts', () => {
+    const files = buildDistributions(repo);
+    const license = String(files.get('distributions/agent-skill/gamedna/LICENSE'));
+    expect(license).toContain('Permission is hereby granted');
+    for (const p of ['distributions/kit/src/LICENSE', 'distributions/kiro-power/LICENSE', 'distributions/kiro-power/skills/gamedna/LICENSE', 'distributions/kiro-power/kit/src/LICENSE']) {
+      expect(String(files.get(p))).toBe(license);
+    }
+  });
+});

@@ -1,8 +1,8 @@
 {
-  "$schema": "../schemas/library.schema.json",
+  "$schema": "schemas/library.schema.json",
   "id": "gamedna",
   "name": "GameDNA",
-  "version": "3.0.0-dev",
+  "version": "3.0.0-rc.1",
   "schemaVersion": 1,
   "license": "MIT",
   "root": "SKILL.md",

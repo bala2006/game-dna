@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gamedna",
-  "version": "3.0.0-dev",
-  "description": "Game-development knowledge for Kiro: scoped skills for gameplay, simulation, worlds, visuals, motion, input, game feel and performance on Phaser 3.90 and three.js 0.170, plus the GameDNA Kit source.",
+  "version": "3.0.0-rc.1",
+  "description": "GameDNA 3.0: portable game development knowledge, 22 domain guides, 32 reference modules and 12 roles. Native Kiro discovery; engine-specific integration evidence is recorded in the library.",
   "author": {
     "name": "Moole Bala Chandra Sekhar Reddy",
     "url": "https://github.com/bala2006"
