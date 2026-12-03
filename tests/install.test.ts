@@ -277,16 +277,27 @@ describe('installed content', () => {
     }
   });
 
-  it('gives every Kiro agent a resource that exists in the installed project', () => {
-    const project = fresh('resources');
-    run(['--host', 'kiro', '--project', project]);
-    const dir = path.join(project, '.kiro/agents');
-    for (const f of readdirSync(dir)) {
+  it.each(['project', 'global'] as const)('resolves named Kiro skill resources and specialists in %s scope', (scope) => {
+    const base = fresh('resources-' + scope);
+    const args = scope === 'project' ? ['--host', 'kiro', '--project', base] : ['--host', 'kiro', '--global', '--home', base];
+    expect(run(args).code).toBe(0);
+    expect(run([...args, '--verify']).code).toBe(0);
+    const skillRoot = path.join(base, '.kiro/skills/gamedna');
+    const root = readFileSync(path.join(skillRoot, 'SKILL.md'), 'utf8');
+    expect(root).toMatch(/^name: gamedna$/m);
+    expect(listFiles(skillRoot).filter((file: string) => file.endsWith('SKILL.md'))).toEqual(['SKILL.md']);
+    const dir = path.join(base, '.kiro/agents');
+    const registry = JSON.parse(readFileSync(path.join(skillRoot, 'registry/agents.json'), 'utf8'));
+    const roleIds = registry.agents.map((role: { id: string }) => role.id).sort();
+    const files = readdirSync(dir);
+    expect(files.sort()).toEqual(roleIds.map((id: string) => id + '.json'));
+    for (const f of files) {
       const agent = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
-      for (const uri of agent.resources as string[]) {
-        const target = uri.replace(/^skill:\/\//, '');
-        expect(existsSync(path.join(project, target)), `${f} -> ${uri}`).toBe(true);
-      }
+      // Kiro 3.0 resources are named skill URIs, not project-relative file paths.
+      expect(agent.resources).toEqual(['skill://gamedna']);
+      expect(agent.name).toBe(f.replace(/\.json$/, ''));
+      const delegates = agent.tools.filter((tool: string) => tool.startsWith('subagent/')).sort();
+      expect(delegates).toEqual(agent.name === 'director' ? roleIds.filter((id: string) => id !== agent.name).map((id: string) => 'subagent/' + id) : []);
     }
   });
 

@@ -43,8 +43,11 @@ jobs:
         run: npm run check:docs
       - name: Knowledge and library validation (skills, roles, engines, registry paths, compiled samples)
         run: npm run check:knowledge
-      - name: Evaluation dataset check
-        run: npm run check:eval
+      - name: GameDNA 3.0 evaluation dataset checks (no model calls)
+        run: |
+          npm run check:eval
+          npm run check:delegation
+          npm run check:quality
       - name: Documentation links and activation dataset
         run: |
           npm run check:links
@@ -107,13 +110,10 @@ jobs:
         run: |
           npm run check:registry
           npm run check:distributions
-      - name: Build all four games
-        run: npm run build
-      - name: Build and test the installer against a scratch project
+      - name: Build all four games and validate website packaging
         run: |
-          node scripts/install.mjs --host kiro --project "$RUNNER_TEMP" --dry-run
-          node scripts/install.mjs --host generic --target "$RUNNER_TEMP/skills" --json > /dev/null
-          node scripts/install.mjs --version
+          npm run build:apps
+          npm run build:site
       - name: Upload game builds
         uses: actions/upload-artifact@v7
         with:
@@ -126,9 +126,22 @@ jobs:
           retention-days: 7
 
   e2e:
-    name: Browser end-to-end (all four games, Chromium)
+    name: Browser end-to-end (${{ matrix.suite }}, Chromium)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: Phaser games
+            test: tests/e2e/phaser-games.e2e.test.ts
+            build: npm run build -w gravity-shift && npm run build -w neon-survivor
+          - suite: Ridgeline Racer
+            test: tests/e2e/ridgeline-racer.e2e.test.ts
+            build: npm run build -w ridgeline-racer
+          - suite: Trail Walk
+            test: tests/e2e/trail-walk.e2e.test.ts
+            build: npm run build -w trail-walk
     steps:
       - uses: actions/checkout@v7
         with:
@@ -151,7 +164,7 @@ jobs:
       - name: Install Chromium system libraries
         if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-      - name: Build
-        run: npm run build
+      - name: Build only games used by this shard
+        run: ${{ matrix.build }}
       - name: End-to-end tests
-        run: npx vitest --run --config vitest.e2e.config.ts --reporter=default --reporter=github-actions
+        run: npx vitest --run --config vitest.e2e.config.ts ${{ matrix.test }} --reporter=default --reporter=github-actions
