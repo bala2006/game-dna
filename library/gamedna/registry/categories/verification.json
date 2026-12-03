@@ -1,0 +1,46 @@
+{
+  "category": "verification",
+  "skills": [
+    {
+      "id": "game-verification",
+      "category": "verification",
+      "description": "Proof that a game works. Scenario JSON runs, fast-check property tests, replay determinism, Playwright tests through the dev hook, screenshot review and regression runs. Use before claiming a change works or when chasing a regression. Not for frame budgets (performance-budgets) or rule design (game-mechanics).",
+      "path": "skills/verification/game-verification/SKILL.md",
+      "owner": "quality-engineer",
+      "topics": [
+        "scenario tests",
+        "property tests",
+        "replay determinism",
+        "browser tests",
+        "visual inspection",
+        "integration review",
+        "regression testing"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "core",
+        "starter",
+        "kit/loop",
+        "kit/input"
+      ],
+      "requires": [],
+      "related": [
+        "fixed-step-simulation",
+        "game-mechanics",
+        "performance-budgets"
+      ],
+      "roles": [
+        "quality-engineer"
+      ],
+      "notFor": "frame budgets (performance-budgets) or rule design (game-mechanics).",
+      "verifySummary": "`npx vitest --run examples/<app>`, `npm run typecheck`, then `npm run build` and `npm run test:e2e` after `npx playwright install chromium`."
+    }
+  ],
+  "roles": [
+    "quality-engineer"
+  ]
+}

@@ -1,0 +1,74 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error plain ESM script without type declarations
+import { validateLibrary, findCycles, hostTokenHits, ROOT_SKILL_TOKEN_BUDGET } from '../scripts/validate-library.mjs';
+// @ts-expect-error plain ESM script without type declarations
+import { buildRegistry, staleRegistryFiles, sectionText } from '../scripts/build-registry.mjs';
+// @ts-expect-error plain ESM script without type declarations
+import { rankEntries, tokenize } from '../library/gamedna/scripts/query-registry.mjs';
+
+const repo = path.resolve(import.meta.dirname, '..');
+const lib = path.join(repo, 'library', 'gamedna');
+
+describe('canonical library on this repository', () => {
+  it('passes every library check', () => {
+    expect(validateLibrary(repo)).toEqual([]);
+  });
+
+  it('keeps the root skill small and discoverable', () => {
+    const text = readFileSync(path.join(lib, 'SKILL.md'), 'utf8');
+    expect(Math.ceil(text.length / 4)).toBeLessThanOrEqual(ROOT_SKILL_TOKEN_BUDGET);
+    expect(text.startsWith('---\nname: gamedna\n')).toBe(true);
+  });
+
+  it('has a registry that matches a fresh build', () => {
+    expect(staleRegistryFiles(repo)).toEqual([]);
+    const a = [...buildRegistry(repo).entries()];
+    const b = [...buildRegistry(repo).entries()];
+    expect(a).toEqual(b);
+  });
+
+  it('keeps every role file in the registry with its skills', () => {
+    const roles = JSON.parse(readFileSync(path.join(lib, 'registry', 'agents.json'), 'utf8')).agents;
+    expect(roles.map((r: { id: string }) => r.id).sort()).toEqual(readdirSync(path.join(lib, 'agents')).map((f) => f.replace(/\.md$/, '')).sort());
+  });
+});
+
+describe('library rules', () => {
+  it('finds dependency cycles and accepts an acyclic graph', () => {
+    expect(findCycles(new Map([['a', ['b']], ['b', ['c']], ['c', []]]))).toEqual([]);
+    const cycles = findCycles(new Map([['a', ['b']], ['b', ['a']]]));
+    expect(cycles.length).toBeGreaterThan(0);
+    expect(cycles[0]).toEqual(['a', 'b', 'a']);
+  });
+
+  it('flags host-specific terms in library text', () => {
+    expect(hostTokenHits('Load skill://.kiro/skills/x/SKILL.md')).toHaveLength(3);
+    expect(hostTokenHits('Use the Codex subagent')).toHaveLength(1);
+    expect(hostTokenHits('A neutral role with no host names')).toEqual([]);
+  });
+
+  it('reads section text by its heading', () => {
+    const body = '## Scope\n\nOne.\n\n## Verify\n\n- Run the tests.\n- Check again.\n';
+    expect(sectionText(body, 'Verify')).toBe('- Run the tests.\n- Check again.');
+    expect(sectionText(body, 'Missing')).toBe('');
+  });
+});
+
+describe('registry queries', () => {
+  it('ranks the camera skill first for a camera request', () => {
+    const skills = JSON.parse(readFileSync(path.join(lib, 'registry', 'skills.json'), 'utf8')).skills;
+    const ranked = rankEntries(skills, 'third person camera follow');
+    expect(ranked[0].entry.id).toBe('camera-systems');
+  });
+
+  it('returns nothing for an unrelated request', () => {
+    const skills = JSON.parse(readFileSync(path.join(lib, 'registry', 'skills.json'), 'utf8')).skills;
+    expect(rankEntries(skills, 'quarterly tax accounting spreadsheet')).toEqual([]);
+  });
+
+  it('drops short and stop words when tokenizing', () => {
+    expect(tokenize('the game and a jump')).toEqual(['jump']);
+  });
+});

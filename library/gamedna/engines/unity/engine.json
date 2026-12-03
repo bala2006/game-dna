@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/engine.schema.json",
+  "id": "unity",
+  "name": "Unity",
+  "version": null,
+  "language": "csharp",
+  "status": "unknown",
+  "detection": { "strong": ["ProjectSettings/ProjectVersion.txt with an Assets folder"], "supporting": ["Packages/manifest.json", "*.cs scripts"] },
+  "profile": "profile.md",
+  "evidence": [],
+  "notes": "No GameDNA code or test runs exist for Unity. The profile is portable guidance from the engine's conventions. Verify every claim against the project's Unity version."
+}

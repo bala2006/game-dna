@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { loadDataset } from './score.mjs';
+import { loadDataset, LEGACY_ROLE_NAMES } from './score.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..', '..');
 
@@ -19,14 +19,17 @@ function frontmatter(file) {
   const text = readFileSync(file, 'utf8');
   const fm = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
   const get = (k) => fm.match(new RegExp(`^\\s*${k}:\\s*(.*)$`, 'm'))?.[1]?.replace(/^"|"$/g, '') ?? '';
-  const resources = [...fm.matchAll(/skill:\/\/\.kiro\/skills\/([a-z0-9-]+)\//g)].map((m) => m[1]);
-  return { name: get('name'), description: get('description'), owner: get('owner'), resources };
+  // 2.0 agents list skill:// resources; 3.0 role files list skills in an inline "skills: [a, b]" field.
+  const inline = (fm.match(/^skills:\s*\[(.*)\]\s*$/m)?.[1] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  const resources = [...fm.matchAll(/skill:\/\/\.kiro\/skills\/([a-z0-9-]+)\//g)].map((m) => m[1]).concat(inline);
+  return { name: get('name') || get('id'), description: get('description'), owner: get('owner'), resources };
 }
 
 export function catalog(root = repo) {
-  const skillsDir = path.join(root, 'power', 'skills');
-  const skills = readdirSync(skillsDir).filter((d) => existsSync(path.join(skillsDir, d, 'SKILL.md'))).sort().map((d) => frontmatter(path.join(skillsDir, d, 'SKILL.md')));
-  const agentsDir = path.join(root, 'integration', 'kiro', 'agents');
+  const skillsBase = path.join(root, 'library', 'gamedna', 'skills');
+  const skills = readdirSync(skillsBase).sort().flatMap((cat) => readdirSync(path.join(skillsBase, cat)).sort()
+    .filter((d) => existsSync(path.join(skillsBase, cat, d, 'SKILL.md'))).map((d) => frontmatter(path.join(skillsBase, cat, d, 'SKILL.md'))));
+  const agentsDir = path.join(root, 'library', 'gamedna', 'agents');
   const agents = readdirSync(agentsDir).filter((f) => f.endsWith('.md')).sort().map((f) => frontmatter(path.join(agentsDir, f)));
   const readme = readFileSync(path.join(root, 'packages', 'kit', 'README.md'), 'utf8');
   const modules = [...readme.matchAll(/^\| `@gamedna\/(kit\/[a-z]+)` \| (.+) \|$/gm)].map((m) => ({ id: m[1], text: m[2] }));
@@ -49,7 +52,7 @@ Return only a JSON array, one object per scenario: {"id": "...", "skills": [...]
 function header(role, mode, cat) {
   const lines = [RULES, ''];
   const byName = new Map(cat.skills.map((s) => [s.name, s]));
-  const agent = cat.agents.find((a) => a.name === role);
+  const agent = cat.agents.find((a) => a.name === (LEGACY_ROLE_NAMES[role] ?? role));
   if (mode === 'global') {
     lines.push('## Skills (name: description)');
     for (const s of cat.skills) lines.push(`- ${s.name}: ${s.description}`);

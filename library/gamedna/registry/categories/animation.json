@@ -1,0 +1,82 @@
+{
+  "category": "animation",
+  "skills": [
+    {
+      "id": "character-animation",
+      "category": "animation",
+      "description": "Builds and animates bodies. Measured proportions, joint rigs, locomotion cycles, blends, IK and planted feet, anticipation, follow-through, secondary motion and creatures. Use when a character looks the wrong size, slides, pops or moves stiffly. Not for speed and jumps (character-movement) or cars (vehicle-design).",
+      "path": "skills/animation/character-animation/SKILL.md",
+      "owner": "animation-engineer",
+      "topics": [
+        "character construction",
+        "body proportions",
+        "skeletal rigs",
+        "procedural animation",
+        "locomotion animation",
+        "animation blending",
+        "inverse kinematics",
+        "foot placement",
+        "anticipation and follow-through",
+        "secondary motion",
+        "creature motion"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/character",
+        "kit/random"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-movement",
+        "collision-and-response",
+        "game-feel"
+      ],
+      "roles": [
+        "animation-engineer"
+      ],
+      "notFor": "speed and jumps (character-movement) or cars (vehicle-design).",
+      "verifySummary": "Layout landmarks within 1% of their shares for the realistic style."
+    },
+    {
+      "id": "vehicle-design",
+      "category": "animation",
+      "description": "Builds what the player sees of a vehicle. Real dimensions and proportions, part hierarchy, materials, cockpit, wheel spin and steer, body roll and pitch, lights and damage presentation. Use when a vehicle looks like a box, the wrong size or rigid. Not for grip and handling (vehicle-dynamics) or camera views (camera-systems).",
+      "path": "skills/animation/vehicle-design/SKILL.md",
+      "owner": "animation-engineer",
+      "topics": [
+        "vehicle construction",
+        "vehicle proportions",
+        "wheel and body animation",
+        "vehicle damage presentation"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/vehicle"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-animation",
+        "rendering-and-lighting",
+        "vehicle-dynamics"
+      ],
+      "roles": [
+        "animation-engineer"
+      ],
+      "notFor": "grip and handling (vehicle-dynamics) or camera views (camera-systems).",
+      "verifySummary": "`measureCar` within 2% of the spec for every preset, wherever the car stands (`packages/kit/tests/kit.test.ts`)."
+    }
+  ],
+  "roles": [
+    "animation-engineer"
+  ]
+}

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 
 const repo = path.resolve(import.meta.dirname, '..');
-const script = path.join(repo, 'power/skills/gamedna-director/scripts/fingerprint.mjs');
+const script = path.join(repo, 'library/gamedna/scripts/fingerprint.mjs');
 const tmp = mkdtempSync(path.join(os.tmpdir(), 'gamedna-fingerprint-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
@@ -81,18 +81,18 @@ describe('fingerprint.mjs', () => {
 
   it('in a monorepo, lists apps at the root and fingerprints the targeted app with its own nested version', () => {
     const root = project('mono', {
-      'package.json': { name: 'mono', private: true, workspaces: ['apps/*'] },
-      'package-lock.json': { lockfileVersion: 3, packages: { '': {}, 'node_modules/phaser': { version: '3.90.0' }, 'node_modules/three': { version: '0.170.0' }, 'apps/old3d/node_modules/three': { version: '0.160.1' } } },
-      'apps/flat/package.json': { name: 'flat', dependencies: { phaser: '3.90.0' } },
-      'apps/flat/src/main.ts': "import Phaser from 'phaser';\n",
-      'apps/old3d/package.json': { name: 'old3d', dependencies: { three: '0.160.1' } },
-      'apps/old3d/src/main.ts': "import * as THREE from 'three';\nnew THREE.WebGLRenderer();\n",
+      'package.json': { name: 'mono', private: true, workspaces: ['examples/*'] },
+      'package-lock.json': { lockfileVersion: 3, packages: { '': {}, 'node_modules/phaser': { version: '3.90.0' }, 'node_modules/three': { version: '0.170.0' }, 'examples/old3d/node_modules/three': { version: '0.160.1' } } },
+      'examples/flat/package.json': { name: 'flat', dependencies: { phaser: '3.90.0' } },
+      'examples/flat/src/main.ts': "import Phaser from 'phaser';\n",
+      'examples/old3d/package.json': { name: 'old3d', dependencies: { three: '0.160.1' } },
+      'examples/old3d/src/main.ts': "import * as THREE from 'three';\nnew THREE.WebGLRenderer();\n",
     });
     const top = run([], root);
     expect(top.stdout).toContain('monorepo: 2 game app(s)');
-    expect(profileAt(path.join(root, '.gamedna/profile.json')).workspaceApps).toEqual([{ path: 'apps/flat', engine: 'phaser' }, { path: 'apps/old3d', engine: 'three' }]);
-    run(['--app', 'apps/old3d'], root);
-    const p = profileAt(path.join(root, 'apps/old3d/.gamedna/profile.json'));
+    expect(profileAt(path.join(root, '.gamedna/profile.json')).workspaceApps).toEqual([{ path: 'examples/flat', engine: 'phaser' }, { path: 'examples/old3d', engine: 'three' }]);
+    run(['--app', 'examples/old3d'], root);
+    const p = profileAt(path.join(root, 'examples/old3d/.gamedna/profile.json'));
     expect(p.engine).toEqual({ id: 'three', version: '0.160.1', support: 'untested-version' });
     expect(p.dimension).toBe('3d');
     expect(p.rendering).toContain('three-webgl');
@@ -137,8 +137,8 @@ describe('fingerprint.mjs', () => {
 
   it('fingerprints the real demo apps of this repository', () => {
     const out = path.join(tmp, 'real');
-    run(['--app', 'apps/gravity-shift', '--root', repo, '--out', path.join(out, 'gs.json')], repo);
-    run(['--app', 'apps/ridgeline-racer', '--root', repo, '--out', path.join(out, 'rr.json')], repo);
+    run(['--app', 'examples/gravity-shift', '--root', repo, '--out', path.join(out, 'gs.json')], repo);
+    run(['--app', 'examples/ridgeline-racer', '--root', repo, '--out', path.join(out, 'rr.json')], repo);
     const gs = profileAt(path.join(out, 'gs.json'));
     const rr = profileAt(path.join(out, 'rr.json'));
     expect(gs.engine).toEqual({ id: 'phaser', version: '3.90.0', support: 'tested' });

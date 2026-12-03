@@ -1,0 +1,127 @@
+{
+  "category": "graphics",
+  "skills": [
+    {
+      "id": "art-direction",
+      "category": "graphics",
+      "description": "Sets a game's look before assets exist. Look sheet, brightness and saturation budgets, seeded palette and hue jobs, shape language, visual scale and consistency, look development. Use when a game looks generic, flat, fake or inconsistent. Not for lights and materials (rendering-and-lighting) or making files (procedural-assets).",
+      "path": "skills/graphics/art-direction/SKILL.md",
+      "owner": "graphics-engineer",
+      "topics": [
+        "art direction",
+        "shape language",
+        "color palette",
+        "visual scale",
+        "visual consistency",
+        "look development"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "assets",
+        "kit/stage",
+        "kit/random",
+        "kit/character"
+      ],
+      "requires": [],
+      "related": [
+        "character-animation",
+        "hud-and-menus",
+        "procedural-assets",
+        "rendering-and-lighting",
+        "vehicle-design"
+      ],
+      "roles": [
+        "graphics-engineer"
+      ],
+      "notFor": "lights and materials (rendering-and-lighting) or making files (procedural-assets).",
+      "verifySummary": "Measure each area: `ffmpeg -i shot.png -vf signalstats,metadata=print -f null -`. Mean = (YAVG - 16) / 219, spread = (YHIGH - YLOW) / 219, saturation = SATAVG / 117 and SATMAX / 117. Each falls inside the sheet's band."
+    },
+    {
+      "id": "procedural-assets",
+      "category": "graphics",
+      "description": "Generates and records art from code and seeds. Asset specs, 2D sprites, tiles, icons and backgrounds from style packs, procedural textures and geometry for three.js, validation and provenance. Use when a game needs art files or generated surfaces. Not for the look itself (art-direction) or lighting them (rendering-and-lighting).",
+      "path": "skills/graphics/procedural-assets/SKILL.md",
+      "owner": "graphics-engineer",
+      "topics": [
+        "procedural textures",
+        "procedural geometry",
+        "generated sprites and tiles",
+        "asset specifications",
+        "asset provenance"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "assets",
+        "assets/node",
+        "kit/stage",
+        "kit/random"
+      ],
+      "requires": [],
+      "related": [
+        "art-direction",
+        "audio-design",
+        "character-animation",
+        "rendering-and-lighting",
+        "vehicle-design"
+      ],
+      "roles": [
+        "graphics-engineer"
+      ],
+      "notFor": "the look itself (art-direction) or lighting them (rendering-and-lighting).",
+      "verifySummary": "Generating the same request twice gives the same `assetHash`; each manifest `sha256` equals the hash of the file on disk."
+    },
+    {
+      "id": "rendering-and-lighting",
+      "category": "graphics",
+      "description": "Renderer and color pipeline, PBR materials, light rigs, shadows, shaders, post-processing, fog, reflections and particles. Use when a scene looks plastic, washed out or too dark, shadows crawl, or everything glows. Not for palettes (art-direction), generated textures (procedural-assets) or frame cost (performance-budgets).",
+      "path": "skills/graphics/rendering-and-lighting/SKILL.md",
+      "owner": "graphics-engineer",
+      "topics": [
+        "rendering setup",
+        "materials",
+        "physically based rendering",
+        "lighting",
+        "shadows",
+        "shaders",
+        "post-processing",
+        "atmosphere and fog",
+        "reflections",
+        "particles"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/stage",
+        "kit/world",
+        "kit/dispose",
+        "kit/pool"
+      ],
+      "requires": [],
+      "related": [
+        "art-direction",
+        "game-feel",
+        "performance-budgets",
+        "procedural-assets"
+      ],
+      "roles": [
+        "graphics-engineer"
+      ],
+      "notFor": "palettes (art-direction), generated textures (procedural-assets) or frame cost (performance-budgets).",
+      "verifySummary": "A test walks every material: `map` and `emissiveMap` are `SRGBColorSpace`, no other map is."
+    }
+  ],
+  "roles": [
+    "graphics-engineer"
+  ]
+}

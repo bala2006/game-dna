@@ -1,0 +1,44 @@
+{
+  "category": "game-design",
+  "skills": [
+    {
+      "id": "pacing-and-onboarding",
+      "category": "game-design",
+      "description": "Session rhythm, the first minutes, contextual tutorials, guidance, wayfinding and environmental storytelling, with timings and checks. Use when players quit early, get lost, miss a rule or find a session monotonous. Not for room layout (level-design), difficulty values (game-mechanics) or HUD markers (hud-and-menus).",
+      "path": "skills/game-design/pacing-and-onboarding/SKILL.md",
+      "owner": "experience-designer",
+      "topics": [
+        "pacing",
+        "onboarding",
+        "tutorials",
+        "player guidance",
+        "wayfinding",
+        "environmental storytelling"
+      ],
+      "engines": [
+        "portable"
+      ],
+      "kit": [
+        "kit/events",
+        "kit/save",
+        "kit/input",
+        "kit/contracts"
+      ],
+      "requires": [],
+      "related": [
+        "game-mechanics",
+        "hud-and-menus",
+        "level-design",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "experience-designer"
+      ],
+      "notFor": "room layout (level-design), difficulty values (game-mechanics) or HUD markers (hud-and-menus).",
+      "verifySummary": "Scenario: `eventUnique` on `tipShown` with `key: \"tipId\"` proves no tip is introduced twice; `eventCount` on `phase` matches the beat plan."
+    }
+  ],
+  "roles": [
+    "experience-designer"
+  ]
+}

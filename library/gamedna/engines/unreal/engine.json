@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/engine.schema.json",
+  "id": "unreal",
+  "name": "Unreal Engine",
+  "version": null,
+  "language": "cpp",
+  "status": "unknown",
+  "detection": { "strong": ["a *.uproject file"], "supporting": ["Source/ folder with *.Build.cs files", "Config/ folder"] },
+  "profile": "profile.md",
+  "evidence": [],
+  "notes": "No GameDNA code or test runs exist for Unreal Engine. The profile is portable guidance. Verify every claim against the project's engine version."
+}

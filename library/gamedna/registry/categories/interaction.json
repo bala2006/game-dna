@@ -1,0 +1,88 @@
+{
+  "category": "interaction",
+  "skills": [
+    {
+      "id": "camera-systems",
+      "category": "interaction",
+      "description": "Chase, cockpit, first-person, third-person, top-down and side cameras with framing, smoothing, FOV and near plane per view, wall collision and view switching. Use when adding a view or when the camera jitters, clips, lags or hides what is ahead. Not for look input (input-and-controls) or impact shake (game-feel).",
+      "path": "skills/interaction/camera-systems/SKILL.md",
+      "owner": "interaction-engineer",
+      "topics": [
+        "camera framing",
+        "follow cameras",
+        "first-person cameras",
+        "third-person cameras",
+        "vehicle cameras",
+        "top-down and side cameras",
+        "camera collision",
+        "camera smoothing"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/camera",
+        "kit/random",
+        "kit/loop"
+      ],
+      "requires": [],
+      "related": [
+        "character-animation",
+        "game-feel",
+        "input-and-controls",
+        "vehicle-design"
+      ],
+      "roles": [
+        "interaction-engineer"
+      ],
+      "notFor": "look input (input-and-controls) or impact shake (game-feel).",
+      "verifySummary": "Screenshot every view at rest and at top speed; the target projected with `Vector3.project(camera)` keeps |x| and |y| under 0.6."
+    },
+    {
+      "id": "input-and-controls",
+      "category": "interaction",
+      "description": "Maps keyboard, mouse, gamepad and touch onto semantic actions sampled per tick, with latched taps, dead zones, touch overlays, remapping and device prompts. Use when adding a device or when input feels missed, laggy or awkward. Not for look feel (camera-systems), movement (character-movement) or HUD layout (hud-and-menus).",
+      "path": "skills/interaction/input-and-controls/SKILL.md",
+      "owner": "interaction-engineer",
+      "topics": [
+        "input abstraction",
+        "semantic actions",
+        "keyboard and mouse",
+        "gamepads",
+        "touch controls",
+        "input latching",
+        "dead zones",
+        "remapping",
+        "device prompts"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/input",
+        "kit/loop",
+        "kit/contracts",
+        "starter",
+        "starter/phaser"
+      ],
+      "requires": [],
+      "related": [
+        "camera-systems",
+        "character-movement",
+        "hud-and-menus"
+      ],
+      "roles": [
+        "interaction-engineer"
+      ],
+      "notFor": "look feel (camera-systems), movement (character-movement) or HUD layout (hud-and-menus).",
+      "verifySummary": "Unit: a key only in `raw.taps` resolves as held, so a sub-tick tap fires `pressed` once."
+    }
+  ],
+  "roles": [
+    "interaction-engineer"
+  ]
+}
