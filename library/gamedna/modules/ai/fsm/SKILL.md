@@ -10,7 +10,7 @@ A finite state machine with one fixed transition table: `transitions[from][event
 - Many interacting states that need shared memory. Use a behavior tree (`kit/behavior`).
 
 ## Public interface
-`createStateMachine({ initial, transitions, onEnter, onExit })` returns `send(event)`, `tick()`, `state`, `ticksInState` and `rejected`.
+`createStateMachine({ initial, transitions, onEnter, onExit })` returns `send(event)`, `tick()`, `state`, `timeInState`, `rejected` and `reset`.
 
 ## Algorithm and invariants
 - `onExit` runs on the old state, then `onEnter` on the new one, synchronously inside `send`.

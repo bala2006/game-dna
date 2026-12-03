@@ -72,3 +72,24 @@ describe('generated distributions', () => {
     expect(a).toEqual(b);
   });
 });
+
+describe('registry paths in the distribution', () => {
+  it('resolves every library-relative path the registry names', () => {
+    const read = (rel: string) => JSON.parse(readFileSync(path.join(skillDist, rel), 'utf8'));
+    const paths: string[] = [];
+    for (const s of read('registry/skills.json').skills) paths.push(s.path);
+    for (const m of read('registry/modules.json').modules) {
+      paths.push(m.implementation, m.guide, ...m.tests);
+    }
+    for (const a of read('registry/agents.json').agents) paths.push(a.path);
+    expect(paths.length).toBeGreaterThanOrEqual(22 + 24 * 2 + 12); // skills, module implementations and guides, agents
+    for (const p of paths) expect(existsSync(path.join(skillDist, p)), p).toBe(true);
+  });
+
+  it('names repository paths only in evidence and integrationTests', () => {
+    const modules = JSON.parse(readFileSync(path.join(skillDist, 'registry/modules.json'), 'utf8')).modules;
+    for (const m of modules) {
+      for (const t of m.integrationTests ?? []) expect(t.startsWith('packages/')).toBe(true);
+    }
+  });
+});

@@ -18,8 +18,9 @@
   "verification": {
     "status": "unit-tested",
     "tests": [
-      "library/gamedna/modules/inventory/inventory/implementation.test.ts"
-    ]
+      "implementation.test.ts"
+    ],
+    "integrationTests": []
   },
   "fixtures": null,
   "license": "MIT"

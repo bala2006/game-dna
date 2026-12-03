@@ -1,6 +1,6 @@
 # <span style="color:#B84D73">🧬 Host integrations</span>
 
-A host is a coding agent that GameDNA installs into. Each host has one adapter in `integrations/<host>/adapter.mjs`. The adapter states where files go, what format agents use, what the host discovers on its own, and what is not verified. Nothing else in the repository depends on a host.
+A host is a coding agent that GameDNA installs into. Each host has one adapter in `integrations/<host>/adapter.mjs`. The adapter states where files go, what format agents use, what the host discovers on its own, and what is not verified. The canonical library does not depend on any host. Only `integrations/`, the installer and the distribution script refer to hosts.
 
 Reading key:
 

@@ -10,7 +10,7 @@ Frees three.js GPU resources. `disposeObject3D` frees what a subtree uses. `crea
 - A non-three.js engine. The disposal rules are three.js specific.
 
 ## Public interface
-`disposeObject3D(object)` returns counts of disposed and skipped resources. `createResourceTracker()` returns `track(resource)` and `disposeAll()`.
+`disposeObject3D(object)` returns counts of disposed and skipped resources. `createResourceTracker()` returns `track(resource)` and `dispose()`.
 
 ## Algorithm and invariants
 - A shared resource is disposed once.

@@ -20,7 +20,8 @@
   "runtime": "three.js",
   "verification": {
     "status": "unit-tested",
-    "tests": [
+    "tests": [],
+    "integrationTests": [
       "packages/kit/tests/kit.test.ts"
     ]
   },

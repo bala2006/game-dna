@@ -40,7 +40,7 @@ Each module's tests are listed in its `metadata.json`. Eleven modules have a col
 
 ## <span style="color:#B84D73">🚧 4. Current limits</span>
 
-- Three.js modules still mix pure rules with rendering objects. `vehicle` and `character` each hold both. The split into a logic module and an adapter is planned, not done.
+- Three modules still keep pure logic and engine or browser code in one file: `character` (gait logic with a three.js rig), `input` (pure resolvers with browser listeners) and `loop` (a pure clock with browser hooks). The split into a logic module and an adapter is planned, not done.
 - `input` and `loop` depend on browser APIs for their helpers. The core functions are pure.
 - Missing modules: first-person, chase, top-down and camera-shake presets, an audio module with a voice limit, and a combat module. Each needs code and tests before it is listed.
 - No module has a shared fixtures file yet. The guide names the fixture each module needs before it is ported.

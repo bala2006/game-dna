@@ -20,7 +20,9 @@
   "verification": {
     "status": "unit-tested",
     "tests": [
-      "library/gamedna/modules/physics/collision/implementation.test.ts",
+      "implementation.test.ts"
+    ],
+    "integrationTests": [
       "packages/kit/tests/controller.test.ts"
     ]
   },

@@ -18,7 +18,9 @@
   "verification": {
     "status": "unit-tested",
     "tests": [
-      "library/gamedna/modules/core/loop/implementation.test.ts",
+      "implementation.test.ts"
+    ],
+    "integrationTests": [
       "packages/kit/tests/kit.test.ts"
     ]
   },

@@ -70,7 +70,7 @@ If you have a fork or a local clone of 2.0:
 
 ## <span style="color:#B84D73">🚧 5. What is not done</span>
 
-- Three modules still mix pure logic with three.js or browser code (`vehicle`, `character`, `input`). Splitting them is planned.
+- Three modules (`character`, `input`, `loop`) still mix pure logic with engine or browser code in one file. Splitting them is planned.
 - The first-person, chase, top-down and camera-shake presets, an audio module and a combat module do not exist yet.
 - Unity, Godot and Unreal Engine have profiles with status `unknown`. No code or tests exist for them.
 - Live activation in Kiro, Codex and Claude Code has not been run in this repository.

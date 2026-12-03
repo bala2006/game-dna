@@ -21,8 +21,9 @@
   "verification": {
     "status": "unit-tested",
     "tests": [
-      "library/gamedna/modules/feedback/feedback/implementation.test.ts"
-    ]
+      "implementation.test.ts"
+    ],
+    "integrationTests": []
   },
   "fixtures": null,
   "license": "MIT"

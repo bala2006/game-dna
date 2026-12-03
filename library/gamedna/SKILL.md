@@ -23,7 +23,7 @@ If a word such as camera, physics or agent appears in an unrelated request, stay
 
 ## Library root
 
-The paths in this file, and in every registry file, are relative to the directory that contains this `SKILL.md`. That directory is the library root. It is usually not the project directory and not the working directory. If the host gives you the path of this file, use its parent directory. If you cannot find the root, say so before reading any other file.
+The paths in this file, and in every registry file, are relative to the directory that contains this `SKILL.md`. That directory is the library root. The exceptions are `evidence` and `integrationTests` in the registry, which name repository paths that a distribution does not ship. It is usually not the project directory and not the working directory. If the host gives you the path of this file, use its parent directory. If you cannot find the root, say so before reading any other file.
 
 Use each `path` value from the registry exactly as written. Do not rebuild paths by hand.
 

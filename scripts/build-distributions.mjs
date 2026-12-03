@@ -26,8 +26,8 @@ import claude from '../integrations/claude-code/adapter.mjs';
 
 const SKILL_ROOT_DIST = 'distributions/agent-skill/gamedna';
 // Nested guides (skills and modules) are renamed so a host that discovers SKILL.md files sees only the root.
-const GUIDE = (text) => text.replace(/((?:skills|modules)\/[a-z-]+\/[a-z-]+\/)SKILL\.md/g, '$1GUIDE.md');
-const guidePath = (rel) => rel.replace(/^((?:skills|modules)\/[a-z-]+\/[a-z-]+)\/SKILL\.md$/, '$1/GUIDE.md');
+const GUIDE = (text) => text.replace(/((?:skills|modules)\/[a-z0-9-]+\/[a-z0-9-]+\/)SKILL\.md/g, '$1GUIDE.md');
+const guidePath = (rel) => rel.replace(/^((?:skills|modules)\/[a-z0-9-]+\/[a-z0-9-]+)\/SKILL\.md$/, '$1/GUIDE.md');
 const TEXT = /\.(md|json|mjs|ts|toml|txt)$/;
 
 /** Flat Kit files: { "<name>.ts": text } with each module import rewritten to "./<name>.js". */

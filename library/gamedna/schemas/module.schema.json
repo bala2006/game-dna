@@ -20,10 +20,11 @@
     "runtime": { "enum": ["portable", "browser-hooks", "three.js"] },
     "verification": {
       "type": "object",
-      "required": ["status", "tests"],
+      "required": ["status", "tests", "integrationTests"],
       "properties": {
         "status": { "enum": ["unit-tested", "untested"] },
-        "tests": { "type": "array", "items": { "type": "string" } }
+        "tests": { "type": "array", "items": { "type": "string" }, "description": "Test files in the module folder." },
+        "integrationTests": { "type": "array", "items": { "type": "string" }, "description": "Repository test files that use several modules. Not shipped in distributions." }
       }
     },
     "fixtures": { "type": ["string", "null"] },

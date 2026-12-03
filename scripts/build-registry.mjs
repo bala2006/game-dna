@@ -135,7 +135,8 @@ export function buildRegistry(root = ROOT) {
       dependencies: [...meta.dependencies],
       implementation: `modules/${folder}/implementation.ts`,
       guide: `modules/${folder}/SKILL.md`,
-      tests: [...meta.verification.tests],
+      tests: meta.verification.tests.map((t) => `modules/${folder}/${t}`),
+      integrationTests: [...meta.verification.integrationTests],
       skills: linked.map((s) => s.id),
       roles: [...new Set(linked.flatMap((s) => s.roles))].sort(),
     };
@@ -168,7 +169,7 @@ export function buildRegistry(root = ROOT) {
     engines: engineEntries.map((e) => e.id),
     rules: [
       'Read this index first, then one category file or one registry query result.',
-      'Use every path field exactly as written. Paths are relative to the library root.',
+      'Use every path field exactly as written. Paths are relative to the library root, except `evidence` and `integrationTests`, which name repository paths that a distribution does not ship.',
       'Load a skill guide only when a decision needs it.',
     ],
   };

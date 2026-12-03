@@ -20,7 +20,8 @@
   "runtime": "portable",
   "verification": {
     "status": "unit-tested",
-    "tests": [
+    "tests": [],
+    "integrationTests": [
       "packages/kit/tests/controller.test.ts"
     ]
   },

@@ -28,7 +28,7 @@
 
 ### Not done
 
-- Three modules still mix pure logic with three.js or browser code (`vehicle`, `character`, `input`).
+- Three modules still mix pure logic with engine or browser code in one file (`character`, `input`, `loop`).
 - Live activation in Kiro, Codex and Claude Code has not been run.
 - Unity, Godot and Unreal Engine have no code or tests.
 

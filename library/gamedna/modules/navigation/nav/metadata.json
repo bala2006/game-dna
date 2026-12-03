@@ -17,7 +17,8 @@
   "runtime": "portable",
   "verification": {
     "status": "unit-tested",
-    "tests": [
+    "tests": [],
+    "integrationTests": [
       "packages/kit/tests/nav.test.ts",
       "packages/kit/tests/rooms.test.ts"
     ]

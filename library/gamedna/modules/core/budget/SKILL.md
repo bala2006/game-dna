@@ -10,7 +10,7 @@ Frame budgets, in milliseconds. `createFrameSampler(capacity)` keeps a rolling w
 - A one-off benchmark. Use a profiler for that.
 
 ## Public interface
-`createFrameSampler(capacity)` with `add(ms)`, `quantile(q)` and `stats()`. `createQualityGovernor({ levels, ... })`. Its options include `hysteresis` (default 0.2: a window is under budget only below `target * (1 - hysteresis)`), the run lengths before a step down (default 3 windows) and up (default 6), and the window size in frames (default 30).
+`createFrameSampler(capacity)` with `push(ms)`, `quantile(q)`, `mean()` and `stats()`. `createQualityGovernor({ levels, ... })`. Its options include `hysteresis` (default 0.2: a window is under budget only below `target * (1 - hysteresis)`), the run lengths before a step down (default 3 windows) and up (default 6), and the window size in frames (default 30).
 
 ## Algorithm and invariants
 - Sampling allocates nothing once the window is full.

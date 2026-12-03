@@ -94,7 +94,7 @@ flowchart TD
 | Perception, attack tokens, wave budgets, suspension, an audio mixer with a voice limit, a texture-memory estimator and a 2D camera helper | Not built | Not in GameDNA 2.0 Requirement 4.1, and no demo game needs them. |
 | Power outside this repository | Ships only `distributions/kiro-power/kit` | No `@gamedna/starter` or `@gamedna/core` is installed there, so no scene helpers or runScenario. |
 | Phaser demo games | No development hook | Their browser test checks only that they boot. |
-| `npm run check:power` on Windows | Fails | The script uses the POSIX `test -z` command. CI on Linux runs the same freshness check and passes. |
+| `npm run check:distributions` on Windows | Fails | The script uses the POSIX `test -z` command. CI on Linux runs the same freshness check and passes. |
 | Entrant originality review and organizer rules | Pending | `docs/ORIGINALITY.md`, section 4. |
 
 ## <span style="color:#B84D73">🚀 6. Planned</span>

@@ -89,7 +89,7 @@ Delegation is adaptive. A one-line change runs without delegation. A single syst
 
 The reusable TypeScript code is in `library/gamedna/modules/`. It has 24 modules. Each module folder holds its guide, its metadata, its implementation and, where it has one, its test file. `packages/kit/src/` contains one generated facade per module, so `@gamedna/kit/<name>` paths keep working.
 
-The registry lists each module with its runtime, its engine, its dependencies and its tests. Pure logic and three.js objects are separate modules for most capabilities. Three modules (`vehicle`, `character` and `input`) still mix the two, and splitting them is planned.
+The registry lists each module with its runtime, its engine, its dependencies and its tests. Most modules are pure logic. Six modules build three.js objects. Three modules (`character`, `input` and `loop`) keep pure logic and engine or browser code in one file, and splitting them is planned.
 
 ## <span style="color:#B84D73">📐 5. Contracts</span>
 
@@ -110,7 +110,7 @@ Host neutrality is enforced. The canonical library may not name a host's paths, 
 
 ## <span style="color:#B84D73">🚧 7. Limits</span>
 
-- Three modules still mix pure logic with three.js or browser code. Splitting them is planned.
+- Three modules (`character`, `input` and `loop`) still mix pure logic with engine or browser code in one file. Splitting them is planned.
 - The first-person, chase, top-down and camera-shake camera presets, an audio module and a combat module do not exist yet.
 - Unity, Godot and Unreal Engine have profiles only. Their status is `unknown`, because no GameDNA code or tests exist for them.
 - Live activation in Kiro, Codex and Claude Code has not been run. The installer tests check the file layout in temporary folders. They do not prove the hosts discover the files.

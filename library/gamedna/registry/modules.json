@@ -15,8 +15,9 @@
       "implementation": "modules/ai/behavior/implementation.ts",
       "guide": "modules/ai/behavior/SKILL.md",
       "tests": [
-        "library/gamedna/modules/ai/behavior/implementation.test.ts"
+        "modules/ai/behavior/implementation.test.ts"
       ],
+      "integrationTests": [],
       "skills": [
         "enemy-ai"
       ],
@@ -38,7 +39,8 @@
       ],
       "implementation": "modules/core/budget/implementation.ts",
       "guide": "modules/core/budget/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/budget.test.ts"
       ],
       "skills": [
@@ -62,7 +64,8 @@
       ],
       "implementation": "modules/camera/camera/implementation.ts",
       "guide": "modules/camera/camera/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/kit.test.ts",
         "packages/kit/tests/stage.test.ts"
       ],
@@ -88,7 +91,8 @@
       ],
       "implementation": "modules/animation/character/implementation.ts",
       "guide": "modules/animation/character/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/kit.test.ts"
       ],
       "skills": [
@@ -115,7 +119,9 @@
       "implementation": "modules/physics/collision/implementation.ts",
       "guide": "modules/physics/collision/SKILL.md",
       "tests": [
-        "library/gamedna/modules/physics/collision/implementation.test.ts",
+        "modules/physics/collision/implementation.test.ts"
+      ],
+      "integrationTests": [
         "packages/kit/tests/controller.test.ts"
       ],
       "skills": [
@@ -141,7 +147,9 @@
       "implementation": "modules/core/contracts/implementation.ts",
       "guide": "modules/core/contracts/SKILL.md",
       "tests": [
-        "library/gamedna/modules/core/contracts/implementation.test.ts",
+        "modules/core/contracts/implementation.test.ts"
+      ],
+      "integrationTests": [
         "packages/kit/tests/budget.test.ts",
         "packages/kit/tests/events.test.ts"
       ],
@@ -179,7 +187,8 @@
       ],
       "implementation": "modules/character/controller/implementation.ts",
       "guide": "modules/character/controller/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/controller.test.ts"
       ],
       "skills": [
@@ -204,8 +213,9 @@
       "implementation": "modules/core/dispose/implementation.ts",
       "guide": "modules/core/dispose/SKILL.md",
       "tests": [
-        "library/gamedna/modules/core/dispose/implementation.test.ts"
+        "modules/core/dispose/implementation.test.ts"
       ],
+      "integrationTests": [],
       "skills": [
         "performance-budgets",
         "rendering-and-lighting"
@@ -227,7 +237,8 @@
       "dependencies": [],
       "implementation": "modules/core/events/implementation.ts",
       "guide": "modules/core/events/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/events.test.ts"
       ],
       "skills": [
@@ -256,8 +267,9 @@
       "implementation": "modules/feedback/feedback/implementation.ts",
       "guide": "modules/feedback/feedback/SKILL.md",
       "tests": [
-        "library/gamedna/modules/feedback/feedback/implementation.test.ts"
+        "modules/feedback/feedback/implementation.test.ts"
       ],
+      "integrationTests": [],
       "skills": [
         "game-feel"
       ],
@@ -278,8 +290,9 @@
       "implementation": "modules/ai/fsm/implementation.ts",
       "guide": "modules/ai/fsm/SKILL.md",
       "tests": [
-        "library/gamedna/modules/ai/fsm/implementation.test.ts"
+        "modules/ai/fsm/implementation.test.ts"
       ],
+      "integrationTests": [],
       "skills": [
         "enemy-ai",
         "game-architecture"
@@ -303,8 +316,9 @@
       "implementation": "modules/vehicle/handling/implementation.ts",
       "guide": "modules/vehicle/handling/SKILL.md",
       "tests": [
-        "library/gamedna/modules/vehicle/handling/implementation.test.ts"
+        "modules/vehicle/handling/implementation.test.ts"
       ],
+      "integrationTests": [],
       "skills": [
         "vehicle-dynamics"
       ],
@@ -326,7 +340,8 @@
       ],
       "implementation": "modules/input/input/implementation.ts",
       "guide": "modules/input/input/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/kit.test.ts"
       ],
       "skills": [
@@ -354,8 +369,9 @@
       "implementation": "modules/inventory/inventory/implementation.ts",
       "guide": "modules/inventory/inventory/SKILL.md",
       "tests": [
-        "library/gamedna/modules/inventory/inventory/implementation.test.ts"
+        "modules/inventory/inventory/implementation.test.ts"
       ],
+      "integrationTests": [],
       "skills": [
         "game-mechanics"
       ],
@@ -376,7 +392,9 @@
       "implementation": "modules/core/loop/implementation.ts",
       "guide": "modules/core/loop/SKILL.md",
       "tests": [
-        "library/gamedna/modules/core/loop/implementation.test.ts",
+        "modules/core/loop/implementation.test.ts"
+      ],
+      "integrationTests": [
         "packages/kit/tests/kit.test.ts"
       ],
       "skills": [
@@ -407,7 +425,8 @@
       "dependencies": [],
       "implementation": "modules/navigation/nav/implementation.ts",
       "guide": "modules/navigation/nav/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/nav.test.ts",
         "packages/kit/tests/rooms.test.ts"
       ],
@@ -434,8 +453,9 @@
       "implementation": "modules/core/pool/implementation.ts",
       "guide": "modules/core/pool/SKILL.md",
       "tests": [
-        "library/gamedna/modules/core/pool/implementation.test.ts"
+        "modules/core/pool/implementation.test.ts"
       ],
+      "integrationTests": [],
       "skills": [
         "game-architecture",
         "performance-budgets",
@@ -460,7 +480,9 @@
       "implementation": "modules/math/random/implementation.ts",
       "guide": "modules/math/random/SKILL.md",
       "tests": [
-        "library/gamedna/modules/math/random/implementation.test.ts",
+        "modules/math/random/implementation.test.ts"
+      ],
+      "integrationTests": [
         "packages/kit/tests/budget.test.ts",
         "packages/kit/tests/kit.test.ts",
         "packages/kit/tests/nav.test.ts",
@@ -504,7 +526,8 @@
       ],
       "implementation": "modules/world/rooms/implementation.ts",
       "guide": "modules/world/rooms/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/rooms.test.ts"
       ],
       "skills": [
@@ -529,7 +552,8 @@
       "dependencies": [],
       "implementation": "modules/persistence/save/implementation.ts",
       "guide": "modules/persistence/save/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/save.test.ts"
       ],
       "skills": [
@@ -556,7 +580,8 @@
       ],
       "implementation": "modules/rendering/stage/implementation.ts",
       "guide": "modules/rendering/stage/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/stage.test.ts"
       ],
       "skills": [
@@ -582,7 +607,8 @@
       ],
       "implementation": "modules/ai/steering/implementation.ts",
       "guide": "modules/ai/steering/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/steering.test.ts"
       ],
       "skills": [
@@ -607,7 +633,8 @@
       ],
       "implementation": "modules/vehicle/vehicle/implementation.ts",
       "guide": "modules/vehicle/vehicle/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/kit.test.ts"
       ],
       "skills": [
@@ -631,7 +658,8 @@
       ],
       "implementation": "modules/world/world/implementation.ts",
       "guide": "modules/world/world/SKILL.md",
-      "tests": [
+      "tests": [],
+      "integrationTests": [
         "packages/kit/tests/kit.test.ts"
       ],
       "skills": [

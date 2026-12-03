@@ -214,8 +214,6 @@ export function validateLibrary(root = ROOT) {
 
   // 9. Host neutrality for every library text file.
   for (const file of walk(lib).filter((f) => /\.(md|json|mjs|ts)$/.test(f))) {
-    if (file.endsWith('registry' + path.sep + 'index.json')) continue;
-    if (file.includes(`${path.sep}registry${path.sep}`)) continue;
     for (const h of hostTokenHits(readFileSync(file, 'utf8'))) add(file, 'host', h);
   }
 
@@ -246,8 +244,10 @@ export function validateLibrary(root = ROOT) {
     if (!MODULE_RUNTIMES.includes(meta.runtime)) add(mfile, 'module', `runtime "${meta.runtime}" is not one of ${MODULE_RUNTIMES.join(', ')}`);
     if (!Array.isArray(meta.exports) || meta.exports.length === 0) add(mfile, 'module', 'exports must list at least one kit export');
     if (meta.license !== 'MIT') add(mfile, 'module', 'license must be MIT');
-    for (const t of meta.verification?.tests ?? []) if (!existsSync(path.join(root, t))) add(mfile, 'module', `test "${t}" does not exist`);
-    if (meta.verification?.status === 'unit-tested' && (meta.verification.tests ?? []).length === 0) add(mfile, 'module', 'unit-tested needs at least one test file');
+    for (const t of meta.verification?.tests ?? []) if (!existsSync(path.join(dir, t))) add(mfile, 'module', `test "${t}" does not exist in the module folder`);
+    for (const t of meta.verification?.integrationTests ?? []) if (!existsSync(path.join(root, t))) add(mfile, 'module', `integration test "${t}" does not exist`);
+    if (meta.exports?.length !== 1) add(mfile, 'module', 'a module must declare exactly one export, which names its facade');
+    if (meta.verification?.status === 'unit-tested' && (meta.verification.tests ?? []).length + (meta.verification.integrationTests ?? []).length === 0) add(mfile, 'module', 'unit-tested needs at least one test file');
     if (meta.engines?.includes('three@0.170.0') === false && meta.runtime === 'three.js') add(mfile, 'module', 'a three.js module must declare three@0.170.0');
     const guide = path.join(dir, 'SKILL.md');
     if (existsSync(guide)) {

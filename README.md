@@ -86,7 +86,7 @@ flowchart TD
   class B,C,D,E,F,G gd
 ```
 
-Activation tests use the root skill's description. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". A word such as camera or physics in another kind of request does not activate GameDNA.
+The root skill's description states the intended triggers. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". No activation test runs yet, so these triggers are not verified in any host.
 
 ## Progressive loading
 
@@ -122,7 +122,7 @@ Twelve roles exist: Director, Producer and ten specialists. Each specialist has 
 
 ## Reusable TypeScript code
 
-The 24 reference modules in `library/gamedna/modules/` cover math, core loop and events, AI, navigation, collision, vehicles, characters, cameras, feedback, input, inventory, saves, world generation and rendering. Each module folder has a guide, metadata, the implementation and, for most, a test. The `@gamedna/kit/<name>` package paths stay the same. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
+The 24 reference modules in `library/gamedna/modules/` cover math, core loop and events, AI, navigation, collision, vehicles, characters, cameras, feedback, input, inventory, saves, world generation and rendering. Each module folder has a guide, metadata and the implementation. Eleven of the 24 modules also have a colocated test. The `@gamedna/kit/<name>` package paths stay the same. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
 
 ## Cross-language adaptation
 
@@ -171,7 +171,7 @@ GameDNA is designed to activate for requests like these, read the contract, run 
 
 Verified in this repository:
 
-- 438 unit and integration tests pass, including the installer in temporary folders for every host layout.
+- 440 unit and integration tests pass, including the installer in temporary folders for every host layout.
 - Typecheck passes.
 - Skill, role, engine, registry and link validators pass. The registry and the distributions match a fresh build.
 - The 495-case skill-selection dataset passes its check.
@@ -186,7 +186,7 @@ Not verified, and not run:
 
 ## Limitations
 
-- Three modules (`vehicle`, `character` and `input`) still mix pure logic with three.js or browser code. The split is planned.
+- Three modules still mix pure logic with engine or browser code in one file: `character` (gait logic with a three.js rig), `input` (pure resolvers with browser listeners) and `loop` (a pure clock with browser hooks). Splitting them is planned.
 - The first-person, chase, top-down and camera-shake camera presets, an audio module and a combat module do not exist yet.
 - The 2.0 skill-selection results measured the 2.0 layout. Recall and combined selection were below their targets in 2.0 (see `PENDING.md`).
 - Engine profiles for Unity, Godot and Unreal Engine are guidance only.

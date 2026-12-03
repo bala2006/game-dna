@@ -2,11 +2,13 @@
 // they belong to. The core never knows a host's format; it only places, tracks and removes files.
 //
 // Safety rules:
-// - A file that exists and that GameDNA did not install is never overwritten or removed (a conflict).
+// - A file that exists and that GameDNA did not install is never overwritten, removed or adopted.
+//   An identical unowned file is left alone and is not recorded as owned.
 // - A file GameDNA installed and the user edited is kept unless force is set.
 // - Every owned file is recorded with its SHA-256 in .gamedna/install-<host>.json under the base.
-// - Paths are relative and must stay inside the base. Absolute paths and ".." segments are refused.
-// - Nothing is written through a symbolic link, at any depth.
+// - Paths are relative and must stay inside the base. Absolute paths and ".." segments are refused,
+//   both in the planned files and in keys read from a manifest.
+// - Nothing is read or written through a symbolic link, at any depth, including the manifest.
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -35,19 +37,26 @@ export function assertNoSymlink(base, rel) {
   for (const part of rel.split('/')) {
     cur = path.join(cur, part);
     if (existsSync(cur) && lstatSync(cur).isSymbolicLink()) {
-      throw new Error(`refusing to write through a symbolic link: ${path.relative(base, cur).split(path.sep).join('/')}`);
+      throw new Error(`refusing to use a symbolic link: ${path.relative(base, cur).split(path.sep).join('/')}`);
     }
   }
 }
 
 function readManifest(base, host, legacyRel) {
-  const candidates = [path.join(base, manifestRel(host)), legacyRel ? path.join(base, legacyRel) : null].filter(Boolean);
-  for (const file of candidates) {
+  const candidates = [manifestRel(host), legacyRel].filter(Boolean);
+  for (const rel of candidates) {
+    const file = path.join(base, rel);
+    assertNoSymlink(base, rel);
     if (!existsSync(file)) continue;
     const j = JSON.parse(readFileSync(file, 'utf8'));
-    return { file, files: { ...(j.files ?? {}) }, gamedna: j.gamedna ?? null };
+    const files = {};
+    for (const [key, hash] of Object.entries(j.files ?? {})) {
+      // A manifest is data, not authority: every key must be a safe relative path before it is used.
+      files[safeRelative(key)] = hash;
+    }
+    return { file, rel, files, gamedna: j.gamedna ?? null };
   }
-  return { file: path.join(base, manifestRel(host)), files: {}, gamedna: null };
+  return { file: path.join(base, manifestRel(host)), rel: manifestRel(host), files: {}, gamedna: null };
 }
 
 function pruneEmptyDirs(base, rel) {
@@ -62,15 +71,18 @@ function pruneEmptyDirs(base, rel) {
 function retireLegacy(base, legacyRel, dryRun) {
   if (dryRun || !legacyRel) return;
   const file = path.join(base, legacyRel);
+  assertNoSymlink(base, legacyRel);
   if (existsSync(file)) rmSync(file);
 }
 
 function writeManifest(base, host, files, gamednaVersion, dryRun) {
-  const file = path.join(base, manifestRel(host));
+  const rel = manifestRel(host);
+  const file = path.join(base, rel);
   if (dryRun) return;
+  assertNoSymlink(base, rel);
   if (Object.keys(files).length === 0) {
     if (existsSync(file)) rmSync(file);
-    pruneEmptyDirs(base, manifestRel(host));
+    pruneEmptyDirs(base, rel);
     return;
   }
   mkdirSync(path.dirname(file), { recursive: true });
@@ -81,65 +93,66 @@ function writeManifest(base, host, files, gamednaVersion, dryRun) {
 /**
  * Installs or updates the planned files. `planned` is [{ from, to }]: `from` is an absolute source
  * file and `to` a relative destination under `base`. Files GameDNA owned but no longer plans are
- * removed when unchanged and kept when edited.
+ * removed when unchanged and kept when edited. The manifest is written even when a step fails, so
+ * every file that did get written is still recorded.
  */
 export function installPlanned({ base, host, planned, gamednaVersion, legacyRel = null, dryRun = false, force = false }) {
   const manifest = readManifest(base, host, legacyRel);
   const report = { created: [], updated: [], unchanged: [], keptUserEdits: [], conflicts: [], removed: [], obsoleteKept: [] };
   const next = { ...manifest.files };
   const wanted = new Set();
-
-  for (const { from, to: rawTo } of planned) {
-    const to = safeRelative(rawTo);
-    wanted.add(to);
-    assertNoSymlink(base, to);
-    const data = readFileSync(from);
-    const hash = sha(data);
-    const dest = path.join(base, to);
-    const recorded = manifest.files[to];
-    if (existsSync(dest)) {
-      const current = sha(readFileSync(dest));
-      if (current === hash) {
-        report.unchanged.push(to);
-        next[to] = hash;
-        continue;
+  try {
+    for (const { from, to: rawTo } of planned) {
+      const to = safeRelative(rawTo);
+      wanted.add(to);
+      assertNoSymlink(base, to);
+      const data = readFileSync(from);
+      const hash = sha(data);
+      const dest = path.join(base, to);
+      const recorded = manifest.files[to];
+      if (existsSync(dest)) {
+        const current = sha(readFileSync(dest));
+        if (current === hash) {
+          report.unchanged.push(to);
+          if (recorded) next[to] = hash; // owned and current; an identical unowned file stays unowned
+          continue;
+        }
+        if (!recorded) {
+          report.conflicts.push(to);
+          delete next[to];
+          continue;
+        }
+        if (current !== recorded && !force) {
+          report.keptUserEdits.push(to);
+          continue;
+        }
+        report.updated.push(to);
+      } else {
+        report.created.push(to);
       }
-      if (!recorded) {
-        report.conflicts.push(to);
-        delete next[to];
-        continue;
+      next[to] = hash;
+      if (!dryRun) {
+        mkdirSync(path.dirname(dest), { recursive: true });
+        writeFileSync(dest, data);
       }
-      if (current !== recorded && !force) {
-        report.keptUserEdits.push(to);
-        continue;
-      }
-      report.updated.push(to);
-    } else {
-      report.created.push(to);
     }
-    next[to] = hash;
-    if (!dryRun) {
-      mkdirSync(path.dirname(dest), { recursive: true });
-      writeFileSync(dest, data);
+    for (const rel of Object.keys(manifest.files)) {
+      if (wanted.has(rel)) continue;
+      const dest = path.join(base, rel);
+      if (!existsSync(dest)) { delete next[rel]; continue; }
+      assertNoSymlink(base, rel);
+      if (sha(readFileSync(dest)) === manifest.files[rel] || force) {
+        report.removed.push(rel);
+        delete next[rel];
+        if (!dryRun) { rmSync(dest); pruneEmptyDirs(base, rel); }
+      } else {
+        report.obsoleteKept.push(rel);
+      }
     }
+  } finally {
+    writeManifest(base, host, next, gamednaVersion, dryRun);
+    retireLegacy(base, legacyRel, dryRun);
   }
-
-  for (const rel of Object.keys(manifest.files)) {
-    if (wanted.has(rel)) continue;
-    const dest = path.join(base, rel);
-    if (!existsSync(dest)) { delete next[rel]; continue; }
-    assertNoSymlink(base, rel);
-    if (sha(readFileSync(dest)) === manifest.files[rel] || force) {
-      report.removed.push(rel);
-      delete next[rel];
-      if (!dryRun) { rmSync(dest); pruneEmptyDirs(base, rel); }
-    } else {
-      report.obsoleteKept.push(rel);
-    }
-  }
-
-  writeManifest(base, host, next, gamednaVersion, dryRun);
-  retireLegacy(base, legacyRel, dryRun);
   return report;
 }
 
@@ -149,7 +162,7 @@ export function uninstallOwned({ base, host, legacyRel = null, dryRun = false, f
   const report = { removed: [], keptUserEdits: [], missing: [] };
   const remaining = {};
   for (const [rel, hash] of Object.entries(manifest.files)) {
-    const dest = path.join(base, safeRelative(rel));
+    const dest = path.join(base, rel);
     if (!existsSync(dest)) { report.missing.push(rel); continue; }
     assertNoSymlink(base, rel);
     if (!force && sha(readFileSync(dest)) !== hash) { report.keptUserEdits.push(rel); remaining[rel] = hash; continue; }
@@ -173,7 +186,7 @@ export function statusOf({ base, host, legacyRel = null }) {
   }
   return {
     installed: entries.length > 0,
-    manifest: existsSync(manifest.file) ? path.relative(base, manifest.file).split(path.sep).join('/') : null,
+    manifest: existsSync(manifest.file) ? manifest.rel : null,
     gamedna: manifest.gamedna,
     files: entries.length,
     modified,

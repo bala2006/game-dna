@@ -1,13 +1,18 @@
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 // @ts-expect-error plain ESM script without type declarations
 import { main, planFor, resolveTarget } from '../scripts/install.mjs';
 // @ts-expect-error plain ESM module without type declarations
-import { safeRelative, installPlanned, uninstallOwned, statusOf } from '../integrations/common/installer.mjs';
+import { safeRelative, installPlanned, uninstallOwned, statusOf, listFiles } from '../integrations/common/installer.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..');
+// Symbolic links need a privilege on some Windows setups. Tests that need one are skipped visibly, never passed silently.
+const canLink = (() => {
+  const probeDir = mkdtempSync(path.join(os.tmpdir(), 'gamedna-link-'));
+  try { symlinkSync(probeDir, path.join(probeDir, 'l'), 'dir'); return true; } catch { return false; } finally { rmSync(probeDir, { recursive: true, force: true }); }
+})();
 const tmp = mkdtempSync(path.join(os.tmpdir(), 'gamedna-install-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
@@ -36,14 +41,10 @@ describe('path safety', () => {
     expect(safeRelative('.kiro\\skills\\gamedna\\SKILL.md')).toBe('.kiro/skills/gamedna/SKILL.md');
   });
 
-  it('refuses to write through a symbolic link', () => {
+  it.skipIf(!canLink)('refuses to write through a symbolic link', () => {
     const base = fresh('symlink');
     const outside = fresh('outside');
-    try {
-      symlinkSync(outside, path.join(base, '.kiro'), 'dir');
-    } catch {
-      return; // symbolic links need a privilege on some Windows setups; the core check still runs on POSIX.
-    }
+    symlinkSync(outside, path.join(base, '.kiro'), 'dir');
     expect(() => installPlanned({ base, host: 'kiro', planned: [{ from: path.join(repo, 'package.json'), to: '.kiro/x.json' }], gamednaVersion: 'test' })).toThrow(/symbolic link/);
     expect(existsSync(path.join(outside, 'x.json'))).toBe(false);
     expect(lstatSync(path.join(base, '.kiro')).isSymbolicLink()).toBe(true);
@@ -212,5 +213,85 @@ describe('uninstall core', () => {
     const r = uninstallOwned({ base, host: 'generic' });
     expect(r.removed).toEqual(['a/b.json']);
     expect(existsSync(path.join(base, '.gamedna/install-generic.json'))).toBe(false);
+  });
+});
+
+describe('manifest and symlink safety', () => {
+  it('refuses a manifest key that points outside the project, and deletes nothing', () => {
+    const root = fresh('traversal');
+    const project = path.join(root, 'project');
+    const victim = path.join(root, 'victim.txt');
+    mkdirSync(project, { recursive: true });
+    writeFileSync(victim, 'keep me\n');
+    run(['--host', 'kiro', '--project', project]);
+    mkdirSync(path.join(project, '.gamedna'), { recursive: true });
+    const manifest = JSON.parse(readFileSync(path.join(project, '.gamedna/install-kiro.json'), 'utf8'));
+    manifest.files['../victim.txt'] = 'deadbeef';
+    writeFileSync(path.join(project, '.gamedna/install-kiro.json'), JSON.stringify(manifest));
+    const r = run(['--host', 'kiro', '--project', project, '--update', '--force']);
+    expect(r.code).toBe(2);
+    expect(r.err).toMatch(/unsafe install path refused/);
+    expect(readFileSync(victim, 'utf8')).toBe('keep me\n');
+  });
+
+  it.skipIf(!canLink)('refuses a manifest folder that is a symbolic link', () => {
+    const project = fresh('linked-manifest');
+    const outside = fresh('linked-outside');
+    symlinkSync(outside, path.join(project, '.gamedna'), 'dir');
+    const r = run(['--host', 'kiro', '--project', project]);
+    expect(r.code).toBe(2);
+    expect(existsSync(path.join(outside, 'install-kiro.json'))).toBe(false);
+  });
+
+  it('does not adopt an identical file it did not install, so uninstall keeps it', () => {
+    const project = fresh('adopt');
+    const planned = path.join(repo, 'distributions', 'agent-skill', 'gamedna', 'SKILL.md');
+    mkdirSync(path.join(project, '.kiro/skills/gamedna'), { recursive: true });
+    writeFileSync(path.join(project, '.kiro/skills/gamedna/SKILL.md'), readFileSync(planned));
+    const first = run(['--host', 'kiro', '--project', project, '--json']);
+    expect(JSON.parse(first.out)[0].unchanged).toContain('.kiro/skills/gamedna/SKILL.md');
+    run(['--host', 'kiro', '--project', project, '--uninstall']);
+    expect(existsSync(path.join(project, '.kiro/skills/gamedna/SKILL.md'))).toBe(true);
+  });
+
+  it('writes its manifest even when a step fails, so written files stay recorded', () => {
+    const project = fresh('partial');
+    const planned = [
+      { from: path.join(repo, 'package.json'), to: 'ok/one.json' },
+      { from: path.join(repo, 'does-not-exist.txt'), to: 'ok/two.json' },
+    ];
+    expect(() => installPlanned({ base: project, host: 'generic', planned, gamednaVersion: 'x' })).toThrow();
+    expect(existsSync(path.join(project, 'ok/one.json'))).toBe(true);
+    expect(statusOf({ base: project, host: 'generic' }).files).toBe(1);
+  });
+});
+
+describe('installed content', () => {
+  it('installs a skill folder that matches the distribution byte for byte', () => {
+    const project = fresh('same-bytes');
+    run(['--host', 'kiro', '--project', project]);
+    const dist = path.join(repo, 'distributions', 'agent-skill', 'gamedna');
+    for (const rel of listFiles(dist)) {
+      expect(readFileSync(path.join(project, '.kiro/skills/gamedna', rel)).equals(readFileSync(path.join(dist, rel))), rel).toBe(true);
+    }
+  });
+
+  it('gives every Kiro agent a resource that exists in the installed project', () => {
+    const project = fresh('resources');
+    run(['--host', 'kiro', '--project', project]);
+    const dir = path.join(project, '.kiro/agents');
+    for (const f of readdirSync(dir)) {
+      const agent = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
+      for (const uri of agent.resources as string[]) {
+        const target = uri.replace(/^skill:\/\//, '');
+        expect(existsSync(path.join(project, target)), `${f} -> ${uri}`).toBe(true);
+      }
+    }
+  });
+
+  it('refuses to install into the GameDNA source repository', () => {
+    const r = run(['--host', 'kiro', '--project', repo]);
+    expect(r.code).toBe(2);
+    expect(r.err).toMatch(/source repository/);
   });
 });
