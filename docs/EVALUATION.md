@@ -95,7 +95,7 @@ No live-host 3.0 result is reported until a run records the host, version, model
 What has been run, with the file that holds each result:
 
 - Activation dataset: 33 cases checked by `evaluations/activation/check-dataset.mjs` (19 expect activation, 14 expect no activation). No host has been run, so there are no activation results.
-- Context size: `evaluations/context-efficiency/results/estimate-2026-12-03.json` records estimates of knowledge text per arm, from characters divided by four. These are not host token counts. See `docs/CONTEXT-EFFICIENCY.md`.
+- Context size: `evaluations/context-efficiency/results/estimate-2026-12-03.json` records a historical pre-fix estimate with incorrect skill selections in three tasks. The corrected estimator must be rerun; these are not host token counts. See `docs/CONTEXT-EFFICIENCY.md`.
 - Portability: `evaluations/portability/results/python-fixtures.json` records 108 passed, 0 failed and 9 skipped in Python 3.11. `evaluations/portability/results/csharp-fixtures.json` records 24 passed, 0 failed in five C# modules. These are language tests, not native-engine tests.
 - Skill selection: the 2.0 dataset still checks with 495 cases under the 3.0 aliases. No new selection run was made.
 

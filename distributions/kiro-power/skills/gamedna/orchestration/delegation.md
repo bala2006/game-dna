@@ -90,3 +90,7 @@ Ask the Quality Engineer to review when a change touches game rules, collision, 
 ## Host without subagents
 
 Run the roles one after another. Load only each role's skills and close one role's context before opening the next. Report that the roles shared one context, so the review is not isolated.
+
+## Host with generic subagents only
+
+When named role agents are unavailable, delegate through the host's generic native subagent mechanism. Include the resolved library root, role definition path and bounded packet; instruct the subagent to read only that role and the relevant guides. Do not invent a tool or claim isolation if the host has none.
