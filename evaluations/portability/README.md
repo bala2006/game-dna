@@ -5,7 +5,7 @@ Checks that equivalent behavior holds across languages and engines. Status by ta
 | Target | Status | What ran |
 | --- | --- | --- |
 | TypeScript (reference) | run in `npm test` | every module fixture, through `tests/fixtures.test.ts` |
-| Python | run by `npm run check:portability` | 70 cases passed, 0 failed, 47 skipped (see below) |
+| Python | run by `npm run check:portability` | 103 cases passed, 0 failed, 14 skipped (see below) |
 | C#, GDScript, C++ | not ported | nothing |
 | Unity, Godot, Unreal Engine | not run | no engine builds in this repository's sandbox |
 
@@ -21,18 +21,16 @@ Third-person camera, fixed-step simulation, character controller, vehicle moveme
 
 ## Python coverage
 
-The Python ports live in `python/gamedna_ports.py` (health, voices, shots) and `python/gamedna_kit.py`. They cover these modules:
+The Python ports are split by area: `python/gamedna_ports.py` (health, voices, shots), `gamedna_kit.py` (random, contracts, events, pool, steering, input helpers, handling, controller, camera poses), `gamedna_systems.py` (loop, budget sampler, state machine, behavior-tree core, save), `gamedna_feel.py` (budget helper, collision tests, feedback easings, hit stop, flashes, tweens), `gamedna_nav.py` (grid, A* with the reference's heap and tie-breaking, line of sight) and `gamedna_more.py` (value noise, shake, humanoid layout).
 
-- `math/random` (`createRng`, `deriveSeed`, and the shaping helpers). The seeded sequences match the TypeScript recordings within the fixture tolerance (1e-12).
-- `core/contracts`, `core/events`, `core/pool`, `ai/steering`, `input/input` (pure helpers), `vehicle/handling`, `character/controller` (platformer steps without a tile grid), and the four camera pose layers.
+Modules with Python coverage: `math/random`, `core/contracts`, `core/events`, `core/pool`, `core/loop`, `core/budget`, `ai/steering`, `ai/fsm`, `ai/behavior`, `navigation/nav`, `persistence/save`, `physics/collision`, `feedback/feedback`, `camera/shake`, `camera/shots`, `camera/first-person`, `camera/chase`, `camera/top-down`, `camera/orbit`, `input/input` (pure helpers), `vehicle/handling`, `character/controller` (platformer steps without a tile grid), `animation/character` (humanoid layout), `combat/health`, `audio/voices`.
 
-Skipped cases fall into these groups:
+The 14 skipped cases:
 
-- three.js and DOM objects (`camera/camera`, `vehicle/vehicle`, `rendering/stage`, `core/dispose`, `camera/shake` which needs the seeded noise, and `world/world`). These need a three.js port.
-- Modules with no Python port yet: `ai/behavior`, `ai/fsm`, `navigation/nav`, `persistence/save`, `world/rooms`, `core/budget`, `core/loop`, `inventory/inventory`, `feedback/feedback`, `physics/collision`, `animation/character`.
-- Cases that need a fixture helper the Python runner does not resolve (for example a grid, storage or behavior tree argument).
+- three.js objects: `camera/camera` (rig), `rendering/stage` (color), `core/dispose`, and `vehicle/vehicle` (car geometry). A Python port needs a three.js-equivalent scene, which this runner does not have.
+- Modules with no Python port yet: `world/rooms` (dungeon generation), `world/world` (path index and frames), and `inventory/inventory`.
 
-Run `python3 evaluations/portability/python/run_fixtures.py`. It writes `results/python-fixtures.json`, which lists every skip with its reason.
+A skipped case is never counted as a pass. Run `python3 evaluations/portability/python/run_fixtures.py`. It writes `results/python-fixtures.json`, which lists every skip with its reason.
 
 ## Engines
 

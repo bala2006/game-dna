@@ -23,6 +23,10 @@ sys.path.insert(0, str(HERE))
 
 import gamedna_ports as g  # noqa: E402
 import gamedna_kit as k  # noqa: E402
+import gamedna_systems as sy  # noqa: E402
+import gamedna_feel as fe  # noqa: E402
+import gamedna_nav as nv  # noqa: E402
+import gamedna_more as mo  # noqa: E402
 
 MODULES = REPO / "library" / "gamedna" / "modules"
 
@@ -32,12 +36,27 @@ class Unsupported(Exception):
 
 
 # Ports by module id. The two files keep their own tables; the kit table wins on any shared name.
-PORTS = {
-    "kit/health": {"resolveDamage": g.resolve_damage},
-    "kit/shots": {"clampPitch": g.clamp_pitch, "shotPose": g.shot_pose, "approach": g.approach,
-                  "pullInForOcclusion": g.pull_in_for_occlusion},
-    **k.PORTS,
-}
+def merge_tables(*tables: dict) -> dict:
+    """Combines port tables module by module, so two files can each add functions to one module."""
+    out: dict = {}
+    for table in tables:
+        for module, fns in table.items():
+            out.setdefault(module, {}).update(fns)
+    return out
+
+
+PORTS = merge_tables(
+    {
+        "kit/health": {"resolveDamage": g.resolve_damage},
+        "kit/shots": {"clampPitch": g.clamp_pitch, "shotPose": g.shot_pose, "approach": g.approach,
+                      "pullInForOcclusion": g.pull_in_for_occlusion},
+    },
+    k.PORTS,
+    sy.PORTS_SYSTEMS,
+    fe.PORTS_FEEL,
+    nv.PORTS_NAV,
+    mo.PORTS_MORE,
+)
 
 # Named functions the fixtures reference through { "$fn": name }.
 FNS = {
@@ -53,7 +72,7 @@ FNS = {
 }
 
 # Value forms that need an object this port does not have. Seeing one makes the case unsupported.
-UNSUPPORTED_FORMS = ("$memoryStorage", "$camera", "$mesh", "$object", "$view", "$grid", "$node")
+UNSUPPORTED_FORMS = ("$camera", "$mesh", "$object", "$view")
 
 
 def module_for(fixture_module: str, case_module):
@@ -69,6 +88,31 @@ class Ctx:
     def __init__(self):
         self.self = None
         self.vars = {}
+        self.nodes = {}
+
+
+def build_node(v: dict, ctx: Ctx):
+    """Behavior tree nodes. A node built from the same spec within a case is reused, so repeat memory persists."""
+    key = json.dumps(v, sort_keys=True)
+    if key in ctx.nodes:
+        return ctx.nodes[key]
+    kind = v["$node"]
+    if kind == "action":
+        node = sy.action(resolve(v["act"], ctx))
+    else:
+        kids = [resolve(c, ctx) for c in v.get("children", [])]
+        if kind == "sequence":
+            node = sy.sequence(*kids)
+        elif kind == "selector":
+            node = sy.selector(*kids)
+        elif kind == "inverter":
+            node = sy.inverter(kids[0])
+        elif kind == "repeat":
+            node = sy.repeat(v["times"], kids[0])
+        else:
+            raise Unsupported(f"$node {kind}")
+    ctx.nodes[key] = node
+    return node
 
 
 def resolve(v, ctx: Ctx):
@@ -82,6 +126,17 @@ def resolve(v, ctx: Ctx):
         if v["$fn"] not in FNS:
             raise Unsupported(f"$fn {v['$fn']}")
         return FNS[v["$fn"]]
+    if "$grid" in v:
+        spec = v["$grid"]
+        grid = nv.create_grid(spec["width"], spec["height"])
+        for x, y in spec.get("walls", []):
+            nv.set_cost(grid, x, y, 0)
+        return grid
+    if "$memoryStorage" in v:
+        value = v["$memoryStorage"]
+        return sy.MemoryStorage(value if isinstance(value, dict) else None)
+    if "$node" in v:
+        return build_node(v, ctx)
     if "$self" in v:
         if ctx.self is None:
             raise Unsupported("$self outside a constructed case")

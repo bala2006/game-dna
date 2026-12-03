@@ -2,44 +2,18 @@
   "runtime": "python 3.11.15",
   "modules": {
     "kit/behavior": {
-      "passed": 0,
+      "passed": 5,
       "failed": 0,
-      "skipped": 5,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "sequence-stops-at-first-failure",
-          "reason": "kit/behavior.createBtRun is not ported"
-        },
-        {
-          "id": "selector-stops-at-first-success",
-          "reason": "kit/behavior.createBtRun is not ported"
-        },
-        {
-          "id": "running-child-keeps-sequence-running",
-          "reason": "kit/behavior.createBtRun is not ported"
-        },
-        {
-          "id": "inverter-flips-success-and-failure",
-          "reason": "kit/behavior.createBtRun is not ported"
-        },
-        {
-          "id": "repeat-needs-three-successes",
-          "reason": "kit/behavior.createBtRun is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/fsm": {
-      "passed": 0,
+      "passed": 1,
       "failed": 0,
-      "skipped": 1,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "table-driven-transitions",
-          "reason": "kit/fsm.createStateMachine is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/steering": {
       "passed": 7,
@@ -49,20 +23,11 @@
       "skips": []
     },
     "kit/character": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "default-height-is-1.75m",
-          "reason": "kit/character.humanoidLayout is not ported"
-        },
-        {
-          "id": "custom-height-scales-the-body",
-          "reason": "kit/character.humanoidLayout is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/voices": {
       "passed": 4,
@@ -109,28 +74,11 @@
       "skips": []
     },
     "kit/shake": {
-      "passed": 0,
+      "passed": 4,
       "failed": 0,
-      "skipped": 4,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "add-clamps-trauma-to-one",
-          "reason": "kit/shake.createShake is not ported"
-        },
-        {
-          "id": "trauma-decays-at-its-rate",
-          "reason": "kit/shake.createShake is not ported"
-        },
-        {
-          "id": "reduced-motion-gives-no-offset-but-still-decays",
-          "reason": "kit/shake.createShake is not ported"
-        },
-        {
-          "id": "reset-clears-trauma",
-          "reason": "kit/shake.createShake is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/shots": {
       "passed": 11,
@@ -161,20 +109,11 @@
       "skips": []
     },
     "kit/budget": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "nearest-rank-quantiles",
-          "reason": "kit/budget.createFrameSampler is not ported"
-        },
-        {
-          "id": "frame-budget-from-fps",
-          "reason": "kit/budget.frameBudgetMs is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/contracts": {
       "passed": 10,
@@ -207,16 +146,11 @@
       "skips": []
     },
     "kit/loop": {
-      "passed": 0,
+      "passed": 1,
       "failed": 0,
-      "skipped": 1,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "fixed-steps-at-60-hz",
-          "reason": "kit/loop.FixedStepClock is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/pool": {
       "passed": 2,
@@ -226,36 +160,11 @@
       "skips": []
     },
     "kit/feedback": {
-      "passed": 0,
+      "passed": 6,
       "failed": 0,
-      "skipped": 6,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "linear-identity",
-          "reason": "kit/feedback.linear is not ported"
-        },
-        {
-          "id": "quad-out-half",
-          "reason": "kit/feedback.quadOut is not ported"
-        },
-        {
-          "id": "cubic-out-half",
-          "reason": "kit/feedback.cubicOut is not ported"
-        },
-        {
-          "id": "back-out-ends-at-one",
-          "reason": "kit/feedback.backOut is not ported"
-        },
-        {
-          "id": "elastic-out-start",
-          "reason": "kit/feedback.elasticOut is not ported"
-        },
-        {
-          "id": "elastic-out-end",
-          "reason": "kit/feedback.elasticOut is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/input": {
       "passed": 5,
@@ -284,76 +193,25 @@
       "skips": []
     },
     "kit/nav": {
-      "passed": 0,
+      "passed": 4,
       "failed": 0,
-      "skipped": 4,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "shortest-path-goes-around-a-wall",
-          "reason": "kit/nav.findPath is not ported"
-        },
-        {
-          "id": "no-path-when-a-column-is-fully-blocked",
-          "reason": "kit/nav.findPath is not ported"
-        },
-        {
-          "id": "line-of-sight-stops-at-a-wall",
-          "reason": "kit/nav.losClear is not ported"
-        },
-        {
-          "id": "line-of-sight-clear-down-an-open-column",
-          "reason": "kit/nav.losClear is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/save": {
-      "passed": 0,
+      "passed": 5,
       "failed": 0,
-      "skipped": 5,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "save-read-clear-round-trip",
-          "reason": "kit/save.createSaveSystem is not ported"
-        },
-        {
-          "id": "version-1-slot-is-migrated-on-load",
-          "reason": "kit/save.createSaveSystem is not ported"
-        },
-        {
-          "id": "edited-slot-fails-its-checksum",
-          "reason": "kit/save.createSaveSystem is not ported"
-        },
-        {
-          "id": "unrecognized-text-is-malformed",
-          "reason": "kit/save.createSaveSystem is not ported"
-        },
-        {
-          "id": "newer-version-is-refused-not-downgraded",
-          "reason": "kit/save.createSaveSystem is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/collision": {
-      "passed": 0,
+      "passed": 3,
       "failed": 0,
-      "skipped": 3,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "overlapping-boxes",
-          "reason": "kit/collision.aabbOverlap is not ported"
-        },
-        {
-          "id": "touching-boxes-do-not-overlap",
-          "reason": "kit/collision.aabbOverlap is not ported"
-        },
-        {
-          "id": "ray-hits-box-face",
-          "reason": "kit/collision.rayVsAabb is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/stage": {
       "passed": 0,
@@ -432,8 +290,8 @@
     }
   },
   "totals": {
-    "passed": 70,
+    "passed": 103,
     "failed": 0,
-    "skipped": 47
+    "skipped": 14
   }
 }
