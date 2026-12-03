@@ -34,7 +34,8 @@
     "check:activation": "node evaluations/activation/check-dataset.mjs",
     "check:portability": "python3 evaluations/portability/python/run_fixtures.py",
     "measure:context": "node evaluations/context-efficiency/measure.mjs --write",
-    "check:delegation": "node evaluations/delegation/check-dataset.mjs"
+    "check:delegation": "node evaluations/delegation/check-dataset.mjs",
+    "check:quality": "node evaluations/development-quality/check.mjs"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
