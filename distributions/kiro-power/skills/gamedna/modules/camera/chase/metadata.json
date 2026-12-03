@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/chase",
+  "category": "camera",
+  "description": "Chase camera pose: the camera sits behind the target on a circle of the chosen distance, following the heading. A yaw offset looks around without moving the camera.",
+  "version": "1.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/chase"
+  ],
+  "dependencies": [
+    "kit/shots"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [],
+    "integrationTests": [
+      "tests/fixtures.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

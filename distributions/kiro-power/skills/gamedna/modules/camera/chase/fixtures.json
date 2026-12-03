@@ -1,0 +1,52 @@
+{
+  "module": "kit/chase",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "behind-the-target-along-heading",
+      "call": "chasePose",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        0
+      ],
+      "expect": {
+        "position": [
+          0,
+          1.9,
+          -6.2
+        ],
+        "lookAt": [
+          0,
+          1.9,
+          0
+        ]
+      }
+    },
+    {
+      "id": "look-yaw-does-not-move-the-chase-camera",
+      "call": "chasePose",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        {
+          "yaw": 1.2
+        }
+      ],
+      "expect": {
+        "position": [
+          0,
+          1.9,
+          -6.2
+        ]
+      }
+    }
+  ]
+}

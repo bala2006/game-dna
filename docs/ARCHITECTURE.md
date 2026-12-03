@@ -87,7 +87,7 @@ Delegation is adaptive. A one-line change runs without delegation. A single syst
 
 ## <span style="color:#B84D73">🏭 4. Reusable code</span>
 
-The reusable TypeScript code is in `library/gamedna/modules/`. It has 27 modules. Each module folder holds its guide, its metadata, its implementation and, where it has one, its test file. A module may also hold adapter files for the engine or the browser (`character/rig.ts`, `input/device.ts`, `loop/browser.ts`). `packages/kit/src/` contains one generated facade per module, which re-exports the implementation and its adapters, so `@gamedna/kit/<name>` paths keep working.
+The reusable TypeScript code is in `library/gamedna/modules/`. It has 32 modules. Each module folder holds its guide, its metadata, its implementation and, where it has one, its test file. A module may also hold adapter files for the engine or the browser (`character/rig.ts`, `input/device.ts`, `loop/browser.ts`). `packages/kit/src/` contains one generated facade per module, which re-exports the implementation and its adapters, so `@gamedna/kit/<name>` paths keep working.
 
 The registry lists each module with its runtime, its engine, its dependencies, its adapters and its tests. Most modules are pure logic. Six modules build three.js objects. The pure implementation of each module may not import three.js unless its runtime is three.js; the validator enforces this.
 

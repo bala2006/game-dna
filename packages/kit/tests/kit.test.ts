@@ -18,7 +18,7 @@ describe('random', () => {
   it('imports only other modules and three, so a flattened copy can ship it verbatim', () => {
     const modules = path.join(import.meta.dirname, '../../../library/gamedna/modules');
     const files = readdirSync(modules, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
-    expect(files.length).toBe(30); // 27 implementations plus 3 adapter files
+    expect(files.length).toBe(35); // 32 implementations plus 3 adapter files
     for (const rel of files) {
       const file = path.join(modules, rel);
       for (const m of readFileSync(file, 'utf8').matchAll(/(?:from|import)\s*'([^']+)'/g)) {

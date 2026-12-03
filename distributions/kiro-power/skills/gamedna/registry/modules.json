@@ -116,6 +116,29 @@
       ]
     },
     {
+      "id": "kit/chase",
+      "category": "camera",
+      "description": "Chase camera pose: the camera sits behind the target on a circle of the chosen distance, following the heading. A yaw offset looks around without moving the camera.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/shots"
+      ],
+      "implementation": "modules/camera/chase/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/chase/fixtures.json",
+      "guide": "modules/camera/chase/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
+    },
+    {
       "id": "kit/collision",
       "category": "physics",
       "description": "Collision tests, push-outs, casts, a tile-grid mover and a spatial hash.",
@@ -283,7 +306,8 @@
       ],
       "dependencies": [
         "kit/contracts",
-        "kit/random"
+        "kit/random",
+        "kit/shake"
       ],
       "implementation": "modules/feedback/feedback/implementation.ts",
       "adapters": [],
@@ -299,6 +323,29 @@
       "roles": [
         "experience-designer"
       ]
+    },
+    {
+      "id": "kit/first-person",
+      "category": "camera",
+      "description": "First-person camera pose: the eye at a height above the target, looking along the heading and the look pitch.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/shots"
+      ],
+      "implementation": "modules/camera/first-person/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/first-person/fixtures.json",
+      "guide": "modules/camera/first-person/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
     },
     {
       "id": "kit/fsm",
@@ -501,6 +548,29 @@
       ]
     },
     {
+      "id": "kit/orbit",
+      "category": "camera",
+      "description": "Orbit camera pose: the camera circles the target at a set distance, placed by its own yaw and pitch. The target heading does not move it.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/shots"
+      ],
+      "implementation": "modules/camera/orbit/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/orbit/fixtures.json",
+      "guide": "modules/camera/orbit/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
+    },
+    {
       "id": "kit/pool",
       "category": "core",
       "description": "Capped object pool and fixed ring buffer for hot paths, so a busy frame allocates nothing.",
@@ -634,6 +704,29 @@
       ]
     },
     {
+      "id": "kit/shake",
+      "category": "camera",
+      "description": "Trauma screen shake: one value that decays over time, with an offset and roll along seeded noise. Moved out of feedback; feedback re-exports it.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/camera/shake/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/shake/fixtures.json",
+      "guide": "modules/camera/shake/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
+    },
+    {
       "id": "kit/shots",
       "category": "camera",
       "description": "Camera pose math for first-person, third-person, chase, orbit and top-down shots, with frame-rate independent smoothing and occlusion pull-in. Pure: returns positions and targets, not a three.js camera.",
@@ -710,6 +803,29 @@
       "roles": [
         "gameplay-engineer"
       ]
+    },
+    {
+      "id": "kit/top-down",
+      "category": "camera",
+      "description": "Top-down camera pose: the camera sits straight above the target, looking down at it. Heading and pitch do not change the pose.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/shots"
+      ],
+      "implementation": "modules/camera/top-down/implementation.ts",
+      "adapters": [],
+      "fixtures": "modules/camera/top-down/fixtures.json",
+      "guide": "modules/camera/top-down/GUIDE.md",
+      "tests": [],
+      "integrationTests": [
+        "tests/fixtures.test.ts"
+      ],
+      "skills": [],
+      "roles": []
     },
     {
       "id": "kit/vehicle",

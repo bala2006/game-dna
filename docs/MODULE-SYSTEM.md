@@ -36,7 +36,7 @@ The registry (`registry/modules.json`) lists each module with its guide, its imp
 
 ## <span style="color:#B84D73">🗂 3. Module tests</span>
 
-Each module's tests are listed in its `metadata.json`, split into `tests` (in the module folder) and `integrationTests` (repository tests that use several modules). Fourteen modules have a colocated test file. The other tests are integration tests in `packages/kit/tests/`. All 27 modules are `unit-tested` in the registry, and eleven have shared fixture files.
+Each module's tests are listed in its `metadata.json`, split into `tests` (in the module folder) and `integrationTests` (repository tests that use several modules). Fourteen modules have a colocated test file. The other tests are integration tests in `packages/kit/tests/`. All 32 modules are `unit-tested` in the registry. All 32 have shared fixture files, run by `tests/fixtures.test.ts`.
 
 ## <span style="color:#B84D73">🚧 4. Current limits</span>
 

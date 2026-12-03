@@ -92,7 +92,7 @@ describe('registry paths in the distribution', () => {
   it('names repository paths only in evidence and integrationTests', () => {
     const modules = JSON.parse(readFileSync(path.join(skillDist, 'registry/modules.json'), 'utf8')).modules;
     for (const m of modules) {
-      for (const t of m.integrationTests ?? []) expect(t.startsWith('packages/')).toBe(true);
+      for (const t of m.integrationTests ?? []) expect(t.startsWith('packages/') || t.startsWith('tests/')).toBe(true);
     }
   });
 });

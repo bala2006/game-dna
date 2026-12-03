@@ -11,7 +11,7 @@ Reading key:
 | 👥 | Specialist roles and the skills they may load |
 | 🧱 | Engine records and their evidence |
 
-Totals: 22 skills, 27 modules, 12 roles, 6 engines, 12 skill categories.
+Totals: 22 skills, 32 modules, 12 roles, 6 engines, 12 skill categories.
 
 ## <span style="color:#B84D73">📚 Skills</span>
 
@@ -105,12 +105,14 @@ Totals: 22 skills, 27 modules, 12 roles, 6 engines, 12 skill categories.
 | kit/budget | core | portable | portable | unit-tested | - | 1 |
 | kit/camera | camera | three.js | three@0.170.0 | unit-tested | - | 2 |
 | kit/character | animation | three.js | portable, three@0.170.0 | unit-tested | modules/animation/character/rig.ts | 1 |
+| kit/chase | camera | portable | portable | unit-tested | - | 1 |
 | kit/collision | physics | portable | portable | unit-tested | - | 2 |
 | kit/contracts | core | portable | portable | unit-tested | - | 3 |
 | kit/controller | character | portable | portable | unit-tested | - | 1 |
 | kit/dispose | core | three.js | three@0.170.0 | unit-tested | - | 1 |
 | kit/events | core | portable | portable | unit-tested | - | 1 |
 | kit/feedback | feedback | portable | portable | unit-tested | - | 1 |
+| kit/first-person | camera | portable | portable | unit-tested | - | 1 |
 | kit/fsm | ai | portable | portable | unit-tested | - | 1 |
 | kit/handling | vehicle | portable | portable | unit-tested | - | 1 |
 | kit/health | combat | portable | portable | unit-tested | - | 1 |
@@ -118,13 +120,16 @@ Totals: 22 skills, 27 modules, 12 roles, 6 engines, 12 skill categories.
 | kit/inventory | inventory | portable | portable | unit-tested | - | 1 |
 | kit/loop | core | portable | portable | unit-tested | modules/core/loop/browser.ts | 2 |
 | kit/nav | navigation | portable | portable | unit-tested | - | 2 |
+| kit/orbit | camera | portable | portable | unit-tested | - | 1 |
 | kit/pool | core | portable | portable | unit-tested | - | 1 |
 | kit/random | math | portable | portable | unit-tested | - | 7 |
 | kit/rooms | world | portable | portable | unit-tested | - | 1 |
 | kit/save | persistence | portable | portable | unit-tested | - | 1 |
+| kit/shake | camera | portable | portable | unit-tested | - | 1 |
 | kit/shots | camera | portable | portable | unit-tested | - | 1 |
 | kit/stage | rendering | three.js | three@0.170.0 | unit-tested | - | 1 |
 | kit/steering | ai | portable | portable | unit-tested | - | 1 |
+| kit/top-down | camera | portable | portable | unit-tested | - | 1 |
 | kit/vehicle | vehicle | three.js | three@0.170.0 | unit-tested | - | 1 |
 | kit/voices | audio | portable | portable | unit-tested | - | 1 |
 | kit/world | world | three.js | three@0.170.0 | unit-tested | - | 1 |

@@ -12,7 +12,8 @@
   ],
   "dependencies": [
     "kit/contracts",
-    "kit/random"
+    "kit/random",
+    "kit/shake"
   ],
   "engines": [
     "portable"

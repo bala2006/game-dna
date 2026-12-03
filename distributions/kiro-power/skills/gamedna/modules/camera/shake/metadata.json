@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/shake",
+  "category": "camera",
+  "description": "Trauma screen shake: one value that decays over time, with an offset and roll along seeded noise. Moved out of feedback; feedback re-exports it.",
+  "version": "1.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/shake"
+  ],
+  "dependencies": [
+    "kit/random"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [],
+    "integrationTests": [
+      "tests/fixtures.test.ts"
+    ]
+  },
+  "fixtures": "fixtures.json",
+  "license": "MIT"
+}

@@ -33,7 +33,12 @@
     "./dispose": "./src/dispose.ts",
     "./health": "./src/health.ts",
     "./voices": "./src/voices.ts",
-    "./shots": "./src/shots.ts"
+    "./shots": "./src/shots.ts",
+    "./shake": "./src/shake.ts",
+    "./first-person": "./src/first-person.ts",
+    "./chase": "./src/chase.ts",
+    "./top-down": "./src/top-down.ts",
+    "./orbit": "./src/orbit.ts"
   },
   "peerDependencies": {
     "three": "0.170.0"

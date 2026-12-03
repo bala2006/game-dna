@@ -1,10 +1,22 @@
 {
   "runtime": "python 3.11.15",
   "modules": {
+    "kit/behavior": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 5,
+      "failures": []
+    },
     "kit/fsm": {
       "passed": 0,
       "failed": 0,
       "skipped": 1,
+      "failures": []
+    },
+    "kit/steering": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 7,
       "failures": []
     },
     "kit/character": {
@@ -19,10 +31,52 @@
       "skipped": 0,
       "failures": []
     },
+    "kit/camera": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/chase": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/first-person": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/orbit": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/shake": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 4,
+      "failures": []
+    },
     "kit/shots": {
       "passed": 11,
       "failed": 0,
       "skipped": 0,
+      "failures": []
+    },
+    "kit/top-down": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/controller": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 4,
       "failures": []
     },
     "kit/health": {
@@ -37,16 +91,46 @@
       "skipped": 2,
       "failures": []
     },
+    "kit/contracts": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 10,
+      "failures": []
+    },
+    "kit/dispose": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/events": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3,
+      "failures": []
+    },
     "kit/loop": {
       "passed": 0,
       "failed": 0,
       "skipped": 1,
       "failures": []
     },
+    "kit/pool": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
     "kit/feedback": {
       "passed": 0,
       "failed": 0,
       "skipped": 6,
+      "failures": []
+    },
+    "kit/input": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 5,
       "failures": []
     },
     "kit/inventory": {
@@ -61,16 +145,58 @@
       "skipped": 7,
       "failures": []
     },
+    "kit/nav": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 4,
+      "failures": []
+    },
+    "kit/save": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 5,
+      "failures": []
+    },
     "kit/collision": {
       "passed": 0,
       "failed": 0,
       "skipped": 3,
+      "failures": []
+    },
+    "kit/stage": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3,
+      "failures": []
+    },
+    "kit/handling": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/vehicle": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/rooms": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/world": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
       "failures": []
     }
   },
   "totals": {
     "passed": 22,
     "failed": 0,
-    "skipped": 23
+    "skipped": 95
   }
 }

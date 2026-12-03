@@ -1,7 +1,7 @@
 # Module: kit/feedback
 
 ## What it does
-Game feel: trauma screen shake (`createShake`), hit stop (`HitStop`), hit flashes (`Flash`, `flashLevel`), easing curves (`linear`, `quadOut`, `cubicOut`, `backOut`, `elasticOut`), and number tweens (`Tween`). The module is pure: callers pass elapsed time in, and shake noise is seeded.
+Game feel: trauma screen shake (`createShake`), hit stop (`HitStop`), hit flashes (`Flash`, `flashLevel`), easing curves (`linear`, `quadOut`, `cubicOut`, `backOut`, `elasticOut`), and number tweens (`Tween`). The module is pure: callers pass elapsed time in, and shake noise is seeded. Shake is implemented in `kit/shake` (`camera/shake`) and re-exported here, so existing imports keep working.
 
 ## When to use
 - Screen shake, a brief freeze on impact, a flash on damage, or a number that counts up.
