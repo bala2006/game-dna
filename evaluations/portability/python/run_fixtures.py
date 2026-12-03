@@ -2,14 +2,17 @@
 
     python3 evaluations/portability/python/run_fixtures.py
 
-Reads every library/gamedna/modules/<category>/<name>/fixtures.json, runs the cases the ports implement,
-and reports any case the ports do not implement as skipped. Nothing is reported as passed unless it ran.
+Reads every library/gamedna/modules/<category>/<name>/fixtures.json and runs each case whose functions this
+port implements. A case that needs something not ported (a three.js object, a module without a port, or a
+value form the runner does not resolve) is reported as skipped. Nothing is reported as passed unless it ran.
 Results are written to evaluations/portability/results/python-fixtures.json.
+
+Case forms understood here match tests/fixture-runner.mjs: "call", "construct" with "steps", and the
+legacy "scenario" forms for health and voices.
 """
 
 import json
 import math
-import os
 import platform
 import sys
 from pathlib import Path
@@ -19,30 +22,167 @@ REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 
 import gamedna_ports as g  # noqa: E402
+import gamedna_kit as k  # noqa: E402
 
 MODULES = REPO / "library" / "gamedna" / "modules"
 
 
+class Unsupported(Exception):
+    """The case needs something this port does not implement. It is skipped, not passed."""
+
+
+# Ports by module id. The two files keep their own tables; the kit table wins on any shared name.
+PORTS = {
+    "kit/health": {"resolveDamage": g.resolve_damage},
+    "kit/shots": {"clampPitch": g.clamp_pitch, "shotPose": g.shot_pose, "approach": g.approach,
+                  "pullInForOcclusion": g.pull_in_for_occlusion},
+    **k.PORTS,
+}
+
+# Named functions the fixtures reference through { "$fn": name }.
+FNS = {
+    "success": lambda *_: "success",
+    "failure": lambda *_: "failure",
+    "running": lambda *_: "running",
+    "zero": lambda *_: 0,
+    "half": lambda *_: 0.5,
+    "counter": lambda: {"n": 0},
+    "resetCounter": lambda o: o.__setitem__("n", 0),
+    "migrateV1": lambda d: {**d, "lives": 3},
+    "isSaveV2": lambda d: isinstance(d, dict) and isinstance(d.get("lives"), (int, float)),
+}
+
+# Value forms that need an object this port does not have. Seeing one makes the case unsupported.
+UNSUPPORTED_FORMS = ("$memoryStorage", "$camera", "$mesh", "$object", "$view", "$grid", "$node")
+
+
+def module_for(fixture_module: str, case_module):
+    """Maps a module reference in a fixture to a port table key. Folder references like "ai/behavior" name kit/behavior."""
+    if not case_module:
+        return fixture_module
+    if "/" in case_module and not case_module.startswith("kit/"):
+        return "kit/" + case_module.rsplit("/", 1)[1]
+    return case_module
+
+
+class Ctx:
+    def __init__(self):
+        self.self = None
+        self.vars = {}
+
+
+def resolve(v, ctx: Ctx):
+    if isinstance(v, list):
+        return [resolve(x, ctx) for x in v]
+    if not isinstance(v, dict):
+        return v
+    if "$rng" in v:
+        return PORTS["kit/random"]["createRng"](v["$rng"])
+    if "$fn" in v:
+        if v["$fn"] not in FNS:
+            raise Unsupported(f"$fn {v['$fn']}")
+        return FNS[v["$fn"]]
+    if "$self" in v:
+        if ctx.self is None:
+            raise Unsupported("$self outside a constructed case")
+        return ctx.self
+    if "$var" in v:
+        if v["$var"] not in ctx.vars:
+            raise Unsupported(f"unknown $var {v['$var']}")
+        return ctx.vars[v["$var"]]
+    for form in UNSUPPORTED_FORMS:
+        if form in v:
+            raise Unsupported(form)
+    return {key: resolve(x, ctx) for key, x in v.items()}
+
+
 def near(actual, expected, tol, where):
+    if isinstance(expected, dict) and "$length" in expected:
+        if not hasattr(actual, "__len__"):
+            raise AssertionError(f"{where}: expected a length, got {actual!r}")
+        near(len(actual), expected["$length"], tol, f"{where}.length")
+        return
     if isinstance(expected, bool) or expected is None or isinstance(expected, str):
         if actual != expected:
             raise AssertionError(f"{where}: expected {expected!r}, got {actual!r}")
         return
     if isinstance(expected, (int, float)):
-        if not isinstance(actual, (int, float)) or not math.isfinite(actual) or abs(actual - expected) > tol:
+        if not isinstance(actual, (int, float)) or isinstance(actual, bool) or not math.isfinite(actual) or abs(actual - expected) > tol:
             raise AssertionError(f"{where}: expected {expected}, got {actual}")
         return
     if isinstance(expected, list):
         if not isinstance(actual, list) or len(actual) != len(expected):
-            raise AssertionError(f"{where}: expected list {expected}, got {actual}")
+            raise AssertionError(f"{where}: expected list {expected}, got {actual!r}")
         for i, e in enumerate(expected):
             near(actual[i], e, tol, f"{where}[{i}]")
         return
     if isinstance(expected, dict):
-        for k, v in expected.items():
-            near(actual.get(k) if isinstance(actual, dict) else getattr(actual, k), v, tol, f"{where}.{k}")
+        for key, v in expected.items():
+            if isinstance(actual, dict):
+                if key not in actual:
+                    raise AssertionError(f"{where}.{key}: missing")
+                near(actual[key], v, tol, f"{where}.{key}")
+            else:
+                near(getattr(actual, key), v, tol, f"{where}.{key}")
         return
     raise AssertionError(f"{where}: unsupported expectation {expected!r}")
+
+
+def lookup(module_key: str, name: str):
+    fn = PORTS.get(module_key, {}).get(name)
+    if fn is None:
+        raise Unsupported(f"{module_key}.{name} is not ported")
+    return fn
+
+
+def read_attr(obj, name):
+    if isinstance(obj, dict):
+        return obj[name]
+    return getattr(obj, name)
+
+
+def write_attr(obj, name, value):
+    if isinstance(obj, dict):
+        obj[name] = value
+    else:
+        setattr(obj, name, value)
+
+
+def run_call(fx_module: str, c: dict, tol: float):
+    module_key = module_for(fx_module, c.get("module"))
+    fn = lookup(module_key, c["call"])
+    ctx = Ctx()
+    result = fn(*resolve(c.get("args", []), ctx))
+    near(result, c["expect"], tol, c["id"])
+
+
+def run_construct(fx_module: str, c: dict, tol: float):
+    spec = c["construct"]
+    ctx = Ctx()
+    factory = lookup(module_for(fx_module, spec.get("module")), spec["fn"])
+    ctx.self = factory(*resolve(spec.get("args", []), ctx))
+    for i, step in enumerate(c["steps"]):
+        where = f"{c['id']}#{i}"
+        if "fn" in step:
+            fn = lookup(module_for(fx_module, step.get("module")), step["fn"])
+            r = fn(*resolve(step.get("args", []), ctx))
+        elif "method" in step:
+            method = getattr(ctx.self, step["method"], None)
+            if method is None:
+                raise Unsupported(f"no method {step['method']}")
+            r = method(*resolve(step.get("args", []), ctx))
+        elif "get" in step:
+            r = read_attr(ctx.self, step["get"])
+        elif "set" in step:
+            for key, value in resolve(step["set"], ctx).items():
+                write_attr(ctx.self, key, value)
+            continue
+        else:
+            raise AssertionError(f"{where}: a step needs fn, method, get or set")
+        if "save" in step:
+            ctx.vars[step["save"]] = r
+        if "expect" in step:
+            near(r, step["expect"], tol, where)
 
 
 def run_health(c, tol):
@@ -85,13 +225,19 @@ def run_voices(c, tol):
             raise AssertionError(f"{where}: unknown op {s['op']}")
 
 
-def run_pure(c, tol):
-    fn = g.PURE_FUNCTIONS.get(c["call"])
-    if fn is None:
-        return None
-    result = fn(*c["args"])
-    near(result, c["expect"], tol, c["id"])
-    return True
+def run_case(fx_module: str, c: dict, tol: float) -> str:
+    """Returns "passed" or "skipped"; raises on a failed expectation."""
+    if "call" in c:
+        run_call(fx_module, c, tol)
+    elif c.get("scenario") == "health":
+        run_health(c, tol)
+    elif c.get("scenario") == "voices":
+        run_voices(c, tol)
+    elif "construct" in c:
+        run_construct(fx_module, c, tol)
+    else:
+        raise Unsupported("unknown case form")
+    return "passed"
 
 
 def main():
@@ -100,26 +246,21 @@ def main():
     for fixtures in sorted(MODULES.glob("*/*/fixtures.json")):
         fx = json.loads(fixtures.read_text())
         tol = fx.get("tolerance", 0)
-        passed, failed, skipped, failures = 0, 0, 0, []
+        passed, failed, skipped = 0, 0, 0
+        failures, skips = [], []
         for c in fx["cases"]:
             try:
-                if "call" in c:
-                    ran = run_pure(c, tol)
-                    if ran is None:
-                        skipped += 1
-                        continue
-                elif c.get("scenario") == "health":
-                    run_health(c, tol)
-                elif c.get("scenario") == "voices":
-                    run_voices(c, tol)
-                else:
-                    skipped += 1
-                    continue
+                run_case(fx["module"], c, tol)
                 passed += 1
-            except (AssertionError, ValueError, KeyError) as e:
+            except Unsupported as e:
+                skipped += 1
+                skips.append({"id": c["id"], "reason": str(e)})
+            except (AssertionError, ValueError, KeyError, TypeError, IndexError) as e:
                 failed += 1
-                failures.append({"id": c["id"], "error": str(e)})
-        results["modules"][fx["module"]] = {"passed": passed, "failed": failed, "skipped": skipped, "failures": failures}
+                failures.append({"id": c["id"], "error": f"{type(e).__name__}: {e}"})
+        results["modules"][fx["module"]] = {
+            "passed": passed, "failed": failed, "skipped": skipped, "failures": failures, "skips": skips,
+        }
         total_pass += passed
         total_fail += failed
         total_skip += skipped

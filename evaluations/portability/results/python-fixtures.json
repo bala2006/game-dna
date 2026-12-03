@@ -5,198 +5,435 @@
       "passed": 0,
       "failed": 0,
       "skipped": 5,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "sequence-stops-at-first-failure",
+          "reason": "kit/behavior.createBtRun is not ported"
+        },
+        {
+          "id": "selector-stops-at-first-success",
+          "reason": "kit/behavior.createBtRun is not ported"
+        },
+        {
+          "id": "running-child-keeps-sequence-running",
+          "reason": "kit/behavior.createBtRun is not ported"
+        },
+        {
+          "id": "inverter-flips-success-and-failure",
+          "reason": "kit/behavior.createBtRun is not ported"
+        },
+        {
+          "id": "repeat-needs-three-successes",
+          "reason": "kit/behavior.createBtRun is not ported"
+        }
+      ]
     },
     "kit/fsm": {
       "passed": 0,
       "failed": 0,
       "skipped": 1,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "table-driven-transitions",
+          "reason": "kit/fsm.createStateMachine is not ported"
+        }
+      ]
     },
     "kit/steering": {
-      "passed": 0,
+      "passed": 7,
       "failed": 0,
-      "skipped": 7,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/character": {
       "passed": 0,
       "failed": 0,
       "skipped": 2,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "default-height-is-1.75m",
+          "reason": "kit/character.humanoidLayout is not ported"
+        },
+        {
+          "id": "custom-height-scales-the-body",
+          "reason": "kit/character.humanoidLayout is not ported"
+        }
+      ]
     },
     "kit/voices": {
       "passed": 4,
       "failed": 0,
       "skipped": 0,
-      "failures": []
+      "failures": [],
+      "skips": []
     },
     "kit/camera": {
       "passed": 0,
       "failed": 0,
       "skipped": 2,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "set-view-by-index-and-wrap",
+          "reason": "kit/camera.createCameraRig is not ported"
+        },
+        {
+          "id": "chase-view-at-rest-looks-straight-ahead",
+          "reason": "kit/camera.createCameraRig is not ported"
+        }
+      ]
     },
     "kit/chase": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/first-person": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/orbit": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/shake": {
       "passed": 0,
       "failed": 0,
       "skipped": 4,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "add-clamps-trauma-to-one",
+          "reason": "kit/shake.createShake is not ported"
+        },
+        {
+          "id": "trauma-decays-at-its-rate",
+          "reason": "kit/shake.createShake is not ported"
+        },
+        {
+          "id": "reduced-motion-gives-no-offset-but-still-decays",
+          "reason": "kit/shake.createShake is not ported"
+        },
+        {
+          "id": "reset-clears-trauma",
+          "reason": "kit/shake.createShake is not ported"
+        }
+      ]
     },
     "kit/shots": {
       "passed": 11,
       "failed": 0,
       "skipped": 0,
-      "failures": []
+      "failures": [],
+      "skips": []
     },
     "kit/top-down": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/controller": {
-      "passed": 0,
+      "passed": 4,
       "failed": 0,
-      "skipped": 4,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/health": {
       "passed": 7,
       "failed": 0,
       "skipped": 0,
-      "failures": []
+      "failures": [],
+      "skips": []
     },
     "kit/budget": {
       "passed": 0,
       "failed": 0,
       "skipped": 2,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "nearest-rank-quantiles",
+          "reason": "kit/budget.createFrameSampler is not ported"
+        },
+        {
+          "id": "frame-budget-from-fps",
+          "reason": "kit/budget.frameBudgetMs is not ported"
+        }
+      ]
     },
     "kit/contracts": {
-      "passed": 0,
+      "passed": 10,
       "failed": 0,
-      "skipped": 10,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/dispose": {
       "passed": 0,
       "failed": 0,
       "skipped": 2,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "mesh-counts-one-geometry-and-one-material",
+          "reason": "kit/dispose.disposeObject3D is not ported"
+        },
+        {
+          "id": "tracker-frees-tracked-subtree-once",
+          "reason": "kit/dispose.createResourceTracker is not ported"
+        }
+      ]
     },
     "kit/events": {
-      "passed": 0,
+      "passed": 3,
       "failed": 0,
-      "skipped": 3,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/loop": {
       "passed": 0,
       "failed": 0,
       "skipped": 1,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "fixed-steps-at-60-hz",
+          "reason": "kit/loop.FixedStepClock is not ported"
+        }
+      ]
     },
     "kit/pool": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/feedback": {
       "passed": 0,
       "failed": 0,
       "skipped": 6,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "linear-identity",
+          "reason": "kit/feedback.linear is not ported"
+        },
+        {
+          "id": "quad-out-half",
+          "reason": "kit/feedback.quadOut is not ported"
+        },
+        {
+          "id": "cubic-out-half",
+          "reason": "kit/feedback.cubicOut is not ported"
+        },
+        {
+          "id": "back-out-ends-at-one",
+          "reason": "kit/feedback.backOut is not ported"
+        },
+        {
+          "id": "elastic-out-start",
+          "reason": "kit/feedback.elasticOut is not ported"
+        },
+        {
+          "id": "elastic-out-end",
+          "reason": "kit/feedback.elasticOut is not ported"
+        }
+      ]
     },
     "kit/input": {
-      "passed": 0,
+      "passed": 5,
       "failed": 0,
-      "skipped": 5,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/inventory": {
       "passed": 0,
       "failed": 0,
       "skipped": 1,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "stacks-fill-then-report-overflow",
+          "reason": "kit/inventory.createInventory is not ported"
+        }
+      ]
     },
     "kit/random": {
-      "passed": 0,
+      "passed": 7,
       "failed": 0,
-      "skipped": 7,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/nav": {
       "passed": 0,
       "failed": 0,
       "skipped": 4,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "shortest-path-goes-around-a-wall",
+          "reason": "kit/nav.findPath is not ported"
+        },
+        {
+          "id": "no-path-when-a-column-is-fully-blocked",
+          "reason": "kit/nav.findPath is not ported"
+        },
+        {
+          "id": "line-of-sight-stops-at-a-wall",
+          "reason": "kit/nav.losClear is not ported"
+        },
+        {
+          "id": "line-of-sight-clear-down-an-open-column",
+          "reason": "kit/nav.losClear is not ported"
+        }
+      ]
     },
     "kit/save": {
       "passed": 0,
       "failed": 0,
       "skipped": 5,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "save-read-clear-round-trip",
+          "reason": "kit/save.createSaveSystem is not ported"
+        },
+        {
+          "id": "version-1-slot-is-migrated-on-load",
+          "reason": "kit/save.createSaveSystem is not ported"
+        },
+        {
+          "id": "edited-slot-fails-its-checksum",
+          "reason": "kit/save.createSaveSystem is not ported"
+        },
+        {
+          "id": "unrecognized-text-is-malformed",
+          "reason": "kit/save.createSaveSystem is not ported"
+        },
+        {
+          "id": "newer-version-is-refused-not-downgraded",
+          "reason": "kit/save.createSaveSystem is not ported"
+        }
+      ]
     },
     "kit/collision": {
       "passed": 0,
       "failed": 0,
       "skipped": 3,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "overlapping-boxes",
+          "reason": "kit/collision.aabbOverlap is not ported"
+        },
+        {
+          "id": "touching-boxes-do-not-overlap",
+          "reason": "kit/collision.aabbOverlap is not ported"
+        },
+        {
+          "id": "ray-hits-box-face",
+          "reason": "kit/collision.rayVsAabb is not ported"
+        }
+      ]
     },
     "kit/stage": {
       "passed": 0,
       "failed": 0,
       "skipped": 3,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "hue-0-full-saturation-is-red",
+          "reason": "kit/stage.hsv is not ported"
+        },
+        {
+          "id": "hue-120-is-green",
+          "reason": "kit/stage.hsv is not ported"
+        },
+        {
+          "id": "hue-240-is-blue",
+          "reason": "kit/stage.hsv is not ported"
+        }
+      ]
     },
     "kit/handling": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
-      "failures": []
+      "skipped": 0,
+      "failures": [],
+      "skips": []
     },
     "kit/vehicle": {
       "passed": 0,
       "failed": 0,
       "skipped": 2,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "coupe-measures-within-2-cm-of-its-preset",
+          "reason": "kit/vehicle.buildCar is not ported"
+        },
+        {
+          "id": "hatch-has-four-wheels",
+          "reason": "kit/vehicle.carLayout is not ported"
+        }
+      ]
     },
     "kit/rooms": {
       "passed": 0,
       "failed": 0,
       "skipped": 2,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "seed-42-dungeon-shape",
+          "reason": "kit/rooms.generateDungeon is not ported"
+        },
+        {
+          "id": "flood-stops-at-walls",
+          "reason": "kit/rooms.floodDistances is not ported"
+        }
+      ]
     },
     "kit/world": {
       "passed": 0,
       "failed": 0,
       "skipped": 2,
-      "failures": []
+      "failures": [],
+      "skips": [
+        {
+          "id": "nearest-point-on-closed-path",
+          "reason": "kit/world.createPathIndex is not ported"
+        },
+        {
+          "id": "open-path-length-and-count",
+          "reason": "kit/world.pathFrames is not ported"
+        }
+      ]
     }
   },
   "totals": {
-    "passed": 22,
+    "passed": 70,
     "failed": 0,
-    "skipped": 95
+    "skipped": 47
   }
 }
