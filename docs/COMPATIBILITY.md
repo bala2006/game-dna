@@ -45,7 +45,7 @@ Reading key:
 
 | Language | Modules covered | Evidence |
 |---|---|---|
-| TypeScript | All 27 modules | Colocated and integration tests. Three modules also have shared fixtures. |
+| TypeScript | All 27 modules | Colocated and integration tests. Eleven modules also have shared fixtures, run by the TypeScript fixture runner. |
 | Python 3.11 | `kit/health`, `kit/voices`, `kit/shots` | `evaluations/portability/results/python-fixtures.json`: 22 of 22 fixture cases pass |
 | C#, GDScript, C++ | None | 🚧 No port exists. `dotnet` is installed here, but no C# port has been written or run. |
 

@@ -63,6 +63,30 @@ function runVoices(impl, c, tol) {
   });
 }
 
+/**
+ * A generic stateful case: `construct` names an exported function (called, or used with `new` when
+ * `construct.new` is true) and `steps` act on the object: `method` calls a method (its result is
+ * checked against `expect` when given), `get` reads a property.
+ */
+function runConstruct(impl, c, tol) {
+  const C = impl[c.construct.fn];
+  if (typeof C !== 'function') throw new Error(`${c.id}: no exported ${c.construct.fn}`);
+  const obj = c.construct.new ? new C(...(c.construct.args ?? [])) : C(...(c.construct.args ?? []));
+  c.steps.forEach((step, i) => {
+    const where = `${c.id}#${i}`;
+    let got;
+    if (step.method) {
+      if (typeof obj[step.method] !== 'function') throw new Error(`${where}: no method ${step.method}`);
+      got = obj[step.method](...(step.args ?? []));
+    } else if (step.get) {
+      got = obj[step.get];
+    } else {
+      throw new Error(`${where}: a step needs method or get`);
+    }
+    if (step.expect !== undefined) near(got, step.expect, tol, where);
+  });
+}
+
 /** Runs one fixtures file. Returns counts and the failures, one per failing case. */
 export async function runFixtureFile(file) {
   const fx = JSON.parse(readFileSync(file, 'utf8'));
@@ -78,6 +102,7 @@ export async function runFixtureFile(file) {
         near(fn(...c.args), c.expect, tol, c.id);
       } else if (c.scenario === 'health') runHealth(impl, c, tol);
       else if (c.scenario === 'voices') runVoices(impl, c, tol);
+      else if (c.construct) runConstruct(impl, c, tol);
       else { skipped++; continue; }
       passed++;
     } catch (e) {

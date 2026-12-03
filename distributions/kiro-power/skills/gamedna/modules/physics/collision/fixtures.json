@@ -1,0 +1,62 @@
+{
+  "module": "kit/collision",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "id": "overlapping-boxes",
+      "call": "aabbOverlap",
+      "args": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "expect": true
+    },
+    {
+      "id": "touching-boxes-do-not-overlap",
+      "call": "aabbOverlap",
+      "args": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "expect": false
+    },
+    {
+      "id": "ray-hits-box-face",
+      "call": "rayVsAabb",
+      "args": [
+        -5,
+        0.5,
+        1,
+        0,
+        {
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2
+        },
+        100
+      ],
+      "expect": 5
+    }
+  ]
+}

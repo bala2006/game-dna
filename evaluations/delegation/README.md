@@ -59,3 +59,9 @@ All runs used Kiro Web on 2026-11-26 and 2026-11-27, with the default model of t
 1. `node integration/kiro/installation/install.mjs --target <workspace>` in a fresh session (skills installed mid-session were not always picked up by Kiro Web; see `docs/EVALUATION.md`).
 2. Send the brief to `gamedna-director`, and ask for the list of agents started and the skills each opened.
 3. Run `scope-check.mjs --since <first commit> --owned "<all packet globs>"` at the end.
+
+## 3.0 delegation dataset
+
+`dataset/cases.jsonl` holds 20 requests with the expected execution mode (A direct, B focused, C multi-system, D complete game), the roles a host should delegate to, and the skills the request needs. `check-dataset.mjs` checks that every role and skill named exists in the registry and that the mode rules hold. It makes no claim about any host's choices.
+
+Status: dataset written and checked. No host has been run against it. Scoring a host means running each request in a fresh session, recording the mode, roles and skills the host chose, and comparing them with the labels.

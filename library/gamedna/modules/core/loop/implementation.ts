@@ -1,3 +1,9 @@
+/**
+ * Tolerance for floating-point drift, in milliseconds. Repeated subtraction of a step such as
+ * 1000 / 60 can leave an exact multiple of the step a hair short, and that would drop a tick.
+ */
+const EPS_MS = 1e-9;
+
 /** Converts real elapsed time into a bounded number of fixed ticks (no spiral of death). */
 export class FixedStepClock {
   private acc = 0;
@@ -7,8 +13,8 @@ export class FixedStepClock {
     this.acc += Math.min(deltaMs, 250);
     const stepMs = 1000 / this.hz;
     let steps = 0;
-    while (this.acc >= stepMs && steps < this.maxStepsPerFrame) {
-      this.acc -= stepMs;
+    while (this.acc + EPS_MS >= stepMs && steps < this.maxStepsPerFrame) {
+      this.acc = Math.max(0, this.acc - stepMs);
       steps++;
     }
     if (steps === this.maxStepsPerFrame) this.acc = 0;

@@ -1,0 +1,96 @@
+{
+  "module": "kit/inventory",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "stacks-fill-then-report-overflow",
+      "construct": {
+        "fn": "createInventory",
+        "args": [
+          {
+            "items": [
+              {
+                "id": "potion",
+                "maxStack": 5,
+                "weight": 1
+              },
+              {
+                "id": "sword",
+                "maxStack": 1,
+                "weight": 4
+              }
+            ],
+            "slots": 3,
+            "maxWeight": 20
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "add",
+          "args": [
+            "potion",
+            7
+          ],
+          "expect": 0
+        },
+        {
+          "get": "slots",
+          "expect": [
+            {
+              "item": "potion",
+              "count": 5
+            },
+            {
+              "item": "potion",
+              "count": 2
+            },
+            null
+          ]
+        },
+        {
+          "method": "count",
+          "args": [
+            "potion"
+          ],
+          "expect": 7
+        },
+        {
+          "method": "add",
+          "args": [
+            "sword",
+            1
+          ],
+          "expect": 0
+        },
+        {
+          "method": "add",
+          "args": [
+            "sword",
+            1
+          ],
+          "expect": 1
+        },
+        {
+          "method": "weight",
+          "expect": 11
+        },
+        {
+          "method": "remove",
+          "args": [
+            "potion",
+            3
+          ],
+          "expect": 3
+        },
+        {
+          "method": "count",
+          "args": [
+            "potion"
+          ],
+          "expect": 4
+        }
+      ]
+    }
+  ]
+}

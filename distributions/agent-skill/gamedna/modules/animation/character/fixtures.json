@@ -1,0 +1,26 @@
+{
+  "module": "kit/character",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "id": "default-height-is-1.75m",
+      "call": "humanoidLayout",
+      "args": [],
+      "expect": {
+        "height": 1.75
+      }
+    },
+    {
+      "id": "custom-height-scales-the-body",
+      "call": "humanoidLayout",
+      "args": [
+        {
+          "height": 1.2
+        }
+      ],
+      "expect": {
+        "height": 1.2
+      }
+    }
+  ]
+}

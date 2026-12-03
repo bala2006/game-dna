@@ -22,6 +22,6 @@
     ],
     "integrationTests": []
   },
-  "fixtures": null,
+  "fixtures": "fixtures.json",
   "license": "MIT"
 }

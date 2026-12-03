@@ -1,6 +1,18 @@
 {
   "runtime": "python 3.11.15",
   "modules": {
+    "kit/fsm": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1,
+      "failures": []
+    },
+    "kit/character": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
     "kit/voices": {
       "passed": 4,
       "failed": 0,
@@ -18,11 +30,47 @@
       "failed": 0,
       "skipped": 0,
       "failures": []
+    },
+    "kit/budget": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "failures": []
+    },
+    "kit/loop": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1,
+      "failures": []
+    },
+    "kit/feedback": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 6,
+      "failures": []
+    },
+    "kit/inventory": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1,
+      "failures": []
+    },
+    "kit/random": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 7,
+      "failures": []
+    },
+    "kit/collision": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3,
+      "failures": []
     }
   },
   "totals": {
     "passed": 22,
     "failed": 0,
-    "skipped": 0
+    "skipped": 23
   }
 }

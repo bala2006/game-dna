@@ -24,6 +24,6 @@
       "packages/kit/tests/budget.test.ts"
     ]
   },
-  "fixtures": null,
+  "fixtures": "fixtures.json",
   "license": "MIT"
 }

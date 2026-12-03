@@ -23,7 +23,7 @@ A seeded pseudo-random generator (`createRng`), value noise (`createNoise`), and
 Create one generator per system and save its state with the save module. Use `deriveSeed` for per-level or per-enemy streams.
 
 ## Porting notes
-Port the integer operations exactly. Use the target's 32-bit multiply with the same overflow behavior, or the sequences will differ. The unit tests fix the outputs for several seeds. No shared fixtures file exists yet; add one before you port.
+Port the integer operations exactly. Use the target's 32-bit multiply with the same overflow behavior, or the sequences will differ. The fixtures in `fixtures.json` fix the first values for seeds 1 and 42. Check your port against them first.
 
 ## Failure cases
 - A generator that is shared between systems makes results depend on call order. Give each system its own stream.

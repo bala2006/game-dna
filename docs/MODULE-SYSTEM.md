@@ -36,11 +36,11 @@ The registry (`registry/modules.json`) lists each module with its guide, its imp
 
 ## <span style="color:#B84D73">🗂 3. Module tests</span>
 
-Each module's tests are listed in its `metadata.json`, split into `tests` (in the module folder) and `integrationTests` (repository tests that use several modules). Fourteen modules have a colocated test file. The other tests are integration tests in `packages/kit/tests/`. All 27 modules are `unit-tested` in the registry, and three have shared fixture files.
+Each module's tests are listed in its `metadata.json`, split into `tests` (in the module folder) and `integrationTests` (repository tests that use several modules). Fourteen modules have a colocated test file. The other tests are integration tests in `packages/kit/tests/`. All 27 modules are `unit-tested` in the registry, and eleven have shared fixture files.
 
 ## <span style="color:#B84D73">🚧 4. Current limits</span>
 
 - The three modules that once mixed logic with engine or browser code now keep the engine part in an adapter file: `character/rig.ts`, `input/device.ts` and `loop/browser.ts`.
 - `input` and `loop` depend on browser APIs for their helpers. The core functions are pure.
 - Camera shake is part of the feedback module. Combat covers health and damage only. Audio covers the voice limiter only.
-- Fixtures exist for `kit/health`, `kit/voices` and `kit/shots`. Other modules name the fixture they need in their guide before they are ported.
+- Fixtures exist for eleven modules: `kit/random`, `kit/fsm`, `kit/budget`, `kit/inventory`, `kit/feedback`, `kit/collision`, `kit/character`, `kit/loop`, `kit/health`, `kit/voices` and `kit/shots`. The Python port runs only the last three. Other modules name the fixture they need in their guide before they are ported.

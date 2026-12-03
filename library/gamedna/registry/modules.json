@@ -14,6 +14,7 @@
       ],
       "implementation": "modules/ai/behavior/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/ai/behavior/SKILL.md",
       "tests": [
         "modules/ai/behavior/implementation.test.ts"
@@ -40,6 +41,7 @@
       ],
       "implementation": "modules/core/budget/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/core/budget/fixtures.json",
       "guide": "modules/core/budget/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -66,6 +68,7 @@
       ],
       "implementation": "modules/camera/camera/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/camera/camera/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -97,6 +100,7 @@
       "adapters": [
         "modules/animation/character/rig.ts"
       ],
+      "fixtures": "modules/animation/character/fixtures.json",
       "guide": "modules/animation/character/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -125,6 +129,7 @@
       ],
       "implementation": "modules/physics/collision/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/physics/collision/fixtures.json",
       "guide": "modules/physics/collision/SKILL.md",
       "tests": [
         "modules/physics/collision/implementation.test.ts"
@@ -154,6 +159,7 @@
       "dependencies": [],
       "implementation": "modules/core/contracts/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/core/contracts/SKILL.md",
       "tests": [
         "modules/core/contracts/implementation.test.ts"
@@ -196,6 +202,7 @@
       ],
       "implementation": "modules/character/controller/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/character/controller/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -222,6 +229,7 @@
       "dependencies": [],
       "implementation": "modules/core/dispose/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/core/dispose/SKILL.md",
       "tests": [
         "modules/core/dispose/implementation.test.ts"
@@ -248,6 +256,7 @@
       "dependencies": [],
       "implementation": "modules/core/events/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/core/events/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -278,6 +287,7 @@
       ],
       "implementation": "modules/feedback/feedback/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/feedback/feedback/fixtures.json",
       "guide": "modules/feedback/feedback/SKILL.md",
       "tests": [
         "modules/feedback/feedback/implementation.test.ts"
@@ -302,6 +312,7 @@
       "dependencies": [],
       "implementation": "modules/ai/fsm/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/ai/fsm/fixtures.json",
       "guide": "modules/ai/fsm/SKILL.md",
       "tests": [
         "modules/ai/fsm/implementation.test.ts"
@@ -329,6 +340,7 @@
       ],
       "implementation": "modules/vehicle/handling/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/vehicle/handling/SKILL.md",
       "tests": [
         "modules/vehicle/handling/implementation.test.ts"
@@ -353,6 +365,7 @@
       "dependencies": [],
       "implementation": "modules/combat/health/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/combat/health/fixtures.json",
       "guide": "modules/combat/health/SKILL.md",
       "tests": [
         "modules/combat/health/implementation.test.ts"
@@ -377,6 +390,7 @@
       "adapters": [
         "modules/input/input/device.ts"
       ],
+      "fixtures": null,
       "guide": "modules/input/input/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -406,6 +420,7 @@
       "dependencies": [],
       "implementation": "modules/inventory/inventory/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/inventory/inventory/fixtures.json",
       "guide": "modules/inventory/inventory/SKILL.md",
       "tests": [
         "modules/inventory/inventory/implementation.test.ts"
@@ -432,6 +447,7 @@
       "adapters": [
         "modules/core/loop/browser.ts"
       ],
+      "fixtures": "modules/core/loop/fixtures.json",
       "guide": "modules/core/loop/SKILL.md",
       "tests": [
         "modules/core/loop/implementation.test.ts"
@@ -467,6 +483,7 @@
       "dependencies": [],
       "implementation": "modules/navigation/nav/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/navigation/nav/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -495,6 +512,7 @@
       "dependencies": [],
       "implementation": "modules/core/pool/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/core/pool/SKILL.md",
       "tests": [
         "modules/core/pool/implementation.test.ts"
@@ -523,6 +541,7 @@
       "dependencies": [],
       "implementation": "modules/math/random/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/math/random/fixtures.json",
       "guide": "modules/math/random/SKILL.md",
       "tests": [
         "modules/math/random/implementation.test.ts"
@@ -571,6 +590,7 @@
       ],
       "implementation": "modules/world/rooms/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/world/rooms/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -598,6 +618,7 @@
       "dependencies": [],
       "implementation": "modules/persistence/save/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/persistence/save/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -624,6 +645,7 @@
       "dependencies": [],
       "implementation": "modules/camera/shots/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/camera/shots/fixtures.json",
       "guide": "modules/camera/shots/SKILL.md",
       "tests": [
         "modules/camera/shots/implementation.test.ts"
@@ -647,6 +669,7 @@
       ],
       "implementation": "modules/rendering/stage/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/rendering/stage/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -675,6 +698,7 @@
       ],
       "implementation": "modules/ai/steering/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/ai/steering/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -702,6 +726,7 @@
       ],
       "implementation": "modules/vehicle/vehicle/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/vehicle/vehicle/SKILL.md",
       "tests": [],
       "integrationTests": [
@@ -726,6 +751,7 @@
       "dependencies": [],
       "implementation": "modules/audio/voices/implementation.ts",
       "adapters": [],
+      "fixtures": "modules/audio/voices/fixtures.json",
       "guide": "modules/audio/voices/SKILL.md",
       "tests": [
         "modules/audio/voices/implementation.test.ts"
@@ -748,6 +774,7 @@
       ],
       "implementation": "modules/world/world/implementation.ts",
       "adapters": [],
+      "fixtures": null,
       "guide": "modules/world/world/SKILL.md",
       "tests": [],
       "integrationTests": [

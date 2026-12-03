@@ -1,0 +1,20 @@
+{"id":"del-direct-001","request":"Change the jump height from 2.0 to 2.4 in the platformer's tuning file.","mode":"A-direct","roles":[],"skills":[]}
+{"id":"del-direct-002","request":"Rename the HUD label from Score to Points.","mode":"A-direct","roles":[],"skills":[]}
+{"id":"del-direct-003","request":"Fix the typo in the pause menu title.","mode":"A-direct","roles":[],"skills":[]}
+{"id":"del-focus-001","request":"Implement a third-person camera that avoids walls.","mode":"B-focused","roles":["interaction-engineer"],"skills":["camera-systems"]}
+{"id":"del-focus-002","request":"Write vehicle handling with drift and braking.","mode":"B-focused","roles":["simulation-engineer"],"skills":["vehicle-dynamics"]}
+{"id":"del-focus-003","request":"Implement enemy decision-making with patrol and chase states.","mode":"B-focused","roles":["gameplay-engineer"],"skills":["enemy-ai"]}
+{"id":"del-focus-004","request":"Improve rendering performance: draw calls are too high in the forest.","mode":"B-focused","roles":["performance-engineer"],"skills":["performance-budgets"]}
+{"id":"del-focus-005","request":"Limit simultaneous sound effects so music is never cut off.","mode":"B-focused","roles":["audio-engineer"],"skills":["audio-design"]}
+{"id":"del-focus-006","request":"Add a health system with invulnerability frames after each hit.","mode":"B-focused","roles":["gameplay-engineer"],"skills":["game-mechanics"]}
+{"id":"del-focus-007","request":"Make the HUD readable on a phone at the smallest text size.","mode":"B-focused","roles":["experience-designer"],"skills":["hud-and-menus"]}
+{"id":"del-focus-008","request":"Generate a procedural dungeon with rooms joined by corridors.","mode":"B-focused","roles":["world-designer"],"skills":["world-generation"]}
+{"id":"del-multi-001","request":"Build combat: melee hits with an animation, a hit sound, screen shake and damage numbers.","mode":"C-multi-system","roles":["gameplay-engineer","animation-engineer","audio-engineer","experience-designer"],"skills":[]}
+{"id":"del-multi-002","request":"Vehicle simulation with steering input, physics and a chase camera.","mode":"C-multi-system","roles":["simulation-engineer","interaction-engineer"],"skills":[]}
+{"id":"del-multi-003","request":"Procedural environments with navigation data for enemies and rendered terrain.","mode":"C-multi-system","roles":["world-designer","gameplay-engineer","graphics-engineer"],"skills":[]}
+{"id":"del-full-001","request":"Build a complete 3D exploration game with a schedule and milestones for a three-person team.","mode":"D-complete-game","roles":["director","producer"],"skills":[]}
+{"id":"del-full-002","request":"Plan a complete top-down survival game: contracts, dependency order and integration.","mode":"D-complete-game","roles":["director","producer","quality-engineer"],"skills":[]}
+{"id":"del-review-001","request":"Review the collision change for penetration bugs before merging.","mode":"B-focused","roles":["quality-engineer"],"skills":["game-verification"]}
+{"id":"del-review-002","request":"Check that the save format still loads older saves after the migration.","mode":"B-focused","roles":["quality-engineer"],"skills":["game-architecture"]}
+{"id":"del-port-001","request":"Port the third-person camera module to Unity C#.","mode":"B-focused","roles":["interaction-engineer"],"skills":["camera-systems"]}
+{"id":"del-dep-001","request":"Add character movement that stops at walls and plays a locomotion animation.","mode":"C-multi-system","roles":["simulation-engineer","animation-engineer"],"skills":["character-movement"]}

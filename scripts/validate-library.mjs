@@ -252,6 +252,19 @@ export function validateLibrary(root = ROOT) {
     for (const t of meta.verification?.tests ?? []) if (!existsSync(path.join(dir, t))) add(mfile, 'module', `test "${t}" does not exist in the module folder`);
     for (const t of meta.verification?.integrationTests ?? []) if (!existsSync(path.join(root, t))) add(mfile, 'module', `integration test "${t}" does not exist`);
     if (meta.exports?.length !== 1) add(mfile, 'module', 'a module must declare exactly one export, which names its facade');
+    // Fixtures: a fixture file must be declared, name this module, and contain cases.
+    const fxFile = path.join(dir, 'fixtures.json');
+    if (existsSync(fxFile)) {
+      if (meta.fixtures !== 'fixtures.json') add(mfile, 'module', 'fixtures.json exists but metadata.fixtures does not name it');
+      try {
+        const fx = JSON.parse(readFileSync(fxFile, 'utf8'));
+        if (fx.module !== meta.id) add(fxFile, 'module', `fixtures name module "${fx.module}", expected "${meta.id}"`);
+        if (!Array.isArray(fx.cases) || fx.cases.length === 0) add(fxFile, 'module', 'fixtures must contain at least one case');
+        for (const c of fx.cases ?? []) if (!c.id || (!c.call && !c.construct && !c.scenario)) add(fxFile, 'module', `case "${c.id ?? '?'}" needs an id and a call, construct or scenario`);
+      } catch (err) { add(fxFile, 'module', `fixtures.json does not parse: ${err.message}`); }
+    } else if (meta.fixtures) {
+      add(mfile, 'module', 'metadata.fixtures names a file that does not exist');
+    }
     for (const a of meta.adapters ?? []) {
       if (a === 'implementation.ts' || !/^[a-z-]+\.ts$/.test(a)) add(mfile, 'module', `adapter "${a}" must be a file name such as browser.ts`);
       else if (!existsSync(path.join(dir, a))) add(mfile, 'module', `adapter "${a}" does not exist`);
