@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600">
+<title>Skeleton Crew paper-cut game studio</title>
+<defs>
+ <filter id="shadow" x="-15%" y="-15%" width="135%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="3" flood-color="#51364c" flood-opacity=".17"/></filter>
+ <pattern id="grain" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M1 3h2M8 11h1M14 5h1M3 15h1" stroke="#8c6e54" stroke-opacity=".13" stroke-width=".8"/></pattern>
+ <g id="skull"><path d="M-35 0Q-39-39 0-42Q39-39 35 0Q32 12 15 15L15 28Q0 34-15 28V15Q-32 12-35 0Z" fill="#fff1d6" stroke="#806352" stroke-width="1.4"/><ellipse cx="-13" cy="-7" rx="8" ry="10" fill="#523849"/><ellipse cx="13" cy="-7" rx="8" ry="10" fill="#523849"/><path d="M0 3l-4 7h8Z" fill="#523849"/><path d="M-8 22v7M0 23v8M8 22v7" stroke="#b89b81" stroke-width="1.3"/></g>
+ <g id="bat"><path d="M0 8Q-12-8-25 0Q-19 5-22 12Q-11 6-7 16L0 13L7 16Q11 6 22 12Q19 5 25 0Q12-8 0 8Z" fill="#684b60"/></g>
+ <g id="pumpkin"><path d="M-4-23q-3-10 6-15" fill="none" stroke="#7b8659" stroke-width="6" stroke-linecap="round"/><ellipse cx="-13" cy="0" rx="20" ry="23" fill="#cf793d"/><ellipse cx="13" cy="0" rx="20" ry="23" fill="#cf793d"/><ellipse rx="21" ry="25" fill="#e8a05a"/><path d="m-15-7 7-7 5 9Zm30 0-7-7-5 9ZM-16 5q16 17 32 0l-9 2-1 5-8-3-3-3Z" fill="#624038"/></g>
+</defs>
+<rect width="720" height="600" fill="#f3e4cc"/>
+<path d="M0 100Q85 60 142 115T291 96T476 84T720 108V0H0Z" fill="#d8b9bc" opacity=".65"/>
+<circle cx="586" cy="111" r="66" fill="#efc677" filter="url(#shadow)"/>
+<use href="#bat" transform="translate(543 86) scale(.75)"/><use href="#bat" transform="translate(643 57) scale(.55)"/>
+<g fill="#a1889e" opacity=".8"><path d="M0 257l45-51 33 28 47-60 60 78 52-32 38 48H0Z"/><path d="M480 252l54-77 47 55 48-38 91 70v39H480Z"/></g>
+<g fill="#72586e" opacity=".85"><path d="M34 227v-58h17v-29l11-14 11 14v29h18v-26h17v-22l12-17 12 17v22h18v84Z"/><path d="M606 220v-43h17v-26l12-17 12 17v26h16v-52l13-19 13 19v95Z"/></g>
+<path d="M0 260Q140 219 254 264Q410 232 514 269Q620 242 720 272V600H0Z" fill="#e3c9ab"/>
+<path d="M34 333Q360 305 686 333L674 535Q360 561 45 535Z" fill="#c79a73" filter="url(#shadow)"/>
+<path d="M50 346Q360 323 672 346L660 511Q360 533 62 511Z" fill="#f5d5aa"/>
+<!-- shared bone-like helix behind the crew -->
+<g transform="translate(360 105)" fill="none" stroke-linecap="round" filter="url(#shadow)">
+ <path d="M-36 0C-36 32 36 42 36 72S-36 111-36 144" stroke="#a85e48" stroke-width="13"/>
+ <path d="M36 0C36 32-36 42-36 72S36 111 36 144" stroke="#fff3dc" stroke-width="13"/>
+ <path d="M-26 12h52M-11 34h22M-26 69h52M-18 98h36M-27 130h54" stroke="#d69966" stroke-width="7"/>
+</g>
+<!-- director -->
+<g transform="translate(145 291)" filter="url(#shadow)">
+ <path d="M-59 103L-49 31Q0 10 49 31L59 103Z" fill="#72516b"/>
+ <path d="M-44 26Q0 41 42 26L48 42Q0 60-48 42Z" fill="#d28c50"/>
+ <use href="#skull"/>
+ <path d="M-67-36Q0-50 67-36L58-24Q0-8-58-24Z" fill="#51364c"/>
+ <path d="M-38-39L-19-105L5-91L39-44Z" fill="#72516b"/>
+ <path d="M-32-62l59 10 10 14-76-13Z" fill="#d69257"/>
+ <path d="M-4-57l18 3-2 13-18-3Z" fill="#f0c47d" stroke="#9b5e3e" stroke-width="3"/>
+ <path d="M-45 59l-15 28 30 14M46 51l30-25" stroke="#fff1d6" stroke-width="12" fill="none" stroke-linecap="round"/>
+ <rect x="-31" y="59" width="63" height="50" rx="3" fill="#f0d6a6" stroke="#aa845f" stroke-width="2" transform="rotate(-6)"/>
+ <path d="M-20 78h35m-35 8h26m-26 8h31" stroke="#a0785e" stroke-width="2" stroke-linecap="round"/>
+</g>
+<!-- programmer -->
+<g transform="translate(360 303)" filter="url(#shadow)">
+ <path d="M-59 100L-48 32Q0 13 48 32L59 100Z" fill="#8a7790"/>
+ <use href="#skull"/>
+ <path d="M-43-6v-13a43 43 0 0 1 86 0v13" stroke="#51364c" stroke-width="8" fill="none"/>
+ <rect x="-47" y="-14" width="14" height="30" rx="6" fill="#72516b"/><rect x="33" y="-14" width="14" height="30" rx="6" fill="#72516b"/>
+ <path d="M-40 63L-10 88M40 63L15 88" stroke="#fff1d6" stroke-width="13" stroke-linecap="round"/>
+ <path d="M-49 55h98l-10 54h-78Z" fill="#51364c"/>
+ <path d="m-9 75-10 8 10 8M9 75l10 8-10 8M5 73l-10 20" stroke="#efc677" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M-52 109h104v5H-52Z" fill="#806179"/>
+</g>
+<!-- world designer -->
+<g transform="translate(574 292)" filter="url(#shadow)">
+ <path d="M-58 102L-50 34Q0 16 50 34L58 102Z" fill="#81906b"/>
+ <use href="#skull"/>
+ <path d="M-45-31Q0-70 45-31L40-19Q0-31-40-19Z" fill="#bc7b49"/>
+ <path d="M-34-39h68" stroke="#76533d" stroke-width="7"/>
+ <circle cx="-18" cy="-38" r="12" fill="#edb973" stroke="#9e613a" stroke-width="4"/><circle cx="18" cy="-38" r="12" fill="#edb973" stroke="#9e613a" stroke-width="4"/>
+ <path d="M-45 62l-25 25M43 62l-10 25" stroke="#fff1d6" stroke-width="12" fill="none" stroke-linecap="round"/>
+ <path d="M-40 72l67-8 20 40-65 8Z" fill="#e8e1c0" stroke="#aa845f" stroke-width="2"/>
+ <path d="m-27 93 12-16 14 10 9-8 18 16" stroke="#81906b" stroke-width="2.5" fill="none"/>
+</g>
+<!-- two cut-paper game worlds from the shared foundation -->
+<g filter="url(#shadow)">
+ <path d="M76 462l65-49 131 7 51 48-120 40Z" fill="#94795c"/>
+ <path d="M76 462l65-49 131 7 51 48-121 24Z" fill="#9eae78"/>
+ <path d="M140 416v-32h30v32M185 424v-47h38v47" fill="#e2c5a2" stroke="#ae896a" stroke-width="2"/>
+ <path d="M137 386h36m9-9h44" stroke="#94795c" stroke-width="5"/>
+ <path d="M240 433l-14-24-14 24h9l-14 17h38l-14-17Z" fill="#637c57"/>
+ <path d="M395 465l59-45 132-1 53 43-121 45Z" fill="#967a65"/>
+ <path d="M395 465l59-45 132-1 53 43-121 28Z" fill="#b4b280"/>
+ <path d="M432 452Q490 416 557 452Q586 471 609 448" fill="none" stroke="#685a60" stroke-width="19" stroke-linecap="round"/>
+ <path d="M432 452Q490 416 557 452Q586 471 609 448" fill="none" stroke="#f5e0b7" stroke-width="1.5" stroke-dasharray="8 6"/>
+ <g transform="translate(535 447) rotate(13)"><rect x="-17" y="-9" width="34" height="18" rx="5" fill="#b45c45"/><rect x="-7" y="-7" width="13" height="14" rx="2" fill="#e4c7a2"/><path d="M-12-11v3m24-3v3m-24 16v3m24-3v3" stroke="#51364c" stroke-width="4" stroke-linecap="round"/></g>
+</g>
+<use href="#pumpkin" transform="translate(49 510) scale(.9)" filter="url(#shadow)"/><use href="#pumpkin" transform="translate(665 508) scale(.85)" filter="url(#shadow)"/>
+<path d="M30 558L690 558" stroke="#ae896a" stroke-dasharray="2 6" stroke-width="1.5"/>
+<g fill="#51364c" font-family="Georgia,serif" font-style="italic" font-size="19" text-anchor="middle"><text x="360" y="581">One shared foundation. Different games.</text></g>
+<rect width="720" height="600" fill="url(#grain)" pointer-events="none"/>
+</svg>
