@@ -1,0 +1,562 @@
+{
+  "module": "kit/controller",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "run-accelerates-then-caps-at-max-speed",
+      "construct": {
+        "fn": "createPlatformerBody",
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "steps": [
+        {
+          "set": {
+            "grounded": false,
+            "wasGrounded": false
+          }
+        },
+        {
+          "fn": "platformerSettle",
+          "args": [
+            {
+              "$self": true
+            },
+            true,
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            }
+          ],
+          "expect": true
+        },
+        {
+          "fn": "platformerControl",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "move": 1,
+              "jumpPressed": false,
+              "jumpReleased": false
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1,
+            {
+              "jumped": false,
+              "coyote": false,
+              "airJump": false,
+              "cut": false,
+              "landed": false
+            }
+          ]
+        },
+        {
+          "get": "vx",
+          "expect": 4
+        },
+        {
+          "fn": "platformerControl",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "move": 1,
+              "jumpPressed": false,
+              "jumpReleased": false
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1,
+            {
+              "jumped": false,
+              "coyote": false,
+              "airJump": false,
+              "cut": false,
+              "landed": false
+            }
+          ]
+        },
+        {
+          "get": "vx",
+          "expect": 8
+        },
+        {
+          "fn": "platformerControl",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "move": 1,
+              "jumpPressed": false,
+              "jumpReleased": false
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1,
+            {
+              "jumped": false,
+              "coyote": false,
+              "airJump": false,
+              "cut": false,
+              "landed": false
+            }
+          ]
+        },
+        {
+          "get": "vx",
+          "expect": 10
+        },
+        {
+          "fn": "platformerControl",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "move": 1,
+              "jumpPressed": false,
+              "jumpReleased": false
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1,
+            {
+              "jumped": false,
+              "coyote": false,
+              "airJump": false,
+              "cut": false,
+              "landed": false
+            }
+          ]
+        },
+        {
+          "get": "vx",
+          "expect": 10
+        }
+      ]
+    },
+    {
+      "id": "jump-then-release-early-cuts-the-rise",
+      "construct": {
+        "fn": "createPlatformerBody",
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "steps": [
+        {
+          "set": {
+            "grounded": false,
+            "wasGrounded": false
+          }
+        },
+        {
+          "fn": "platformerSettle",
+          "args": [
+            {
+              "$self": true
+            },
+            true,
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            }
+          ],
+          "expect": true
+        },
+        {
+          "fn": "platformerControl",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "move": 0,
+              "jumpPressed": true,
+              "jumpReleased": false
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1,
+            {
+              "jumped": false,
+              "coyote": false,
+              "airJump": false,
+              "cut": false,
+              "landed": false
+            }
+          ],
+          "expect": {
+            "jumped": true,
+            "coyote": false,
+            "airJump": false,
+            "cut": false
+          }
+        },
+        {
+          "get": "vy",
+          "expect": -8
+        },
+        {
+          "get": "jumps",
+          "expect": 1
+        },
+        {
+          "fn": "platformerGravity",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1
+          ]
+        },
+        {
+          "get": "vy",
+          "expect": -6
+        },
+        {
+          "fn": "platformerControl",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "move": 0,
+              "jumpPressed": false,
+              "jumpReleased": true
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1,
+            {
+              "jumped": false,
+              "coyote": false,
+              "airJump": false,
+              "cut": false,
+              "landed": false
+            }
+          ],
+          "expect": {
+            "cut": true
+          }
+        },
+        {
+          "get": "vy",
+          "expect": -3
+        }
+      ]
+    },
+    {
+      "id": "coyote-time-allows-a-jump-after-leaving-ledge",
+      "construct": {
+        "fn": "createPlatformerBody",
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "steps": [
+        {
+          "set": {
+            "grounded": false,
+            "wasGrounded": false
+          }
+        },
+        {
+          "fn": "platformerSettle",
+          "args": [
+            {
+              "$self": true
+            },
+            true,
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            }
+          ],
+          "expect": true
+        },
+        {
+          "fn": "platformerControl",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "move": 0,
+              "jumpPressed": false,
+              "jumpReleased": false
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1,
+            {
+              "jumped": false,
+              "coyote": false,
+              "airJump": false,
+              "cut": false,
+              "landed": false
+            }
+          ]
+        },
+        {
+          "fn": "platformerSettle",
+          "args": [
+            {
+              "$self": true
+            },
+            false,
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            }
+          ],
+          "expect": false
+        },
+        {
+          "get": "coyote",
+          "expect": 3
+        },
+        {
+          "fn": "platformerControl",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "move": 0,
+              "jumpPressed": true,
+              "jumpReleased": false
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5
+            },
+            0.1,
+            {
+              "jumped": false,
+              "coyote": false,
+              "airJump": false,
+              "cut": false,
+              "landed": false
+            }
+          ],
+          "expect": {
+            "jumped": true,
+            "coyote": true
+          }
+        },
+        {
+          "get": "coyote",
+          "expect": 0
+        },
+        {
+          "get": "jumps",
+          "expect": 1
+        }
+      ]
+    },
+    {
+      "id": "falling-uses-fall-gravity",
+      "construct": {
+        "fn": "createPlatformerBody",
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "steps": [
+        {
+          "fn": "platformerGravity",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5,
+              "fallGravity": 40
+            },
+            0.1
+          ]
+        },
+        {
+          "get": "vy",
+          "expect": 2
+        },
+        {
+          "fn": "platformerGravity",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "maxSpeed": 10,
+              "acceleration": 40,
+              "deceleration": 40,
+              "airControl": 0.5,
+              "jumpVelocity": 8,
+              "gravity": 20,
+              "maxFallSpeed": 30,
+              "coyoteTicks": 3,
+              "bufferTicks": 2,
+              "jumpCut": 0.5,
+              "fallGravity": 40
+            },
+            0.1
+          ]
+        },
+        {
+          "get": "vy",
+          "expect": 6
+        }
+      ]
+    }
+  ]
+}

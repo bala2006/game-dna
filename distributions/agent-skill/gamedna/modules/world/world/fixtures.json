@@ -1,0 +1,77 @@
+{
+  "module": "kit/world",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "nearest-point-on-closed-path",
+      "construct": {
+        "fn": "createPathIndex",
+        "args": [
+          [
+            {
+              "x": 0,
+              "z": 0
+            },
+            {
+              "x": 10,
+              "z": 0
+            },
+            {
+              "x": 10,
+              "z": 10
+            },
+            {
+              "x": 0,
+              "z": 10
+            }
+          ],
+          {
+            "closed": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "nearest",
+          "args": [
+            12,
+            5
+          ],
+          "expect": {
+            "distance": 2,
+            "index": 1,
+            "t": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-path-length-and-count",
+      "call": "pathFrames",
+      "args": [
+        [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 10,
+            "z": 0
+          },
+          {
+            "x": 10,
+            "z": 10
+          }
+        ],
+        {
+          "closed": false
+        }
+      ],
+      "expect": {
+        "total": 20,
+        "count": 3,
+        "closed": false
+      }
+    }
+  ]
+}

@@ -25,6 +25,6 @@
       "packages/kit/tests/controller.test.ts"
     ]
   },
-  "fixtures": null,
+  "fixtures": "fixtures.json",
   "license": "MIT"
 }

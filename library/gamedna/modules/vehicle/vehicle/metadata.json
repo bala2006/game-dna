@@ -25,6 +25,6 @@
       "packages/kit/tests/kit.test.ts"
     ]
   },
-  "fixtures": null,
+  "fixtures": "fixtures.json",
   "license": "MIT"
 }

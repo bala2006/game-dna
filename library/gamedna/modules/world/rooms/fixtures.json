@@ -1,0 +1,63 @@
+{
+  "module": "kit/rooms",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "seed-42-dungeon-shape",
+      "call": "generateDungeon",
+      "args": [
+        {
+          "width": 30,
+          "height": 20,
+          "rng": {
+            "$rng": 42
+          },
+          "maxRooms": 4
+        }
+      ],
+      "expect": {
+        "width": 30,
+        "height": 20,
+        "rooms": {
+          "$length": 4
+        },
+        "links": {
+          "$length": 3
+        },
+        "start": {
+          "x": 7,
+          "y": 11
+        },
+        "end": {
+          "x": 20,
+          "y": 3
+        },
+        "distance": {
+          "$length": 600
+        }
+      }
+    },
+    {
+      "id": "flood-stops-at-walls",
+      "call": "floodDistances",
+      "args": [
+        4,
+        1,
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        0,
+        0
+      ],
+      "expect": [
+        0,
+        1,
+        -1,
+        -1
+      ]
+    }
+  ]
+}

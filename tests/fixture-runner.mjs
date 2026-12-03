@@ -1,15 +1,42 @@
 // Runs the language-neutral fixtures in library/gamedna/modules/<category>/<name>/fixtures.json against
-// the TypeScript reference implementation. The same file format is read by the portability runner in
-// evaluations/portability/, so a port in another language is checked against the same expected values.
+// the TypeScript reference implementation. The same file format is read by the Python portability runner,
+// so a port in another language is checked against the same expected values.
 //
-// A case is either:
-//   { id, call, args, expect }                       a pure function call; expect is compared to its result
-//   { id, scenario, create, steps }                  a stateful scenario; each step checks what it returns
-// Numbers are compared with fx.tolerance (absolute). Strings, booleans, null and arrays are compared exactly
-// or element by element. Unknown scenarios are reported as skipped, never as passed.
+// A case is one of:
+//   { id, call, args, expect, module? }                 a module function call; expect is compared to its result
+//   { id, construct: { fn, args, new?, module? }, steps } a stateful case: build an object, then run steps
+//   { id, scenario: 'health' | 'voices', create, steps }  legacy stateful scenarios (kept for the ports)
+//
+// Steps on a constructed object:
+//   { method, args?, expect? }   call a method on the object
+//   { get, expect }              read a property
+//   { fn, module?, args?, expect? } call a module function; "$self" in args stands for the object
+//
+// Argument values may use these forms (resolved before the call):
+//   { "$rng": seed }             createRng(seed) from math/random
+//   { "$noise": seed }           createNoise(seed) from math/random
+//   { "$memoryStorage": true }   memoryStorage() from persistence/save
+//   { "$grid": { width, height, walls: [[x, y], ...] } }   createGrid with blocked cells from navigation/nav
+//   { "$camera": true }          a three.js PerspectiveCamera
+//   { "$mesh": true }            a three.js Mesh with a BoxGeometry and a MeshStandardMaterial
+//   { "$node": "sequence" | "selector" | "inverter" | "action", children?, act? }   behavior tree nodes
+//   { "$fn": "success" | "failure" | "running" | "zero" | "half" | "counter" | "resetCounter" }   named functions
+//   { "$self": true }            the constructed object (only inside fn steps)
+//   { "$var": name }             a value saved by an earlier step (see "save" below)
+//   { "$object": true }          a three.js Object3D
+//   { "$view": name }            a camera preset from camera/camera, such as "chase"
+//   { "$node": "repeat", times, children } and "$node": "sequence" | "selector" | "inverter" | "action"
+//                                behavior tree nodes; a node built from the same spec is reused within a case
+//   { "$memoryStorage": { key: text } }  in-memory storage pre-filled with the given slots
+//
+// Extra step keys: "save": name stores the step's result for a later "$var"; "set": { field: value } assigns
+// fields on the constructed object before the next step.
+// Numbers are compared with fx.tolerance (absolute); strings, booleans, null and arrays exactly, element by
+// element; objects by the keys the expectation names. Unknown kinds are reported as skipped, never as passed.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import * as THREE from 'three';
 
 const repo = path.resolve(import.meta.dirname, '..');
 const base = path.join(repo, 'library', 'gamedna', 'modules');
@@ -21,7 +48,95 @@ for (const cat of readdirSync(base).sort()) for (const name of readdirSync(path.
   if (existsSync(file)) FIXTURE_FILES.push(file);
 }
 
+/** Named functions available to fixtures through { "$fn": name }. */
+const FNS = {
+  success: () => 'success',
+  failure: () => 'failure',
+  running: () => 'running',
+  zero: () => 0,
+  half: () => 0.5,
+  counter: () => ({ n: 0 }),
+  resetCounter: (o) => { o.n = 0; },
+  migrateV1: (d) => ({ ...d, lives: 3 }),
+  isSaveV2: (d) => typeof d?.lives === 'number',
+};
+
+const libCache = new Map();
+/** The implementation module for a module folder such as "math/random". */
+async function lib(folder) {
+  if (!libCache.has(folder)) libCache.set(folder, import(pathToFileURL(path.join(base, folder, 'implementation.ts')).href));
+  return libCache.get(folder);
+}
+
+async function resolveValue(v, ctx) {
+  if (Array.isArray(v)) {
+    const out = [];
+    for (const x of v) out.push(await resolveValue(x, ctx));
+    return out;
+  }
+  if (v === null || typeof v !== 'object') return v;
+  if ('$rng' in v) return (await lib('math/random')).createRng(v.$rng);
+  if ('$noise' in v) return (await lib('math/random')).createNoise(v.$noise);
+  if ('$memoryStorage' in v) {
+    const store = (await lib('persistence/save')).memoryStorage();
+    if (v.$memoryStorage && typeof v.$memoryStorage === 'object') for (const [k, x] of Object.entries(v.$memoryStorage)) store.setItem(k, x);
+    return store;
+  }
+  if ('$fn' in v) {
+    const fn = FNS[v.$fn];
+    if (!fn) throw new Error(`unknown $fn ${v.$fn}`);
+    return fn;
+  }
+  if ('$var' in v) {
+    if (!(v.$var in ctx.vars)) throw new Error(`unknown $var ${v.$var}`);
+    return ctx.vars[v.$var];
+  }
+  if ('$object' in v) return new THREE.Object3D();
+  if ('$view' in v) return (await lib('camera/camera')).VIEW_PRESETS[v.$view];
+  if ('$self' in v) {
+    if (!ctx.self) throw new Error('$self used outside a stateful case');
+    return ctx.self;
+  }
+  if ('$camera' in v) return new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
+  if ('$mesh' in v) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
+    return mesh;
+  }
+  if ('$grid' in v) {
+    const nav = await lib('navigation/nav');
+    const g = nav.createGrid(v.$grid.width, v.$grid.height);
+    for (const [x, y] of v.$grid.walls ?? []) nav.setCost(g, x, y, 0);
+    return g;
+  }
+  if ('$node' in v) {
+    // Nodes are cached per case by their spec, so a stateful node (repeat, cooldown) keeps its memory across steps.
+    const key = JSON.stringify(v);
+    if (ctx.nodes.has(key)) return ctx.nodes.get(key);
+    const bt = await lib('ai/behavior');
+    let node;
+    if (v.$node === 'action') node = bt.action(await resolveValue(v.act, ctx));
+    else {
+      const kids = await Promise.all((v.children ?? []).map((c) => resolveValue(c, ctx)));
+      if (v.$node === 'sequence') node = bt.sequence(...kids);
+      else if (v.$node === 'selector') node = bt.selector(...kids);
+      else if (v.$node === 'inverter') node = bt.inverter(kids[0]);
+      else if (v.$node === 'repeat') node = bt.repeat(v.times, kids[0]);
+      else throw new Error(`unknown $node ${v.$node}`);
+    }
+    ctx.nodes.set(key, node);
+    return node;
+  }
+  const out = {};
+  for (const [k, x] of Object.entries(v)) out[k] = await resolveValue(x, ctx);
+  return out;
+}
+
 function near(actual, expected, tol, where) {
+  if (expected !== null && typeof expected === 'object' && !Array.isArray(expected) && '$length' in expected) {
+    if (!actual || typeof actual.length !== 'number') throw new Error(`${where}: expected a length, got ${JSON.stringify(actual)}`);
+    near(actual.length, expected.$length, tol, `${where}.length`);
+    return;
+  }
   if (typeof expected === 'number') {
     if (typeof actual !== 'number' || !Number.isFinite(actual) || Math.abs(actual - expected) > tol) throw new Error(`${where}: expected ${expected}, got ${actual}`);
     return;
@@ -36,6 +151,56 @@ function near(actual, expected, tol, where) {
     return;
   }
   if (actual !== expected) throw new Error(`${where}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
+}
+
+/** Converts a value to a comparable plain form: typed arrays become arrays, Maps become objects. */
+function plain(v) {
+  if (ArrayBuffer.isView(v)) return Array.from(v);
+  if (v instanceof Map) return Object.fromEntries(v);
+  if (v && v.isColor) return v.getHex();
+  return v;
+}
+
+async function runCall(impl, c, tol, moduleFolder, ctx) {
+  const mod = c.module ? await lib(c.module) : impl;
+  const fn = mod[c.call];
+  if (typeof fn !== 'function') throw new Error(`${c.id}: no exported function ${c.call}`);
+  const args = await resolveValue(c.args ?? [], ctx);
+  near(plain(await fn(...args)), c.expect, tol, c.id);
+  void moduleFolder;
+}
+
+async function runConstruct(impl, c, tol, ctx) {
+  const spec = c.construct;
+  const mod = spec.module ? await lib(spec.module) : impl;
+  const C = mod[spec.fn];
+  if (typeof C !== 'function') throw new Error(`${c.id}: no exported ${spec.fn}`);
+  const args = await resolveValue(spec.args ?? [], ctx);
+  ctx.self = spec.new ? new C(...args) : C(...args);
+  for (const [i, step] of c.steps.entries()) {
+    const where = `${c.id}#${i}`;
+    if (step.fn) {
+      const m = step.module ? await lib(step.module) : impl;
+      const fn = m[step.fn];
+      if (typeof fn !== 'function') throw new Error(`${where}: no exported function ${step.fn}`);
+      const args = await resolveValue(step.args ?? [], ctx);
+      const r = fn(...args);
+      if (step.save) ctx.vars[step.save] = r;
+      if (step.expect !== undefined) near(plain(r), step.expect, tol, where);
+    } else if (step.method) {
+      if (typeof ctx.self[step.method] !== 'function') throw new Error(`${where}: no method ${step.method}`);
+      const args = await resolveValue(step.args ?? [], ctx);
+      const r = ctx.self[step.method](...args);
+      if (step.save) ctx.vars[step.save] = r;
+      if (step.expect !== undefined) near(plain(r), step.expect, tol, where);
+    } else if (step.get) {
+      near(plain(ctx.self[step.get]), step.expect, tol, where);
+    } else if (step.set) {
+      Object.assign(ctx.self, await resolveValue(step.set, ctx));
+    } else {
+      throw new Error(`${where}: a step needs fn, method or get`);
+    }
+  }
 }
 
 function runHealth(impl, c, tol) {
@@ -63,46 +228,21 @@ function runVoices(impl, c, tol) {
   });
 }
 
-/**
- * A generic stateful case: `construct` names an exported function (called, or used with `new` when
- * `construct.new` is true) and `steps` act on the object: `method` calls a method (its result is
- * checked against `expect` when given), `get` reads a property.
- */
-function runConstruct(impl, c, tol) {
-  const C = impl[c.construct.fn];
-  if (typeof C !== 'function') throw new Error(`${c.id}: no exported ${c.construct.fn}`);
-  const obj = c.construct.new ? new C(...(c.construct.args ?? [])) : C(...(c.construct.args ?? []));
-  c.steps.forEach((step, i) => {
-    const where = `${c.id}#${i}`;
-    let got;
-    if (step.method) {
-      if (typeof obj[step.method] !== 'function') throw new Error(`${where}: no method ${step.method}`);
-      got = obj[step.method](...(step.args ?? []));
-    } else if (step.get) {
-      got = obj[step.get];
-    } else {
-      throw new Error(`${where}: a step needs method or get`);
-    }
-    if (step.expect !== undefined) near(got, step.expect, tol, where);
-  });
-}
-
 /** Runs one fixtures file. Returns counts and the failures, one per failing case. */
 export async function runFixtureFile(file) {
   const fx = JSON.parse(readFileSync(file, 'utf8'));
+  const folder = path.relative(base, path.dirname(file));
   const impl = await import(pathToFileURL(path.join(path.dirname(file), 'implementation.ts')).href);
   const tol = fx.tolerance ?? 0;
   const failures = [];
   let passed = 0, skipped = 0;
   for (const c of fx.cases) {
+    const ctx = { self: undefined, vars: {}, nodes: new Map() };
     try {
-      if (c.call) {
-        const fn = impl[c.call];
-        if (typeof fn !== 'function') throw new Error(`${c.id}: no exported function ${c.call}`);
-        near(fn(...c.args), c.expect, tol, c.id);
-      } else if (c.scenario === 'health') runHealth(impl, c, tol);
+      if (c.call) await runCall(impl, c, tol, folder, ctx);
+      else if (c.scenario === 'health') runHealth(impl, c, tol);
       else if (c.scenario === 'voices') runVoices(impl, c, tol);
-      else if (c.construct) runConstruct(impl, c, tol);
+      else if (c.construct) await runConstruct(impl, c, tol, ctx);
       else { skipped++; continue; }
       passed++;
     } catch (e) {

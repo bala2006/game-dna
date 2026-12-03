@@ -1,0 +1,56 @@
+{
+  "module": "kit/input",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "stick-inside-deadzone-reads-zero",
+      "call": "radialDeadzone",
+      "args": [
+        0.05,
+        0.05,
+        0.15
+      ],
+      "expect": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "full-deflection-is-kept",
+      "call": "radialDeadzone",
+      "args": [
+        1,
+        0,
+        0.15
+      ],
+      "expect": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "key-code-to-letter",
+      "call": "keyLabel",
+      "args": [
+        "KeyW"
+      ],
+      "expect": "W"
+    },
+    {
+      "id": "arrow-key-to-symbol",
+      "call": "keyLabel",
+      "args": [
+        "ArrowUp"
+      ],
+      "expect": "↑"
+    },
+    {
+      "id": "space-key-keeps-its-name",
+      "call": "keyLabel",
+      "args": [
+        "Space"
+      ],
+      "expect": "Space"
+    }
+  ]
+}

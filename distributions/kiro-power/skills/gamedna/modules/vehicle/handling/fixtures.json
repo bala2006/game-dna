@@ -1,0 +1,149 @@
+{
+  "module": "kit/handling",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "throttle-from-rest-accelerates-forward",
+      "construct": {
+        "fn": "createVehicleState",
+        "args": [
+          0,
+          0,
+          0
+        ]
+      },
+      "steps": [
+        {
+          "fn": "stepVehicle",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "steer": 0,
+              "throttle": 1,
+              "brake": 0,
+              "drift": false
+            },
+            {
+              "top": 20,
+              "accel": 10,
+              "accelFade": 0,
+              "reverseThrottle": 1,
+              "brake": 20,
+              "reverseAccel": 10,
+              "reverseTop": 5,
+              "coast": 0,
+              "pedalDeadzone": 0.05,
+              "overspeedBleed": 0,
+              "steerRate": 10,
+              "yaw": 2,
+              "yawSpeed": 5,
+              "yawFade": 0,
+              "driftYaw": 1,
+              "gripKeep": 1,
+              "gripGain": 0,
+              "driftKeep": 1
+            },
+            0.5,
+            {
+              "accel": 0,
+              "slip": 0,
+              "yawRate": 0,
+              "latAccel": 0
+            }
+          ],
+          "expect": {
+            "accel": 10,
+            "slip": 0,
+            "yawRate": 0,
+            "latAccel": 0
+          }
+        },
+        {
+          "get": "vz",
+          "expect": 5
+        },
+        {
+          "get": "z",
+          "expect": 2.5
+        },
+        {
+          "get": "speed",
+          "expect": 5
+        }
+      ]
+    },
+    {
+      "id": "steering-turns-heading-at-speed",
+      "construct": {
+        "fn": "createVehicleState",
+        "args": [
+          0,
+          0,
+          0
+        ]
+      },
+      "steps": [
+        {
+          "set": {
+            "vz": 10,
+            "speed": 10
+          }
+        },
+        {
+          "fn": "stepVehicle",
+          "args": [
+            {
+              "$self": true
+            },
+            {
+              "steer": 1,
+              "throttle": 0,
+              "brake": 0,
+              "drift": false
+            },
+            {
+              "top": 20,
+              "accel": 10,
+              "accelFade": 0,
+              "reverseThrottle": 1,
+              "brake": 20,
+              "reverseAccel": 10,
+              "reverseTop": 5,
+              "coast": 0,
+              "pedalDeadzone": 0.05,
+              "overspeedBleed": 0,
+              "steerRate": 10,
+              "yaw": 2,
+              "yawSpeed": 5,
+              "yawFade": 0,
+              "driftYaw": 1,
+              "gripKeep": 1,
+              "gripGain": 0,
+              "driftKeep": 1
+            },
+            0.1,
+            {
+              "accel": 0,
+              "slip": 0,
+              "yawRate": 0,
+              "latAccel": 0
+            }
+          ],
+          "expect": {
+            "yawRate": 2
+          }
+        },
+        {
+          "get": "steer",
+          "expect": 1
+        },
+        {
+          "get": "heading",
+          "expect": 0.2
+        }
+      ]
+    }
+  ]
+}

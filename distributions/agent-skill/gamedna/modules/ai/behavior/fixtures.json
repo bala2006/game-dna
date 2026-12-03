@@ -1,0 +1,273 @@
+{
+  "module": "kit/behavior",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "sequence-stops-at-first-failure",
+      "construct": {
+        "module": "ai/behavior",
+        "fn": "createBtRun",
+        "args": [
+          {}
+        ]
+      },
+      "steps": [
+        {
+          "fn": "tickTree",
+          "module": "ai/behavior",
+          "args": [
+            {
+              "$node": "sequence",
+              "children": [
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                },
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "failure"
+                  }
+                },
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "$self": true
+            }
+          ],
+          "expect": "failure"
+        }
+      ]
+    },
+    {
+      "id": "selector-stops-at-first-success",
+      "construct": {
+        "module": "ai/behavior",
+        "fn": "createBtRun",
+        "args": [
+          {}
+        ]
+      },
+      "steps": [
+        {
+          "fn": "tickTree",
+          "module": "ai/behavior",
+          "args": [
+            {
+              "$node": "selector",
+              "children": [
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "failure"
+                  }
+                },
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                },
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "failure"
+                  }
+                }
+              ]
+            },
+            {
+              "$self": true
+            }
+          ],
+          "expect": "success"
+        }
+      ]
+    },
+    {
+      "id": "running-child-keeps-sequence-running",
+      "construct": {
+        "module": "ai/behavior",
+        "fn": "createBtRun",
+        "args": [
+          {}
+        ]
+      },
+      "steps": [
+        {
+          "fn": "tickTree",
+          "module": "ai/behavior",
+          "args": [
+            {
+              "$node": "sequence",
+              "children": [
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                },
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "running"
+                  }
+                },
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "$self": true
+            }
+          ],
+          "expect": "running"
+        }
+      ]
+    },
+    {
+      "id": "inverter-flips-success-and-failure",
+      "construct": {
+        "module": "ai/behavior",
+        "fn": "createBtRun",
+        "args": [
+          {}
+        ]
+      },
+      "steps": [
+        {
+          "fn": "tickTree",
+          "module": "ai/behavior",
+          "args": [
+            {
+              "$node": "inverter",
+              "children": [
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "$self": true
+            }
+          ],
+          "expect": "failure"
+        },
+        {
+          "fn": "tickTree",
+          "module": "ai/behavior",
+          "args": [
+            {
+              "$node": "inverter",
+              "children": [
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "failure"
+                  }
+                }
+              ]
+            },
+            {
+              "$self": true
+            }
+          ],
+          "expect": "success"
+        }
+      ]
+    },
+    {
+      "id": "repeat-needs-three-successes",
+      "construct": {
+        "module": "ai/behavior",
+        "fn": "createBtRun",
+        "args": [
+          {}
+        ]
+      },
+      "steps": [
+        {
+          "fn": "tickTree",
+          "module": "ai/behavior",
+          "args": [
+            {
+              "$node": "repeat",
+              "times": 3,
+              "children": [
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "$self": true
+            }
+          ],
+          "expect": "running"
+        },
+        {
+          "fn": "tickTree",
+          "module": "ai/behavior",
+          "args": [
+            {
+              "$node": "repeat",
+              "times": 3,
+              "children": [
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "$self": true
+            }
+          ],
+          "expect": "running"
+        },
+        {
+          "fn": "tickTree",
+          "module": "ai/behavior",
+          "args": [
+            {
+              "$node": "repeat",
+              "times": 3,
+              "children": [
+                {
+                  "$node": "action",
+                  "act": {
+                    "$fn": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "$self": true
+            }
+          ],
+          "expect": "success"
+        }
+      ]
+    }
+  ]
+}

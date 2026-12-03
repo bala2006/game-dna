@@ -1,0 +1,200 @@
+{
+  "module": "kit/save",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "save-read-clear-round-trip",
+      "construct": {
+        "fn": "createSaveSystem",
+        "args": [
+          {
+            "key": "slot",
+            "version": 2,
+            "migrations": {
+              "1": {
+                "$fn": "migrateV1"
+              }
+            },
+            "storage": {
+              "$memoryStorage": true
+            },
+            "validate": {
+              "$fn": "isSaveV2"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "read",
+          "expect": {
+            "ok": false,
+            "problem": "missing",
+            "version": null
+          }
+        },
+        {
+          "method": "save",
+          "args": [
+            {
+              "score": 10,
+              "lives": 3
+            }
+          ],
+          "expect": true
+        },
+        {
+          "method": "read",
+          "expect": {
+            "ok": true,
+            "version": 2,
+            "migratedFrom": null,
+            "data": {
+              "score": 10,
+              "lives": 3
+            }
+          }
+        },
+        {
+          "method": "clear"
+        },
+        {
+          "method": "read",
+          "expect": {
+            "ok": false,
+            "problem": "missing",
+            "version": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "version-1-slot-is-migrated-on-load",
+      "construct": {
+        "fn": "createSaveSystem",
+        "args": [
+          {
+            "key": "slot",
+            "version": 2,
+            "migrations": {
+              "1": {
+                "$fn": "migrateV1"
+              }
+            },
+            "storage": {
+              "$memoryStorage": {
+                "slot": "gds:1:d12710c9:{\"score\":10}"
+              }
+            },
+            "validate": {
+              "$fn": "isSaveV2"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "read",
+          "expect": {
+            "ok": true,
+            "version": 2,
+            "migratedFrom": 1,
+            "data": {
+              "score": 10,
+              "lives": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "edited-slot-fails-its-checksum",
+      "construct": {
+        "fn": "createSaveSystem",
+        "args": [
+          {
+            "key": "slot",
+            "version": 2,
+            "migrations": {
+              "1": {
+                "$fn": "migrateV1"
+              }
+            },
+            "storage": {
+              "$memoryStorage": {
+                "slot": "gds:1:d12710c9:{\"score\":99}"
+              }
+            },
+            "validate": {
+              "$fn": "isSaveV2"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "read",
+          "expect": {
+            "ok": false,
+            "problem": "checksum",
+            "version": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "unrecognized-text-is-malformed",
+      "construct": {
+        "fn": "createSaveSystem",
+        "args": [
+          {
+            "key": "slot",
+            "version": 2,
+            "storage": {
+              "$memoryStorage": {
+                "slot": "not a save"
+              }
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "read",
+          "expect": {
+            "ok": false,
+            "problem": "malformed",
+            "version": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "newer-version-is-refused-not-downgraded",
+      "construct": {
+        "fn": "createSaveSystem",
+        "args": [
+          {
+            "key": "slot",
+            "version": 2,
+            "storage": {
+              "$memoryStorage": {
+                "slot": "gds:3:f17d9459:{\"score\":1,\"lives\":3}"
+              }
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "read",
+          "expect": {
+            "ok": false,
+            "problem": "future-version",
+            "version": 3
+          }
+        }
+      ]
+    }
+  ]
+}

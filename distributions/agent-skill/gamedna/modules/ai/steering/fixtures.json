@@ -1,0 +1,166 @@
+{
+  "module": "kit/steering",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "id": "seek-full-speed-toward-target",
+      "call": "seek",
+      "args": [
+        {
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        5
+      ],
+      "expect": {
+        "x": 5,
+        "y": 0
+      }
+    },
+    {
+      "id": "seek-steers-away-from-current-velocity",
+      "call": "seek",
+      "args": [
+        {
+          "x": 0,
+          "y": 0,
+          "vx": 2,
+          "vy": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        5
+      ],
+      "expect": {
+        "x": 3,
+        "y": 0
+      }
+    },
+    {
+      "id": "arrive-slows-inside-slow-radius",
+      "call": "arrive",
+      "args": [
+        {
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        5,
+        4
+      ],
+      "expect": {
+        "x": 2.5,
+        "y": 0
+      }
+    },
+    {
+      "id": "flee-outside-panic-radius-is-zero",
+      "call": "flee",
+      "args": [
+        {
+          "x": 6,
+          "y": 0,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        4,
+        {
+          "x": 99,
+          "y": 99
+        },
+        5
+      ],
+      "expect": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "flee-inside-panic-radius-runs-away",
+      "call": "flee",
+      "args": [
+        {
+          "x": 1,
+          "y": 0,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        4,
+        {
+          "x": 99,
+          "y": 99
+        },
+        5
+      ],
+      "expect": {
+        "x": 4,
+        "y": 0
+      }
+    },
+    {
+      "id": "combined-force-is-capped",
+      "call": "combine",
+      "args": [
+        [
+          [
+            {
+              "x": 3,
+              "y": 4
+            },
+            1
+          ]
+        ],
+        2
+      ],
+      "expect": {
+        "x": 1.2,
+        "y": 1.6
+      }
+    },
+    {
+      "id": "integrate-caps-speed-and-moves",
+      "call": "integrate",
+      "args": [
+        {
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        5,
+        0.5
+      ],
+      "expect": {
+        "x": 2.5,
+        "y": 0,
+        "vx": 5,
+        "vy": 0
+      }
+    }
+  ]
+}

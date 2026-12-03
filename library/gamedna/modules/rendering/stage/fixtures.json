@@ -1,0 +1,36 @@
+{
+  "module": "kit/stage",
+  "tolerance": 0,
+  "cases": [
+    {
+      "id": "hue-0-full-saturation-is-red",
+      "call": "hsv",
+      "args": [
+        0,
+        1,
+        1
+      ],
+      "expect": 16711680
+    },
+    {
+      "id": "hue-120-is-green",
+      "call": "hsv",
+      "args": [
+        120,
+        1,
+        1
+      ],
+      "expect": 65280
+    },
+    {
+      "id": "hue-240-is-blue",
+      "call": "hsv",
+      "args": [
+        240,
+        1,
+        1
+      ],
+      "expect": 255
+    }
+  ]
+}
