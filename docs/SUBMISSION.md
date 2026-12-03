@@ -18,7 +18,7 @@ Reading key:
 
 **What it does.** GameDNA 3.0 is a portable game-development library for Kiro and other coding agents. A single discoverable root skill directs the host to a generated registry of 22 domain skills, 32 TypeScript reference modules, 12 roles (Director, Producer and ten specialists), and six engine profiles. Detailed knowledge is read as needed. For compatible projects the agent can reuse the source; for other languages it can port behavior using the colocated guidance and fixtures. Host-native subagents can receive scoped tasks when supported. The library itself never runs a model.
 
-**How to use it.** Clone the repository and run `node scripts/install.mjs --host kiro --project ./my-game` against an existing folder. Open that folder in Kiro and request game work. The global skill-only installation is also available. See the installation guide for the optional Kiro Power and alternative hosts. Native 3.0 activation and delegation still require live verification.
+**How to use it.** Clone the repository and run `node scripts/install.mjs --host kiro --project ./my-game` against an existing folder. Open that folder in Kiro and request game work. Global installation for IDE and CLI is also available, with specialist profiles by default. See the installation guide for the optional Kiro Power and alternative hosts. Native 3.0 activation and delegation still require live verification.
 
 **Two or more applications.** Gravity Shift, Neon Survivor, Ridgeline Racer and Trail Walk share the GameDNA foundation and are published on the project website. They were originally developed with 2.0 and build against the current Kit; they are not new 3.0 host-activation experiments.
 
@@ -56,9 +56,9 @@ The historical 2.0 benchmark in `evaluations/real-world/` compared two games bui
 
 ## <span style="color:#B84D73">🤖 4. How Kiro was used</span>
 
-The repository preserves the original Kiro-driven MVP and 2.0 specs, steering rules, regression hooks, demo specifications and benchmark records. Kiro Web sessions and native subagents are described in the historical submission and provenance records. In 3.0 the Kiro adapter generates project-scoped custom agents, and the skill distribution exposes one root entry point. The optional generated Power is an alternative to native skill installation.
+The repository preserves the original Kiro-driven MVP and 2.0 specs, steering rules, regression hooks, demo specifications and benchmark records. Kiro Web sessions and native subagents are described in the historical submission and provenance records. In 3.0 the Kiro adapter generates global and project-scoped custom agents, and the skill distribution exposes one root entry point. The optional generated Power is an alternative to native skill installation.
 
-The entrant must append the actual tools, sessions and contributions used for the 3.0 migration and final verification. Do not imply that a non-Kiro contribution was made with Kiro. The final live demonstration should show the Kiro interface, natural-language activation, selective reads, implementation, delegation when used, and actual checks. Historical proof is preserved in the archive and Git history.
+The current Kiro documentation was rechecked on 4 December 2026: global and project custom agents are supported in IDE/CLI, and the generated Director declares the named subagent selectors. The entrant must append the actual tools, sessions and contributions used for the 3.0 migration and final verification. Do not imply that a non-Kiro contribution was made with Kiro. The final live demonstration should show the Kiro interface, natural-language activation, selective reads, implementation, delegation when used, and actual checks. Historical proof is preserved in the archive and Git history.
 
 ## <span style="color:#B84D73">📋 5. Submission checklist</span>
 

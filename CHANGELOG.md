@@ -34,6 +34,7 @@
 
 - Unified release version metadata, preserved independently versioned modules, corrected the library schema path, and added complete MIT notices to standalone skill and Kit distributions.
 - Updated the Kiroween submission text and distinguished 2.0 historical evidence from 3.0 checks.
+- Enabled Kiro global specialist profiles using the current documented scope and root skill name; the Director exposes named native subagent selectors. Added routing regressions for camera, vehicle, enemy AI, audio and performance.
 
 ### Not done
 

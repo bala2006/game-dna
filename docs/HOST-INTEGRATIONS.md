@@ -14,7 +14,7 @@ Reading key:
 
 | Host | Skill location | Agent location and format | Native discovery |
 |---|---|---|---|
-| Kiro | `.kiro/skills/gamedna/` (project); `~/.kiro/skills/gamedna/` (user) | `.kiro/agents/*.json`, project only | Documented: skills load when the request matches the description |
+| Kiro | `.kiro/skills/gamedna/` (project); `~/.kiro/skills/gamedna/` (user) | `.kiro/agents/*.json` (project); `~/.kiro/agents/*.json` (user) | Documented: skills load when the request matches the description |
 | Codex | `.agents/skills/gamedna/` (repository); `~/.agents/skills/gamedna/` (user) | `.codex/agents/*.toml` (project), `~/.codex/agents/*.toml` (user) | Documented: scans `.agents/skills` up to the repository root |
 | Claude Code | `.claude/skills/gamedna/` (project); `~/.claude/skills/gamedna/` (user) | `.claude/agents/*.md` (project), `~/.claude/agents/*.md` (user) | Documented: loads personal and project skills |
 | Generic | Any folder you choose | None | Unknown. Load `SKILL.md` by hand when needed. |
@@ -29,4 +29,4 @@ Create `integrations/<host>/adapter.mjs` with the same shape as the existing ada
 
 - No live session in Kiro, Codex or Claude Code has activated the installed GameDNA skill. The installer tests only check files on disk.
 - The Kiro Power is an alternative to the skill install. Installing both lists GameDNA twice. Kiro's documentation says a workspace skill overrides a global one with the same name, which avoids the double listing only inside one scope.
-- Kiro agents are documented for the workspace only, so the installer installs them into projects and not for the user.
+- Kiro IDE and CLI document global and project custom agents; Web uses project agents. Both installer scopes register roles unless `--no-agents` is used. See <https://kiro.dev/docs/custom-agents/> and <https://kiro.dev/docs/custom-agents/configuration-reference/>. Live tests remain pending.

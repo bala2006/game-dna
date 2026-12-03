@@ -22,7 +22,7 @@ Coding agents know a lot of general programming and very little about game-speci
 
 | Host | Install | Automatic activation |
 |---|---|---|
-| Kiro | `--host kiro --global` (skill only) or `--project` (with roles) | Documented skill discovery, plus JSON custom agents |
+| Kiro | `--host kiro --global` or `--project` | Documented skill discovery, plus JSON custom agents |
 | OpenAI Codex | `--host codex --global` or `--project` | Documented skill discovery, plus TOML custom agents |
 | Claude Code | `--host claude-code --global` or `--project` | Documented skill discovery, plus Markdown subagents |
 | Any tool that reads files | `--host generic --target` | Not known. Load `gamedna/SKILL.md` by hand. |
@@ -89,7 +89,7 @@ flowchart TD
   class B,C,D,E,F,G gd
 ```
 
-The root skill's description states the intended triggers. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". No activation test runs yet, so these triggers are not verified in any host.
+The root skill's description states the intended triggers. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". No live activation test runs yet, so these triggers are not verified in any host.
 
 ## Progressive loading
 

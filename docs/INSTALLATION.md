@@ -23,7 +23,7 @@ Run these from the repository root. The examples use `./my-game` as a project fo
 
 | Goal | PowerShell and macOS/Linux command |
 |---|---|
-| Kiro, global skill only | `node scripts/install.mjs --host kiro --global` |
+| Kiro, global skill and agents | `node scripts/install.mjs --host kiro --global` |
 | Kiro, in one project | `node scripts/install.mjs --host kiro --project ./my-game` |
 | Codex, for the user | `node scripts/install.mjs --host codex --global` |
 | Claude Code, for the user | `node scripts/install.mjs --host claude-code --global` |
@@ -40,12 +40,12 @@ The 2.0 command still works: `npm run install:kiro -- --target ../my-game`. It r
 
 | Host | Skill folder | Agent files | Scope |
 |---|---|---|---|
-| Kiro | `.kiro/skills/gamedna/` | `.kiro/agents/*.json` | Project or user (agents project only) |
+| Kiro | `.kiro/skills/gamedna/` | `.kiro/agents/*.json` | Project or user (IDE/CLI; Web uses project files) |
 | Codex | `.agents/skills/gamedna/` | `.codex/agents/*.toml` | Project or user |
 | Claude Code | `.claude/skills/gamedna/` | `.claude/agents/*.md` | Project or user |
 | Generic | `<target>/gamedna/` | None | Any folder |
 
-Kiro global installation exposes the root skill but does not install named custom agents. For named specialists use project installation; otherwise use native generic subagents with role files where available, or sequential focused execution. Do not install both the Power and the skill.
+Kiro IDE and CLI support global custom agents in `~/.kiro/agents/` as well as global skills. The installer registers all 12 roles in either scope by default; use `--no-agents` to install the skill alone. Kiro Web uses project agents. The Director exposes only the named GameDNA subagent selectors, and the generated roles reference the root skill by name. Live activation and delegation remain unverified. Do not install both the Power and the skill.
 
 For user-level installs the base folder is your home folder. Use `--home <dir>` to choose another base.
 

@@ -15,7 +15,7 @@ Reading key:
 
 | Host | Locations | Installer tests | Native discovery | Custom agents | Live activation |
 |---|---|---|---|---|---|
-| Kiro (IDE and CLI) | Skill: `.kiro/skills/gamedna/` or `~/.kiro/skills/gamedna/`. Agents: `.kiro/agents/*.json` (project only) | Passed: files, updates, edits, uninstall, legacy manifest (temporary folders) | Documented in kiro.dev/docs/skills | JSON, documented in kiro.dev/docs/custom-agents | 🚧 Not run. No Kiro session was driven from this repository. |
+| Kiro (IDE and CLI) | Skill: `.kiro/skills/gamedna/` or `~/.kiro/skills/gamedna/`. Agents: `.kiro/agents/*.json` or `~/.kiro/agents/*.json` (IDE/CLI) | Passed: files, updates, edits, uninstall, legacy manifest (temporary folders) | Documented in kiro.dev/docs/skills | JSON, documented in kiro.dev/docs/custom-agents | 🚧 Not run. No Kiro session was driven from this repository. |
 | OpenAI Codex | Skill: `.agents/skills/gamedna/` or `~/.agents/skills/gamedna/`. Agents: `.codex/agents/*.toml` | Passed: placement and TOML content | Documented in developers.openai.com/codex/skills | TOML, documented in the Codex subagents page | 🚧 Not run. Codex is not available in this sandbox. |
 | Claude Code | Skill: `.claude/skills/gamedna/` or `~/.claude/skills/gamedna/`. Agents: `.claude/agents/*.md` | Passed: placement and frontmatter | Documented in code.claude.com/docs/en/skills | Markdown, documented in code.claude.com/docs/en/sub-agents | 🚧 Not run. Claude Code is not available in this sandbox. |
 | Generic Agent Skills folder | Any folder passed with `--target` | Passed: placement and no agent files | Not known. Load `gamedna/SKILL.md` by hand. | None | 🚧 Not applicable without a host. |
