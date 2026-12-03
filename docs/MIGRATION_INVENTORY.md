@@ -99,7 +99,7 @@ Category totals after the move: graphics 3, simulation 4, gameplay 2, animation 
 
 ```mermaid
 flowchart TD
-  A["power/skills (25)"] --> B["library/gamedna/skills by category (23)"]
+  A["power/skills (25)"] --> B["library/gamedna/skills by category (22)"]
   A --> C["engines/threejs and engines/phaser (2)"]
   A --> D["orchestration and agents/director (1)"]
   classDef kiro fill:#6B2038,stroke:#6B2038,color:#FAF7F2
@@ -109,7 +109,7 @@ flowchart TD
   class B,C,D gd
 ```
 
-The diagram splits the 25 skills into 23 category skills, 2 engine profiles and 1 orchestration role. The counts come from the table above.
+The diagram splits the 25 skills into 22 category skills, 2 engine profiles and 1 orchestration role. The counts come from the table above.
 
 ### <span style="color:#9A7B5F">2.2 Specialist agents</span>
 

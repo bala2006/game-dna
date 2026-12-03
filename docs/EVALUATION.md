@@ -77,3 +77,15 @@ The complete configuration took about five times the wall-clock span of ordinary
 - Recall and combined-selection targets with scoped discovery; precision and near-miss targets with global discovery.
 - Human playtesting: none.
 - Each held-out batch was judged once, so run-to-run variance is unknown.
+
+## <span style="color:#B84D73">📊 3.0 evaluation status</span>
+
+The 2.0 results above describe the 2.0 layout, through the 2.0 labels. The scorer maps those labels to 3.0 names, and the dataset is unchanged. Its check passes with 495 cases.
+
+The 3.0 evaluations are defined and not yet run:
+
+- `evaluations/activation/`: whether each host activates GameDNA for game requests only.
+- `evaluations/context-efficiency/`: four arms compared on total and per-agent tokens. See `docs/CONTEXT-EFFICIENCY.md`.
+- `evaluations/portability/`: shared fixtures across targets. Only Phaser and three.js have runs in this repository.
+
+No 3.0 result is reported until a run records the host, version, model, date and raw counts.
