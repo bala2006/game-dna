@@ -87,9 +87,9 @@ Delegation is adaptive. A one-line change runs without delegation. A single syst
 
 ## <span style="color:#B84D73">🏭 4. Reusable code</span>
 
-The reusable TypeScript code is in `library/gamedna/modules/`. It has 24 modules. Each module folder holds its guide, its metadata, its implementation and, where it has one, its test file. `packages/kit/src/` contains one generated facade per module, so `@gamedna/kit/<name>` paths keep working.
+The reusable TypeScript code is in `library/gamedna/modules/`. It has 27 modules. Each module folder holds its guide, its metadata, its implementation and, where it has one, its test file. A module may also hold adapter files for the engine or the browser (`character/rig.ts`, `input/device.ts`, `loop/browser.ts`). `packages/kit/src/` contains one generated facade per module, which re-exports the implementation and its adapters, so `@gamedna/kit/<name>` paths keep working.
 
-The registry lists each module with its runtime, its engine, its dependencies and its tests. Most modules are pure logic. Six modules build three.js objects. Three modules (`character`, `input` and `loop`) keep pure logic and engine or browser code in one file, and splitting them is planned.
+The registry lists each module with its runtime, its engine, its dependencies, its adapters and its tests. Most modules are pure logic. Six modules build three.js objects. The pure implementation of each module may not import three.js unless its runtime is three.js; the validator enforces this.
 
 ## <span style="color:#B84D73">📐 5. Contracts</span>
 
@@ -110,8 +110,7 @@ Host neutrality is enforced. The canonical library may not name a host's paths, 
 
 ## <span style="color:#B84D73">🚧 7. Limits</span>
 
-- Three modules (`character`, `input` and `loop`) still mix pure logic with engine or browser code in one file. Splitting them is planned.
-- The first-person, chase, top-down and camera-shake camera presets, an audio module and a combat module do not exist yet.
+- Camera shake is part of the feedback module. Mixing, music layers and combat beyond health and damage are not built.
 - Unity, Godot and Unreal Engine have profiles only. Their status is `unknown`, because no GameDNA code or tests exist for them.
 - Live activation in Kiro, Codex and Claude Code has not been run. The installer tests check the file layout in temporary folders. They do not prove the hosts discover the files.
 - The evaluation for activation, context use and portability is defined but not yet run. See `docs/EVALUATION.md`.

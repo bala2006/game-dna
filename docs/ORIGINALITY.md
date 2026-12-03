@@ -3,7 +3,7 @@
 > [!NOTE]
 > Paths use the 3.0 layout. Rows about 2.0 record how that release was built, and they remain accurate for it.
 
-This record supports the clean-slate policy in PRD section 1.1 and the release gate in PRD section 14.0. The PRD names this file `docs/originality.md`. `docs/rules.md` section 11 asks for uppercase names for new standard documents, so it is `docs/ORIGINALITY.md`.
+This record supports the clean-slate policy in PRD section 1.1 and the release gate in PRD section 14.0. The PRD names this file the 2.0 originality file (now `docs/ORIGINALITY.md`). `docs/rules.md` section 11 asks for uppercase names for new standard documents, so it is `docs/ORIGINALITY.md`.
 
 Reading key for this document:
 
@@ -99,7 +99,7 @@ Last audit: 30 November 2026. Section 4.1 holds the license audit of that date.
 | Dependency and license inventory | Done | `docs/DEPENDENCY_INVENTORY.md` was checked against `package-lock.json` and the installed `node_modules` on 30 November 2026 (section 4.1) |
 | Third-party notices in the game builds | Done | The app build scripts now add eventemitter3, Vite and the Matter.js, poly-decomp, RBush and Earcut notices to `dist/THIRD_PARTY_LICENSES.txt` (section 4.1, flags 1 and 2) |
 | Asset provenance manifests | Done | Every generated file has generator, version, seed, hash and license |
-| No development bridge in 2.0 | Done | `packages/phaser-adapter`, the apps' dev bridges and `scripts/check-prod-bridge.mjs` were removed. No `__GAMEDNA__` code remains. The 30 November 2026 builds contain no `__GAMEDNA__` string. |
+| No development bridge in 2.0 | Done | `packages/phaser-adapter`, the apps' dev bridges and the 2.0 bridge check (removed in 3.0) were removed. No `__GAMEDNA__` code remains. The 30 November 2026 builds contain no `__GAMEDNA__` string. |
 | Competitor material absent | Done | Neither studied repository is cloned, copied or added as a dependency (`docs/COMPETITIVE_RESEARCH.md` section 4). Searching the repository for their names finds only two descriptive documents. |
 | Website and benchmark harness reviewed | Done | `site/`, `scripts/build-site.mjs` and `evaluations/real-world/harness/` were written in this repository on 30 November 2026 and use no third-party code. The site loads only the Google Fonts listed in section 1. Each hosted benchmark build ships its `THIRD_PARTY_LICENSES.txt` (flag 3) |
 | Remotion license eligibility | Pending | The entrant confirms that the Remotion Free License covers this use (flag 5) |

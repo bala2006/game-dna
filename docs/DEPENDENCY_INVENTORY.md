@@ -130,7 +130,7 @@ The four builds' `package.json` files were checked on 30 November 2026: each pin
 
 ### <span style="color:#9A7B5F">3.3 Demo video tools</span>
 
-The demo video is `video/gamedna-demo.mp4` on branch `video/demo`. It is not on `main`. Version 2 (pull request #5 into `video/demo`) has an MP4 header length of 146.5 seconds (2:26), under the 3:00 limit; version 1 was 167.4 seconds. It has a scene, `kiro`, on how Kiro was used to build GameDNA: specs, steering, hooks and custom agents (`examples/gamedna-demo/spec.voiced.json` in Vox-Style-Motion-mcp). The file is identical to `examples/gamedna-demo/gamedna-demo.mp4` in that repository (same MD5 hash). The tools below were run only to make the video. None of them is in this repository or distributed with GameDNA.
+The demo video is `video/gamedna-demo.mp4` on branch `video/demo`. It is not on `main`. Version 2 (pull request #5 into `video/demo`) has an MP4 header length of 146.5 seconds (2:26), under the 3:00 limit; version 1 was 167.4 seconds. It has a scene, `kiro`, on how Kiro was used to build GameDNA: specs, steering, hooks and custom agents (the 2.0 demo spec (not present in 3.0) in Vox-Style-Motion-mcp). The file is identical to `examples/gamedna-demo/gamedna-demo.mp4` in that repository (same MD5 hash). The tools below were run only to make the video. None of them is in this repository or distributed with GameDNA.
 
 | Tool | Version | License | Use | Source |
 |---|---|---|---|---|
@@ -147,7 +147,7 @@ The demo video is `video/gamedna-demo.mp4` on branch `video/demo`. It is not on 
 | `espeakng-loader` | 0.2.4 | Loader code MIT. It loads the espeak-ng library, which is GPL-3.0-or-later | Pinned in `requirements-tts.txt` | [espeakng-loader on PyPI](https://pypi.org/project/espeakng-loader/); [espeak-ng license](https://github.com/espeak-ng/espeak-ng#license-information) |
 | `soxr` | 1.1.0 | LGPL-2.1-or-later | Pinned in `requirements-converter.txt` | [soxr on PyPI](https://pypi.org/project/soxr/1.1.0/) |
 | `certifi`, `tqdm` | 2026.11.20, 4.70.1 | MPL-2.0; MPL-2.0 AND MIT | Pinned in `requirements-converter.txt` | [certifi on PyPI](https://pypi.org/project/certifi/); [tqdm on PyPI](https://pypi.org/project/tqdm/) |
-| Playwright | 1.65.1 from this repository's checkout | Apache-2.0 | Captures game footage and site screenshots (`examples/gamedna-demo/tools/` in Vox-Style-Motion-mcp) | Section 1 |
+| Playwright | 1.65.1 from this repository's checkout | Apache-2.0 | Captures game footage and site screenshots (the 2.0 demo tools (not present in 3.0) in Vox-Style-Motion-mcp) | Section 1 |
 | faster-whisper, with CTranslate2 | 1.2.1, with CTranslate2 4.9.1 | MIT; MIT | Aligns the narration words with the final audio, for the video's word timings | [faster-whisper on PyPI](https://pypi.org/project/faster-whisper/); [CTranslate2 on PyPI](https://pypi.org/project/ctranslate2/) |
 | Whisper `small.en`, CTranslate2 conversion `Systran/faster-whisper-small.en` | Hugging Face main branch, 30 November 2026 | MIT | Speech model for the alignment | [Model card](https://huggingface.co/Systran/faster-whisper-small.en) |
 

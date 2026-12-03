@@ -122,7 +122,7 @@ Twelve roles exist: Director, Producer and ten specialists. Each specialist has 
 
 ## Reusable TypeScript code
 
-The 24 reference modules in `library/gamedna/modules/` cover math, core loop and events, AI, navigation, collision, vehicles, characters, cameras, feedback, input, inventory, saves, world generation and rendering. Each module folder has a guide, metadata and the implementation. Eleven of the 24 modules also have a colocated test. The `@gamedna/kit/<name>` package paths stay the same. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
+The 27 reference modules in `library/gamedna/modules/` cover math, the core loop and events, AI, navigation, collision, vehicles, characters, cameras and shots, feedback, input, inventory, saves, world generation, rendering, combat health and audio voice limits. Each module folder has a guide, metadata and the implementation. Engine and browser code sits in adapter files beside the pure implementation. Fourteen modules also have a colocated test. The `@gamedna/kit/<name>` package paths stay the same. The starter and the scenario runner support the 2D games. The reference code is the source for ports.
 
 ## Cross-language adaptation
 
@@ -171,7 +171,10 @@ GameDNA is designed to activate for requests like these, read the contract, run 
 
 Verified in this repository:
 
-- 440 unit and integration tests pass, including the installer in temporary folders for every host layout.
+- 477 unit and integration tests pass, including the installer in temporary folders for every host layout and the flattened Kit compiled on its own.
+- 17 of 17 shared fixture cases pass in Python (`evaluations/portability/python/`).
+- The activation dataset is well formed (33 cases). Its checker runs no host.
+- The documentation link check passes, and the catalog is generated from the registry.
 - Typecheck passes.
 - Skill, role, engine, registry and link validators pass. The registry and the distributions match a fresh build.
 - The 495-case skill-selection dataset passes its check.
@@ -186,8 +189,8 @@ Not verified, and not run:
 
 ## Limitations
 
-- Three modules still mix pure logic with engine or browser code in one file: `character` (gait logic with a three.js rig), `input` (pure resolvers with browser listeners) and `loop` (a pure clock with browser hooks). Splitting them is planned.
-- The first-person, chase, top-down and camera-shake camera presets, an audio module and a combat module do not exist yet.
+- Camera shake lives in the feedback module, not a separate camera module. Mixing, music layers and voice limits beyond the voice limiter are not built. Combat covers health and damage only, not hit detection or abilities.
+- Live activation in Kiro, Codex and Claude Code, the context and portability evaluations, and native Unity, Godot and Unreal runs are not done. `docs/COMPATIBILITY.md` lists each one.
 - The 2.0 skill-selection results measured the 2.0 layout. Recall and combined selection were below their targets in 2.0 (see `PENDING.md`).
 - Engine profiles for Unity, Godot and Unreal Engine are guidance only.
 - The Kiro Power and the Kiro skill install both list GameDNA. Install only one.

@@ -46,7 +46,7 @@ flowchart TD
 | Installer: copy, keep user edits, uninstall, dry run, CLI exit codes | `tests/install.test.ts` | 7 |
 | Evaluation dataset (495 cases) and scorer | `tests/evaluation.test.ts`, `npm run check:eval` in CI | 6 |
 | Scope check for files written by a delegated agent | `tests/scope-check.test.ts` | 6 |
-| Game Contracts in typed source | `packages/kit/tests/contracts.test.ts`, the Ridgeline Racer and Trail Walk contract tests | 9 |
+| Game Contracts in typed source | `library/gamedna/modules/core/contracts/implementation.test.ts`, the Ridgeline Racer and Trail Walk contract tests | 9 |
 | Kit modules: 24 modules in `packages/kit/src` | `packages/kit/tests/*.test.ts` | 241 |
 | Demo games: scenarios, property tests, the Gravity Shift squash, Ridgeline audio and reduced motion, Trail Walk and Ridgeline simulation | `examples/*/tests/*.test.ts` | 63 |
 | Deterministic scenario runner, assertions and tuning-parameter checks | `packages/core/tests/*.test.ts` | 22 |
@@ -69,7 +69,7 @@ flowchart TD
 | Ridgeline Racer reduced motion and Kit shadow snapping | Unit tests only; no browser check of the picture | Needs a visual check |
 | Gravity Shift landing squash | Scene test with fake sprites; no browser check | Needs a visual check |
 | Terrain seams and octaves in `heightfieldGeometry` | Normals and positions agree in the Kit tests | Not rendered in a browser |
-| `single-file.mjs` for the Phaser games | Runtime-built loader paths are not inlined, so the packed Phaser games do not load from `file://` | Documented in `library/gamedna/skills/threejs-kit/references/three.md` |
+| `single-file.mjs` for the Phaser games | Runtime-built loader paths are not inlined, so the packed Phaser games do not load from `file://` | Documented in `library/gamedna/engines/threejs/references/three.md` |
 
 ## <span style="color:#B84D73">📊 4. Experimental</span>
 

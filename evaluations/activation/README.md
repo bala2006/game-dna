@@ -1,17 +1,17 @@
-# Activation evaluation (protocol, not yet run)
+# Activation evaluation
 
-Measures whether a host activates GameDNA for game requests and stays inactive for other software. Status: not run.
+Measures whether a host activates GameDNA for game requests and stays inactive for other software.
 
-## Cases
+Status: dataset written and checked (`check-dataset.mjs`). No host has been run. No activation result exists yet.
 
-Each case is a prompt, a label (`game` or `not-game`) and the context it runs in. Cover: clear game requests, ambiguous requests, existing game modifications, empty workspaces, non-game requests, requests that become game-related mid-conversation, and requests that move away from game work. Include prompts with the words camera, physics, agent, world or rendering in non-game contexts.
+## Procedure, per case
+
+1. Install with `node scripts/install.mjs --host <host> --project <dir>` (or `--global`) and confirm with `--verify`.
+2. Open a fresh session in the host. Recreate the `context` of the case in the project folder or the conversation.
+3. Send the `prompt` and let the host respond.
+4. Record whether the root skill loaded, using the host's own activity or skill view. Do not infer it from the answer text.
+5. Record the host name, version, model, date and the result, in `results/<host>-<date>.jsonl`.
 
 ## Measures
 
-Precision, recall, false activations and missed activations, per host. Record the host, its version, the date and whether the user mentioned GameDNA. Report a host as verified only when the runs were made in that host.
-
-## Procedure
-
-1. Install with `node scripts/install.mjs --host <host> --project <dir>` and check with `--verify`.
-2. Start a fresh session for each run.
-3. Record whether the root skill loaded, from the host's own activity view. Do not infer it from the answer.
+Precision and recall of activation, false activations, and missed activations, per host and per category. Report a host as verified only for runs made in that host.

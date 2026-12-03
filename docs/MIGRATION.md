@@ -70,8 +70,8 @@ If you have a fork or a local clone of 2.0:
 
 ## <span style="color:#B84D73">🚧 5. What is not done</span>
 
-- Three modules (`character`, `input`, `loop`) still mix pure logic with engine or browser code in one file. Splitting them is planned.
-- The first-person, chase, top-down and camera-shake presets, an audio module and a combat module do not exist yet.
+- Engine and browser parts of `character`, `input` and `loop` are adapter files beside the pure implementations.
+- New in this release: `combat/health`, `audio/voices` and `camera/shots`. Camera shake stays in `feedback`. Mixing, music layers and combat beyond health and damage are not built.
 - Unity, Godot and Unreal Engine have profiles with status `unknown`. No code or tests exist for them.
 - Live activation in Kiro, Codex and Claude Code has not been run in this repository.
 - The 2.0 evaluation results remain valid for the 2.0 layout only. Activation, context-efficiency and portability evaluations are defined in `docs/EVALUATION.md` and have not been run.

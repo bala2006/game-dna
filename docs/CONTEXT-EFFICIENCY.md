@@ -36,3 +36,16 @@ Count only what the host reports. Label any estimate as an estimate.
 ## <span style="color:#B84D73">📊 3. Status</span>
 
 The comparison in `docs/EVALUATION.md` has four arms: a host without GameDNA, bulk-loaded GameDNA, dynamic loading, and dynamic loading with delegation. None of the arms has been run for 3.0. Delegation can raise total token use, because each agent adds its own work. The evaluation must report total and per-agent use together.
+
+## <span style="color:#B84D73">📊 4. Recorded estimates</span>
+
+`evaluations/context-efficiency/measure.mjs` estimates the knowledge text each arm would hold, for five sample tasks. The estimates are characters divided by four of the files each arm would read. They are not host token counts.
+
+| Measure | Estimated tokens |
+|---|---|
+| Bulk arm: every guide, profile, genre, role and procedure | About 117,000 |
+| Dynamic arm, per task: root, index, one category file, the query result and one guide | About 3,900 to 4,600 |
+
+The dynamic arm is much smaller than the bulk arm because the root and the registry are small and only one guide loads. The delegated arm is higher than the dynamic arm for the same task, because each specialist's role file and packet add to the total. The per-agent context is close to the dynamic arm.
+
+The keyword ranking chose the wrong top skill for some sample tasks (for example, it ranked procedural assets first for an enemy request). That is a limit of the deterministic lookup. The host agent makes the final relevance decision, and the estimate counts only what the lookup returned.

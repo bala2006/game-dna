@@ -34,3 +34,7 @@ Port behavior, not syntax. Check these before you trust a port: coordinate syste
 ## <span style="color:#B84D73">🚧 4. What is unverified</span>
 
 No GameDNA module has been ported to Unity, Godot or Unreal Engine, so no claim about them is verified. The profiles give conventions to check against each engine's documentation and the project's version.
+
+## <span style="color:#B84D73">🧱 5. Verified ports</span>
+
+Python 3.11 ports of `kit/health`, `kit/voices` and `kit/shots` pass all 17 shared fixture cases (`evaluations/portability/python/run_fixtures.py`). The fixtures test behavior: the armor-then-resistance order, the single kill report, the steal rule and tie-break, the per-key cap, pose conventions and the approach time constant. Passing them shows the rules carried over. It does not show that the port matches the reference in every edge case, and no port exists for C#, GDScript or C++.

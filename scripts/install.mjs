@@ -24,10 +24,11 @@ const HOST_NAMES = [...HOST_IDS, 'generic', 'all'];
 
 const USAGE = `usage: install.mjs --host <${HOST_NAMES.join('|')}> (--global | --project <dir> | --target <dir>)
        [--status | --verify | --update | --uninstall] [--dry-run] [--json] [--force] [--no-agents] [--kit] [--home <dir>]
+       install.mjs --detect [--project <dir>] [--home <dir>]
        install.mjs --version`;
 
 function parseArgs(argv) {
-  const opts = { host: null, global: false, project: null, target: null, dryRun: false, json: false, force: false, agents: true, kit: false, home: null, mode: 'install', help: false, version: false };
+  const opts = { detect: false, host: null, global: false, project: null, target: null, dryRun: false, json: false, force: false, agents: true, kit: false, home: null, mode: 'install', help: false, version: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => {
@@ -51,6 +52,7 @@ function parseArgs(argv) {
       case '--update': opts.mode = 'update'; break;
       case '--uninstall': opts.mode = 'uninstall'; break;
       case '--version': opts.version = true; break;
+      case '--detect': opts.detect = true; break;
       case '--help': case '-h': opts.help = true; break;
       default: throw new Error(`unknown option ${a}`);
     }
@@ -107,6 +109,23 @@ export function planFor(target, opts, root = ROOT) {
     for (const rel of listFiles(kitDir)) planned.push({ from: path.join(kitDir, rel), to: `src/kit/${rel}` });
   }
   return planned;
+}
+
+/** Read-only: reports which host folders exist in the home folder and, when given, in a project. Writes nothing. */
+export function detectHosts({ home, project }) {
+  const marks = {
+    kiro: ['.kiro'],
+    codex: ['.codex', '.agents'],
+    'claude-code': ['.claude'],
+  };
+  return Object.entries(marks).map(([host, names]) => {
+    const present = [];
+    for (const n of names) {
+      if (existsSync(path.join(home, n))) present.push(`~/${n}`);
+      if (project && existsSync(path.join(path.resolve(project), n))) present.push(`project/${n}`);
+    }
+    return { host, present };
+  });
 }
 
 function version(root = ROOT) {
@@ -174,6 +193,12 @@ export function main(argv = process.argv.slice(2), { log = console.log, err = co
   }
   if (opts.help) { log(USAGE); return 0; }
   if (opts.version) { log(`gamedna ${version(root)} (installer ${INSTALLER_VERSION})`); return 0; }
+  if (opts.detect) {
+    const report = detectHosts({ home: opts.home ?? home ?? os.homedir(), project: opts.project });
+    if (opts.json) log(JSON.stringify(report, null, 2));
+    else for (const r of report) log(`${r.host}: ${r.present.length ? `found ${r.present.join(', ')}` : 'no folders found'}`);
+    return 0;
+  }
   let hosts;
   const results = [];
   try {

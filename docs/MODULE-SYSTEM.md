@@ -36,11 +36,11 @@ The registry (`registry/modules.json`) lists each module with its guide, its imp
 
 ## <span style="color:#B84D73">🗂 3. Module tests</span>
 
-Each module's tests are listed in its `metadata.json`. Eleven modules have a colocated test file. The other 13 are covered by integration tests in `packages/kit/tests/` that use several modules. All 24 modules are `unit-tested` in the registry. The Kit test checks that every module imports only other modules or three.
+Each module's tests are listed in its `metadata.json`, split into `tests` (in the module folder) and `integrationTests` (repository tests that use several modules). Fourteen modules have a colocated test file. The other tests are integration tests in `packages/kit/tests/`. All 27 modules are `unit-tested` in the registry, and three have shared fixture files.
 
 ## <span style="color:#B84D73">🚧 4. Current limits</span>
 
-- Three modules still keep pure logic and engine or browser code in one file: `character` (gait logic with a three.js rig), `input` (pure resolvers with browser listeners) and `loop` (a pure clock with browser hooks). The split into a logic module and an adapter is planned, not done.
+- The three modules that once mixed logic with engine or browser code now keep the engine part in an adapter file: `character/rig.ts`, `input/device.ts` and `loop/browser.ts`.
 - `input` and `loop` depend on browser APIs for their helpers. The core functions are pure.
-- Missing modules: first-person, chase, top-down and camera-shake presets, an audio module with a voice limit, and a combat module. Each needs code and tests before it is listed.
-- No module has a shared fixtures file yet. The guide names the fixture each module needs before it is ported.
+- Camera shake is part of the feedback module. Combat covers health and damage only. Audio covers the voice limiter only.
+- Fixtures exist for `kit/health`, `kit/voices` and `kit/shots`. Other modules name the fixture they need in their guide before they are ported.

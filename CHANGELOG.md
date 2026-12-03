@@ -16,7 +16,10 @@
 ### Added
 
 - Registry generation (`scripts/build-registry.mjs`) and its freshness check.
-- 24 reference modules under `library/gamedna/modules/`, each with a guide, metadata and implementation. `packages/kit/src` holds generated facades (`scripts/build-kit-facades.mjs`).
+- 27 reference modules under `library/gamedna/modules/`, each with a guide, metadata and implementation. Engine and browser code is in adapter files (`character/rig.ts`, `input/device.ts`, `loop/browser.ts`). `packages/kit/src` holds generated facades (`scripts/build-kit-facades.mjs`).
+- New modules: `combat/health` (hit points, invulnerability, damage formula), `audio/voices` (voice limiter with priority stealing) and `camera/shots` (first-person, third-person, chase, orbit and top-down poses, frame-rate independent smoothing, occlusion pull-in).
+- Language-neutral fixtures for the new modules, a TypeScript fixture runner, and a Python port of the three new modules that passes all 17 fixture cases.
+- Generated capability catalog (`docs/CATALOG.md`), compatibility matrix (`docs/COMPATIBILITY.md`), documentation link checker, activation dataset with checker, context-size estimator, and read-only host detection (`scripts/install.mjs --detect`).
 - The open-world genre profile, a portable contract schema, and contributor templates in `templates/`.
 - Library validation (`scripts/validate-library.mjs`): root budget, role shape, host neutrality, dependency cycles, relative paths and engine evidence.
 - Host adapters under `integrations/` with a shared installer core: manifests, hashes, conflict handling, safe paths and symbolic-link refusal.
@@ -28,7 +31,6 @@
 
 ### Not done
 
-- Three modules still mix pure logic with engine or browser code in one file (`character`, `input`, `loop`).
 - Live activation in Kiro, Codex and Claude Code has not been run.
 - Unity, Godot and Unreal Engine have no code or tests.
 
