@@ -40,7 +40,17 @@ Automatic activation depends on each host. This repository has not yet run a liv
 | Unreal Engine | `unknown` | Guidance only |
 | Custom or no engine | `portable-reference` | Algorithm fixtures |
 
-## Install
+## Install with one prompt (recommended)
+
+Copy this prompt into Kiro, Codex, Claude Code or your preferred coding agent. The agent identifies the host, obtains the official library, installs the root skill and supported specialist profiles, and verifies the installation using its native tools. No manual terminal commands are required when the agent has access and permissions.
+
+```text
+Install GameDNA from https://github.com/bala2006/game-dna for the coding agent I am using. Read INSTALL_FOR_AGENTS.md in the repository and carry out the setup automatically. Prefer a global installation for this host, including its supported specialist agents. If global installation is unavailable, use the supported project scope. Preserve my existing settings, verify the installation, and tell me when it is ready. Do not just give me terminal commands or create a game yet.
+```
+
+See the [agent installation instructions](INSTALL_FOR_AGENTS.md). A host may need a restart or permission approval. Global installation is preferred where supported; cloud-only or unsupported hosts may require project installation or manual skill loading.
+
+## Manual installation (alternative)
 
 Requires Node.js 22.12 or later. Works on Windows, macOS and Linux, without administrator rights.
 

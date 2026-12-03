@@ -320,9 +320,21 @@
     <div class="wrap install">
       <div class="section-head">
         <p class="kicker">Install</p>
-        <h2 id="install-title">Add GameDNA to your game project</h2>
-        <p class="lede">Run the installer from a copy of the GameDNA repository. It needs Node.js 22.12 or later and no API key.</p>
+        <h2 id="install-title">Install GameDNA with one prompt</h2>
+        <p class="lede">Copy the prompt below into Kiro, Codex, Claude Code or another coding agent. It handles the setup using its existing tools and permissions. No API key or manual terminal commands are needed when the host supports installation.</p>
       </div>
+      <div class="code-card paper tape">
+        <div class="sheet sheet--ink on-dark">
+          <div class="code-bar">
+            <p class="kicker">Paste into your coding agent</p>
+            <button class="btn btn--small btn-copy" type="button" id="copy-agent-install" data-copy-target="agent-install-prompt" data-copy-label="Copy prompt">Copy prompt</button>
+          </div>
+          <pre id="agent-install-prompt" class="agent-install-prompt"><code>Install GameDNA from https://github.com/bala2006/game-dna for the coding agent I am using. Read INSTALL_FOR_AGENTS.md in the repository and carry out the setup automatically. Prefer a global installation for this host, including its supported specialist agents. If global installation is unavailable, use the supported project scope. Preserve my existing settings, verify the installation, and tell me when it is ready. Do not just give me terminal commands or create a game yet.</code></pre>
+        </div>
+      </div>
+      <p class="install-agent-help">The agent chooses global installation when supported, or the current project otherwise. It checks for conflicts and verifies its work. Some hosts need a refresh or permission approval. <a href="https://github.com/bala2006/game-dna/blob/main/INSTALL_FOR_AGENTS.md">Agent setup instructions</a>.</p>
+      <details class="manual-install">
+        <summary>Manual terminal installation (alternative)</summary>
       <div class="code-card paper tape">
         <div class="sheet sheet--ink on-dark">
           <div class="code-bar">
@@ -337,6 +349,7 @@ node scripts/install.mjs --host kiro --project ../my-game --dry-run
 node scripts/install.mjs --host kiro --project ../my-game</code></pre>
         </div>
       </div>
+      </details>
       <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
       <div class="install-notes">
         <p><strong>What it adds.</strong> The 22 skills, the Director, Producer and ten specialists, written in the format each host reads. For Kiro IDE and CLI that is custom agents in <code>.kiro/agents/</code> (project) or <code>~/.kiro/agents/</code> (global). Add <code>--kit</code> to copy the Kit source into <code>src/kit/</code>.</p>

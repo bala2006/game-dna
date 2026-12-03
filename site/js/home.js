@@ -115,27 +115,30 @@ async function setUpScoreboard() {
 }
 
 function setUpCopy() {
-  const button = document.getElementById('copy-install');
   const status = document.getElementById('copy-status');
-  if (!button) return;
-  button.addEventListener('click', async () => {
-    const target = document.getElementById(button.dataset.copyTarget ?? '');
-    if (!target) return;
-    const text = target.textContent
-      .split('\n')
-      .filter((line) => !line.trim().startsWith('#'))
-      .join('\n')
-      .trim();
-    try {
-      await navigator.clipboard.writeText(text);
-      button.textContent = 'Copied';
-      if (status) status.textContent = 'Install commands copied to the clipboard.';
-    } catch {
-      button.textContent = 'Select and copy';
-      if (status) status.textContent = 'Copying is blocked in this browser. Select the commands and copy them.';
-    }
-    setTimeout(() => { button.textContent = 'Copy'; }, 2500);
-  });
+  for (const button of document.querySelectorAll('[data-copy-target]')) {
+    const label = button.dataset.copyLabel ?? button.textContent.trim();
+    let reset;
+    button.addEventListener('click', async () => {
+      const target = document.getElementById(button.dataset.copyTarget ?? '');
+      if (!target) return;
+      const text = target.textContent
+        .split('\n')
+        .filter((line) => button.id !== 'copy-install' || !line.trim().startsWith('#'))
+        .join('\n')
+        .trim();
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+        if (status) status.textContent = 'Installation text copied to the clipboard.';
+      } catch {
+        button.textContent = 'Select and copy';
+        if (status) status.textContent = 'Copying is blocked. Select the installation text and copy it.';
+      }
+      reset = setTimeout(() => { button.textContent = label; }, 2500);
+    });
+  }
 }
 
 setUpVideo();

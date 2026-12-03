@@ -2,6 +2,8 @@
 
 GameDNA installs as files. It needs no account, no API key, no server and no background process. The installer is one Node.js script that works on Windows, macOS and Linux, and needs no administrator rights.
 
+**Recommended: install through your agent.** Copy the [one-prompt setup instructions](../INSTALL_FOR_AGENTS.md) into your coding agent. It should identify the host, choose the supported scope, download the official library, run the installer and verify the result. No manual terminal steps are needed when its permissions allow. The commands below are the manual alternative.
+
 Reading key:
 
 | Symbol | Meaning |
