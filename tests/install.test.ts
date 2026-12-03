@@ -52,7 +52,7 @@ describe('path safety', () => {
 });
 
 describe('plans', () => {
-  it('installs one skill entry and the role files for a Kiro project, and no agents globally', () => {
+  it('installs one skill entry and the role files for a Kiro project, and role files globally', () => {
     const project = fresh('plan-kiro');
     const target = resolveTarget('kiro', { project, global: false, target: null, home: null }, {});
     const files = planFor(target, { agents: true, kit: false }, repo).map((p: { to: string }) => p.to);
@@ -60,7 +60,8 @@ describe('plans', () => {
     expect(files.filter((f: string) => f.startsWith('.kiro/agents/')).length).toBe(12);
     expect(files.filter((f: string) => f.endsWith('/SKILL.md')).length).toBe(1);
     const global = resolveTarget('kiro', { project: null, global: true, target: null, home: tmp }, {});
-    expect(planFor(global, { agents: true, kit: false }, repo).some((p: { to: string }) => p.to.startsWith('.kiro/agents/'))).toBe(false);
+    expect(planFor(global, { agents: true, kit: false }, repo).filter((p: { to: string }) => p.to.startsWith('.kiro/agents/'))).toHaveLength(12);
+    expect(planFor(global, { agents: false, kit: false }, repo).some((p: { to: string }) => p.to.startsWith('.kiro/agents/'))).toBe(false);
   });
 
   it('places Codex and Claude Code files in their documented folders', () => {
@@ -185,7 +186,7 @@ describe('installing for user-level hosts', () => {
     expect(existsSync(path.join(home, '.kiro/skills/gamedna/SKILL.md'))).toBe(true);
     expect(existsSync(path.join(home, '.agents/skills/gamedna/SKILL.md'))).toBe(true);
     expect(existsSync(path.join(home, '.claude/skills/gamedna/SKILL.md'))).toBe(true);
-    expect(existsSync(path.join(home, '.kiro/agents'))).toBe(false);
+    expect(existsSync(path.join(home, '.kiro/agents/director.json'))).toBe(true);
   });
 
   it('installs the skill folder to a generic target with no agents', () => {

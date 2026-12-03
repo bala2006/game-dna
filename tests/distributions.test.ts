@@ -46,8 +46,10 @@ describe('generated distributions', () => {
     for (const f of files) {
       const agent = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
       expect(agent.name).toBe(f.replace(/\.json$/, ''));
-      expect(agent.resources).toEqual(['skill://.kiro/skills/gamedna/SKILL.md']);
+      expect(agent.resources).toEqual(['skill://gamedna']);
       expect(agent.includePowers).toBe(false);
+      const delegates = agent.tools.filter((t: string) => t.startsWith('subagent/'));
+      expect(delegates.length).toBe(agent.name === 'director' ? 11 : 0);
       expect(agent.prompt).toContain('GameDNA');
     }
   });

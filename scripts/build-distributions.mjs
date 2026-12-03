@@ -108,7 +108,7 @@ export function buildDistributions(root = ROOT) {
   for (const role of roles) {
     if (!role.id) throw new Error('a role definition has no id');
     const kiroPrompt = rolePrompt(role, { libraryLocations: kiro.libraryLocations });
-    out.set(`distributions/kiro/agents/${role.id}${kiro.agentExtension}`, kiro.renderAgent(role, kiroPrompt, { skillUri: 'skill://.kiro/skills/gamedna/SKILL.md' }));
+    out.set(`distributions/kiro/agents/${role.id}${kiro.agentExtension}`, kiro.renderAgent(role, kiroPrompt, { skillUri: 'skill://gamedna', roleIds: roles.map((r) => r.id) }));
     const codexPrompt = rolePrompt(role, { libraryLocations: codex.libraryLocations });
     out.set(`distributions/codex/agents/${role.id}${codex.agentExtension}`, codex.renderAgent(role, codexPrompt));
     const claudePrompt = rolePrompt(role, { libraryLocations: claude.libraryLocations });
