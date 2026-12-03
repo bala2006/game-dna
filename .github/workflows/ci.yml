@@ -51,8 +51,43 @@ jobs:
           npm run check:activation
       - name: Python ports pass the shared fixtures
         run: npm run check:portability
+      - name: Context estimator routing and accounting
+        run: node evaluations/context-efficiency/measure.mjs
       - name: Unit, property and scenario tests
         run: npx vitest --run --reporter=default --reporter=github-actions
+
+  portability-csharp:
+    name: C# shared fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '9.0.x'
+      - name: Run C# fixture checks
+        run: dotnet run --project evaluations/portability/csharp/GameDna.Portability.csproj
+
+  installer-platforms:
+    name: Installer smoke test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx vitest --run tests/install.test.ts tests/distributions.test.ts
 
   build:
     name: Build and Power Kit freshness
