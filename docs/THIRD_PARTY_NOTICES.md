@@ -14,23 +14,22 @@ Reading key for this document:
 
 ## <span style="color:#B84D73">⚖️ 1. License notices</span>
 
-The four games in `examples/*` are the only builds GameDNA ships. The table lists every third-party component found inside their JavaScript bundles. Section 2 explains how each one was found.
+This section covers the four games in `examples/*`. The separate historical benchmark builds are covered in section 3. The table lists every third-party component found inside their JavaScript bundles. Section 2 explains how each one was found.
 
 | Component | Version | License | Copyright holder | Redistributed in | In `dist/THIRD_PARTY_LICENSES.txt` |
 |---|---|---|---|---|---|
 | Phaser | 3.90.0 | MIT | Richard Davey, Phaser Studio Inc., 2024 | `examples/gravity-shift/dist` and `examples/neon-survivor/dist` | Yes |
-| Matter.js, inside Phaser | 0.20.0 | MIT | Liam Brummitt and contributors | Both Phaser games | No |
-| eventemitter3, inside Phaser | Inlined by Phaser, which declares `^5.0.1`. 5.0.4 is installed | MIT | Arnout Kazemier, 2014 | Both Phaser games | No |
-| Earcut, inside Phaser | 2.2.4 | ISC | Mapbox, 2016 | Both Phaser games | No |
-| poly-decomp, inside Phaser | Not stated in Phaser's source | MIT | Stefan Hedman, 2013 | Both Phaser games | No |
-| RBush, forked as Phaser's `RTree` | Not stated in Phaser's source | MIT | Vladimir Agafonkin | Both Phaser games | No |
+| Matter.js, inside Phaser | 0.20.0 | MIT | Liam Brummitt and contributors | Both Phaser games | Yes (build script) |
+| eventemitter3, inside Phaser | Inlined by Phaser, which declares `^5.0.1`. 5.0.4 is installed | MIT | Arnout Kazemier, 2014 | Both Phaser games | Yes (build script) |
+| Earcut, inside Phaser | 2.2.4 | ISC | Mapbox, 2016 | Both Phaser games | Yes (build script) |
+| poly-decomp, inside Phaser | Not stated in Phaser's source | MIT | Stefan Hedman, 2013 | Both Phaser games | Yes (build script) |
+| RBush, forked as Phaser's `RTree` | Not stated in Phaser's source | MIT | Vladimir Agafonkin | Both Phaser games | Yes (build script) |
 | three.js, including the `three/addons` files the games import | 0.170.0 | MIT | three.js authors, 2010-2024 | `examples/ridgeline-racer/dist` and `examples/trail-walk/dist` | Yes |
-| Vite module preload polyfill, 710 to 738 bytes minified | 7.3.8 | MIT | VoidZero Inc. and Vite contributors, 2019-present | All four games | No |
+| Vite module preload polyfill, 710 to 738 bytes minified | 7.3.8 | MIT | VoidZero Inc. and Vite contributors, 2019-present | All four games | Yes (build script) |
 
-The MIT and ISC licenses require the copyright notice and the permission notice to travel with redistributed copies. Each game build writes the full license text of its engine to `dist/THIRD_PARTY_LICENSES.txt`. The minified bundles keep no license comments, so the notices in Phaser's source files do not reach the build.
+The MIT and ISC licenses require the copyright notice and the permission notice to travel with redistributed copies. Each game build writes the first-party MIT license and the full license text of its engine, Vite and applicable bundled dependencies to `dist/THIRD_PARTY_LICENSES.txt`. The minified bundles keep no license comments, so the notices in Phaser's source files do not reach the build.
 
-> [!WARNING]
-> `dist/THIRD_PARTY_LICENSES.txt` lists only the engine. The six components marked "No" have no notice in the shipped builds yet. Section 1.1 holds their notice texts. The fix belongs in the build scripts in `examples/*/package.json` or `scripts/copy-licenses.mjs`, which this audit did not edit. `docs/ORIGINALITY.md` section 4 tracks it.
+The earlier missing-notice findings were addressed in the build scripts. Phaser builds include eventemitter3, Vite and the bundled Matter.js, poly-decomp, RBush and Earcut notices; three.js builds include Vite. GameDNA 3.0.0 also includes the full first-party MIT license in generated notices and standalone skill and Kit distributions. The latest successful CI built all four games and checked the standalone distribution licenses; a full independent dependency and artifact audit is not claimed.
 
 Playwright, Vitest, TypeScript, tsx, fast-check and Zod are not redistributed. They run only during development and testing. Vite runs at build time, and only its module preload polyfill reaches the bundles. The game builds contain no Zod code and no development bridge. The Phaser games contain no three.js code, and the three.js games contain no Phaser code.
 
@@ -104,7 +103,7 @@ These items are part of the Kiroween submission. None of them is shipped inside 
 | Item | Third-party material | License | Notice needed |
 |---|---|---|---|
 | Project website in `site/`, published with GitHub Pages | Google Fonts Playfair Display, Anton, Courier Prime and Inter, loaded from `fonts.googleapis.com` | SIL Open Font License 1.1 | None while the site links to Google Fonts. The font files are not in this repository. If the site ever hosts the files itself, it must ship each family's `OFL.txt` with them |
-| The four demo games, hosted on the website | The components in section 1 | As in section 1 | Each hosted game keeps its `THIRD_PARTY_LICENSES.txt`, plus the missing notices from section 1 |
-| Four benchmark game builds made by Kiro, hosted on the website | three.js 0.170.0 | MIT | Each hosted build needs three.js's copyright and license text beside it |
+| The four demo games, hosted on the website | The components in section 1 | As in section 1 | Each hosted game keeps its generated `THIRD_PARTY_LICENSES.txt`, including the applicable notices listed in section 1 |
+| Four benchmark game builds made by Kiro, hosted on the website | three.js 0.170.0 | MIT | Each hosted benchmark build ships its `THIRD_PARTY_LICENSES.txt` with three.js and first-party MIT notices |
 | Benchmark harness in `evaluations/real-world/` | Playwright 1.65.1, a root devDependency | Apache-2.0 | None. Playwright runs locally and is not redistributed |
 | 2.0 demo video (removed 3 December 2026; branch `video/demo` deleted) | Rendered with Remotion 4.0.541. Narration made with Kokoro-82M, OpenVoice V2 and Resemble Perth. Encoded with FFmpeg | See `docs/DEPENDENCY_INVENTORY.md` section 3.3 | None for the tools: they were run only to make the video and are not distributed. The MP4 holds rendered pictures and sound, not their code |

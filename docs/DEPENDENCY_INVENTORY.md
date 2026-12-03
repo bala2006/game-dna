@@ -74,7 +74,7 @@ flowchart TD
   class ZOD,THREE,PH,PW game
 ```
 
-Game builds contain the engine each game uses, the Vite module preload polyfill and first-party code. On 30 November 2026, a search of the built JavaScript in `examples/*/dist` found no `zod` code and no development bridge. Each build's `THIRD_PARTY_LICENSES.txt` lists only its engine. `docs/THIRD_PARTY_NOTICES.md` section 1 lists the other third-party code that Phaser's prebuilt file brings into the two Phaser bundles.
+Game builds contain the engine each game uses, the Vite module preload polyfill and first-party code. On 30 November 2026, a search of the built JavaScript in `examples/*/dist` found no `zod` code and no development bridge. Each build's `THIRD_PARTY_LICENSES.txt` now includes its engine, Vite and the relevant bundled notices; GameDNA 3.0.0 also includes the first-party MIT notice. `docs/THIRD_PARTY_NOTICES.md` section 1 lists the other third-party code that Phaser's prebuilt file brings into the two Phaser bundles.
 
 ## <span style="color:#B84D73">🗃️ 3. Submission material outside the games</span>
 

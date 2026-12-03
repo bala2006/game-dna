@@ -62,7 +62,7 @@ The evaluation scorer still accepts the 2.0 names as aliases. The 2.0 dataset an
 
 If you have a fork or a local clone of 2.0:
 
-1. Pull the `feat/gamedna-portable-architecture` branch, or `main` after the pull request is merged.
+1. Pull `main` (the portable architecture was merged in PR #7).
 2. Run `npm ci`.
 3. Remove the 2.0 Kiro installation from your game: delete `.kiro/skills/gamedna-*/`, `.kiro/agents/gamedna-*.md` and `.kiro/steering/gamedna.md` where they came from GameDNA. The installer does this automatically when you run it, but only for files it can prove it installed.
 4. Install 3.0: `node scripts/install.mjs --host kiro --project ./my-game`.

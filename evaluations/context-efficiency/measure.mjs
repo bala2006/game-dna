@@ -59,6 +59,8 @@ const SPECIALIST_PACKET_CHARS = 1200; // a typical packet near 300 tokens, per o
 function measureTask(task) {
   const ranked = rankEntries(skills, task.request).slice(0, 3);
   const top = ranked[0]?.entry;
+  const expected = { camera: 'camera-systems', vehicle: 'vehicle-dynamics', enemy: 'enemy-ai', audio: 'audio-design', performance: 'performance-budgets' }[task.id];
+  if (top?.id !== expected) throw new Error(`${task.id}: expected ${expected}, got ${top?.id ?? 'none'}`);
   const cat = top?.category ?? 'simulation';
   const categoryFile = read(path.join(lib, 'registry', 'categories', `${cat}.json`));
   const queryResult = JSON.stringify(ranked.map((r) => ({ id: r.entry.id, path: r.entry.path, description: r.entry.description })));
@@ -69,8 +71,7 @@ function measureTask(task) {
   const roles = (top?.roles ?? []).slice(0, 2).map((id) => agents.find((a) => a.id === id)).filter(Boolean);
   const specialistChars = roles.map((role) => {
     const roleText = read(path.join(lib, role.path));
-    const domain = role.skills.map((s) => skills.find((k) => k.id === s)).filter(Boolean).slice(0, 1)
-      .reduce((n, k) => n + read(path.join(lib, k.path)).length, 0);
+    const domain = top && role.skills.includes(top.id) ? read(path.join(lib, top.path)).length : 0;
     return { role: role.id, context: roleText.length + domain + SPECIALIST_PACKET_CHARS };
   });
   const delegatedTotal = dynamic + specialistChars.reduce((n, s) => n + s.context, 0);

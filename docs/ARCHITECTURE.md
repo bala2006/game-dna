@@ -110,7 +110,7 @@ Host neutrality is enforced. The canonical library may not name a host's paths, 
 
 ## <span style="color:#B84D73">🚧 7. Limits</span>
 
-- Camera shake is part of the feedback module. Mixing, music layers and combat beyond health and damage are not built.
+- Camera shake has its own module as well as feedback helpers. Mixing, music layers and combat beyond health and damage are not built.
 - Unity, Godot and Unreal Engine have profiles only. Their status is `unknown`, because no GameDNA code or tests exist for them.
 - Live activation in Kiro, Codex and Claude Code has not been run. The installer tests check the file layout in temporary folders. They do not prove the hosts discover the files.
 - The evaluation for activation, context use and portability is defined but not yet run. See `docs/EVALUATION.md`.

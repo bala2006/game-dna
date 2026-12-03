@@ -17,18 +17,10 @@ export function tokenize(text) {
   return [...new Set(String(text).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !STOP.has(w)))];
 }
 
-/** Scores entries by how many query words appear in their id, category, description or topics. */
-export function rankEntries(entries, query, { category } = {}) {
-  const words = tokenize(query);
-  const scored = [];
-  for (const e of entries) {
-    if (category && e.category !== category) continue;
-    const haystack = tokenize([e.id, e.category, e.description, ...(e.topics ?? []), e.title ?? ''].join(' '));
-    const hit = words.filter((w) => haystack.includes(w) || haystack.some((h) => h.startsWith(w)));
-    if (hit.length > 0) scored.push({ score: hit.length, matched: hit, entry: e });
-  }
-  return scored.sort((a, b) => b.score - a.score || (a.entry.id < b.entry.id ? -1 : 1));
-}
+// Weight positive domain metadata, ignore negative cross-references, and normalize common task terms.
+function terms(text){const stop=new Set(['the','and','for','with','use','when','how','that','this','from','into','game','games','make','add','improve','reduce','many','once','they','them','number','playing','player']);const alias={enemies:'enemy',cameras:'camera',sounds:'sound',effects:'effect',frames:'frame',walls:'wall',drifting:'drift',braking:'brake',patrols:'patrol',spikes:'spike',objects:'object',spawning:'spawn',stutters:'stutter',stuttering:'stutter'};return [...new Set(String(text).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!stop.has(w)).map(w=>alias[w]??w))]}
+function expand(words){const groups=[['enemy','patrol','chase','perception'],['sound','audio','mixing','voice'],['frame','spike','stutter','profiling','pooling'],['drift','brake','handling','vehicle']];const out=new Set(words);for(const g of groups)if(g.some(w=>out.has(w)))for(const w of g)out.add(w);return [...out]}
+export function rankEntries(entries,query,{category}={}){const words=terms(query), expanded=expand(words);const scored=[];for(const e of entries){if(category&&e.category!==category)continue;const primary=terms([e.id,e.category,...(e.topics??[]),e.title??''].join(' '));const description=terms(String(e.description??'').split(/\bNot for\b/i)[0]);const scoreFor=w=>primary.includes(w)?5:description.includes(w)?2:0;const matched=words.filter(w=>scoreFor(w)>0);const score=words.reduce((n,w)=>n+scoreFor(w),0)+expanded.filter(w=>!words.includes(w)).reduce((n,w)=>n+scoreFor(w)*0.5,0);if(score>0)scored.push({score,matched,entry:e})}return scored.sort((a,b)=>b.score-a.score||(a.entry.id<b.entry.id?-1:1))}
 
 function main(argv) {
   const json = argv.includes('--json');

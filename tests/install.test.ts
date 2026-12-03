@@ -52,7 +52,7 @@ describe('path safety', () => {
 });
 
 describe('plans', () => {
-  it('installs one skill entry and the role files for a Kiro project, and no agents globally', () => {
+  it('installs one skill entry and the role files for a Kiro project, and role files globally', () => {
     const project = fresh('plan-kiro');
     const target = resolveTarget('kiro', { project, global: false, target: null, home: null }, {});
     const files = planFor(target, { agents: true, kit: false }, repo).map((p: { to: string }) => p.to);
@@ -60,7 +60,8 @@ describe('plans', () => {
     expect(files.filter((f: string) => f.startsWith('.kiro/agents/')).length).toBe(12);
     expect(files.filter((f: string) => f.endsWith('/SKILL.md')).length).toBe(1);
     const global = resolveTarget('kiro', { project: null, global: true, target: null, home: tmp }, {});
-    expect(planFor(global, { agents: true, kit: false }, repo).some((p: { to: string }) => p.to.startsWith('.kiro/agents/'))).toBe(false);
+    expect(planFor(global, { agents: true, kit: false }, repo).filter((p: { to: string }) => p.to.startsWith('.kiro/agents/'))).toHaveLength(12);
+    expect(planFor(global, { agents: false, kit: false }, repo).some((p: { to: string }) => p.to.startsWith('.kiro/agents/'))).toBe(false);
   });
 
   it('places Codex and Claude Code files in their documented folders', () => {
@@ -185,7 +186,7 @@ describe('installing for user-level hosts', () => {
     expect(existsSync(path.join(home, '.kiro/skills/gamedna/SKILL.md'))).toBe(true);
     expect(existsSync(path.join(home, '.agents/skills/gamedna/SKILL.md'))).toBe(true);
     expect(existsSync(path.join(home, '.claude/skills/gamedna/SKILL.md'))).toBe(true);
-    expect(existsSync(path.join(home, '.kiro/agents'))).toBe(false);
+    expect(existsSync(path.join(home, '.kiro/agents/director.json'))).toBe(true);
   });
 
   it('installs the skill folder to a generic target with no agents', () => {
@@ -276,16 +277,27 @@ describe('installed content', () => {
     }
   });
 
-  it('gives every Kiro agent a resource that exists in the installed project', () => {
-    const project = fresh('resources');
-    run(['--host', 'kiro', '--project', project]);
-    const dir = path.join(project, '.kiro/agents');
-    for (const f of readdirSync(dir)) {
+  it.each(['project', 'global'] as const)('resolves named Kiro skill resources and specialists in %s scope', (scope) => {
+    const base = fresh('resources-' + scope);
+    const args = scope === 'project' ? ['--host', 'kiro', '--project', base] : ['--host', 'kiro', '--global', '--home', base];
+    expect(run(args).code).toBe(0);
+    expect(run([...args, '--verify']).code).toBe(0);
+    const skillRoot = path.join(base, '.kiro/skills/gamedna');
+    const root = readFileSync(path.join(skillRoot, 'SKILL.md'), 'utf8');
+    expect(root).toMatch(/^name: gamedna$/m);
+    expect(listFiles(skillRoot).filter((file: string) => file.endsWith('SKILL.md'))).toEqual(['SKILL.md']);
+    const dir = path.join(base, '.kiro/agents');
+    const registry = JSON.parse(readFileSync(path.join(skillRoot, 'registry/agents.json'), 'utf8'));
+    const roleIds = registry.agents.map((role: { id: string }) => role.id).sort();
+    const files = readdirSync(dir);
+    expect(files.sort()).toEqual(roleIds.map((id: string) => id + '.json'));
+    for (const f of files) {
       const agent = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
-      for (const uri of agent.resources as string[]) {
-        const target = uri.replace(/^skill:\/\//, '');
-        expect(existsSync(path.join(project, target)), `${f} -> ${uri}`).toBe(true);
-      }
+      // Kiro 3.0 resources are named skill URIs, not project-relative file paths.
+      expect(agent.resources).toEqual(['skill://gamedna']);
+      expect(agent.name).toBe(f.replace(/\.json$/, ''));
+      const delegates = agent.tools.filter((tool: string) => tool.startsWith('subagent/')).sort();
+      expect(delegates).toEqual(agent.name === 'director' ? roleIds.filter((id: string) => id !== agent.name).map((id: string) => 'subagent/' + id) : []);
     }
   });
 

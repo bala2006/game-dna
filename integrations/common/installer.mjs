@@ -13,7 +13,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-export const INSTALLER_VERSION = '3.0.0-dev';
+export const INSTALLER_VERSION = '3.0.0';
 export const MANIFEST_DIR = '.gamedna';
 
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
