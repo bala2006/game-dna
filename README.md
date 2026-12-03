@@ -1,6 +1,6 @@
 # GameDNA 3.0
 
-Current release candidate: `3.0.0-rc.1`. See [submission readiness](docs/SUBMISSION.md) for the remaining live verification and entrant steps.
+Current version: `3.0.0`. See [submission readiness](docs/SUBMISSION.md) for the remaining live verification and entrant steps.
 
 GameDNA gives your coding agent game development knowledge, reusable game code and specialist roles. Install it once. Keep using your agent as usual. When you ask for game work, the agent finds GameDNA and uses it.
 

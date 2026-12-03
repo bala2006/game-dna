@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.0-rc.1
+## 3.0.0
 
 ### Changed (breaking)
 
@@ -30,7 +30,7 @@
 - Protocols for activation and context efficiency; live host experiments remain unrun. Recorded portability fixture runs are available.
 - Query tool `library/gamedna/scripts/query-registry.mjs`, a deterministic keyword lookup.
 
-### Release candidate cleanup
+### Release cleanup
 
 - Added an agent-first installation prompt, executable setup instructions, and website copy-prompt experience with manual commands as a fallback.
 
