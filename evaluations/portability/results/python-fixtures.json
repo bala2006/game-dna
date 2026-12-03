@@ -174,16 +174,11 @@
       "skips": []
     },
     "kit/inventory": {
-      "passed": 0,
+      "passed": 1,
       "failed": 0,
-      "skipped": 1,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "stacks-fill-then-report-overflow",
-          "reason": "kit/inventory.createInventory is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/random": {
       "passed": 7,
@@ -257,41 +252,23 @@
       ]
     },
     "kit/rooms": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "seed-42-dungeon-shape",
-          "reason": "kit/rooms.generateDungeon is not ported"
-        },
-        {
-          "id": "flood-stops-at-walls",
-          "reason": "kit/rooms.floodDistances is not ported"
-        }
-      ]
+      "skips": []
     },
     "kit/world": {
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2,
+      "skipped": 0,
       "failures": [],
-      "skips": [
-        {
-          "id": "nearest-point-on-closed-path",
-          "reason": "kit/world.createPathIndex is not ported"
-        },
-        {
-          "id": "open-path-length-and-count",
-          "reason": "kit/world.pathFrames is not ported"
-        }
-      ]
+      "skips": []
     }
   },
   "totals": {
-    "passed": 103,
+    "passed": 108,
     "failed": 0,
-    "skipped": 14
+    "skipped": 9
   }
 }

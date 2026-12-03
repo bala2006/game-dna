@@ -27,6 +27,9 @@ import gamedna_systems as sy  # noqa: E402
 import gamedna_feel as fe  # noqa: E402
 import gamedna_nav as nv  # noqa: E402
 import gamedna_more as mo  # noqa: E402
+import gamedna_world as wo  # noqa: E402
+import gamedna_rooms as ro  # noqa: E402
+import gamedna_inventory as iv  # noqa: E402
 
 MODULES = REPO / "library" / "gamedna" / "modules"
 
@@ -56,6 +59,9 @@ PORTS = merge_tables(
     fe.PORTS_FEEL,
     nv.PORTS_NAV,
     mo.PORTS_MORE,
+    wo.PORTS_WORLD,
+    ro.PORTS_ROOMS,
+    iv.PORTS_INVENTORY,
 )
 
 # Named functions the fixtures reference through { "$fn": name }.
