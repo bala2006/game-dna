@@ -25,7 +25,7 @@ Reading key:
 
 | Platform | Node | Installer and unit tests | Browser tests | Status |
 |---|---|---|---|---|
-| Linux | 22.23.4 in this repository | Passed (477 unit tests in total; 26 of them in the installer file) | Passed (8 tests, Chromium) | Verified here |
+| Linux | 22.23.4 in this repository | Passed (recorded unit suite, including installer tests) | Passed (8 tests, Chromium) | Verified here |
 | Linux | 24 | Configured in `.github/workflows/ci.yml` | Not run here | 🚧 Runs in CI on the pull request |
 | Windows | Not run | Not run | Not run | 🚧 The installer uses platform-independent path handling and has a test for backslash paths, but no Windows run exists |
 | macOS | Not run | Not run | Not run | 🚧 No macOS run exists |
@@ -46,8 +46,9 @@ Reading key:
 | Language | Modules covered | Evidence |
 |---|---|---|
 | TypeScript | All 32 modules | Colocated and integration tests. All 32 modules also have shared fixtures, run by the TypeScript fixture runner. |
-| Python 3.11 | `kit/health`, `kit/voices`, `kit/shots` | `evaluations/portability/results/python-fixtures.json`: 22 of 22 fixture cases pass |
-| C#, GDScript, C++ | None | 🚧 No port exists. `dotnet` is installed here, but no C# port has been written or run. |
+| Python 3.11 | 28 of 32 modules with fixture coverage | `evaluations/portability/results/python-fixtures.json`: 108 passed, 0 failed, 9 skipped |
+| C# (.NET 9) | Five modules: random, steering, events, pool and input helpers | `evaluations/portability/results/csharp-fixtures.json`: 24 passed, 0 failed; other modules not ported |
+| GDScript, C++ | None | 🚧 No port or native engine run |
 
 ## <span style="color:#B84D73">🚧 5. What this matrix does not establish</span>
 
