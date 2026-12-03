@@ -21,7 +21,7 @@ const assets: Array<[string, AssetRequest]> = [
 ];
 
 for (const [id, req] of assets) {
-  const { entry, diagnostics } = materializeAsset(root, id, req, { createdWith: 'apps/neon-survivor/scripts/generate-assets.ts' });
+  const { entry, diagnostics } = materializeAsset(root, id, req, { createdWith: 'examples/neon-survivor/scripts/generate-assets.ts' });
   const failed = diagnostics.filter((d) => d.status === 'failed');
   console.log(`${failed.length ? 'FAIL' : 'ok  '} ${entry.file} ${entry.sha256.slice(0, 12)}${failed.length ? ` ${failed.map((d) => d.message).join('; ')}` : ''}`);
   if (failed.length) process.exitCode = 1;

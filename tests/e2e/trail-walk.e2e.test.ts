@@ -24,7 +24,7 @@ const state = (page: Page) => page.evaluate(() => (window as unknown as Win).__g
 const until = (page: Page, fn: (arg: number) => boolean, arg = 0, timeout = 120_000) => page.waitForFunction(fn, arg, { timeout, polling: 100 });
 
 beforeAll(async () => {
-  server = await serveDist(path.join(root, 'apps/trail-walk/dist'));
+  server = await serveDist(path.join(root, 'examples/trail-walk/dist'));
   browser = await launchChromium();
 });
 afterAll(async () => {

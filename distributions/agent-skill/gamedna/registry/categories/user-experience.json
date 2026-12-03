@@ -1,0 +1,84 @@
+{
+  "category": "user-experience",
+  "skills": [
+    {
+      "id": "game-feel",
+      "category": "user-experience",
+      "description": "Impact feedback with numbers. Hit-stop, trauma screen shake, hit flashes, knockback, squash and stretch and easing, keyed to simulation events and honoring reduced motion. Use when hits feel weak, landings flat or effects chaotic. Not for jump arcs (character-movement), damage rules (game-mechanics) or sound (audio-design).",
+      "path": "skills/user-experience/game-feel/GUIDE.md",
+      "owner": "experience-designer",
+      "topics": [
+        "game feel",
+        "hit-stop",
+        "screen shake",
+        "impact feedback",
+        "knockback feel",
+        "squash and stretch"
+      ],
+      "engines": [
+        "portable",
+        "three@0.170",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/feedback",
+        "kit/contracts",
+        "starter",
+        "starter/phaser"
+      ],
+      "requires": [],
+      "related": [
+        "audio-design",
+        "character-movement",
+        "game-mechanics",
+        "hud-and-menus",
+        "procedural-assets"
+      ],
+      "roles": [
+        "experience-designer"
+      ],
+      "notFor": "jump arcs (character-movement), damage rules (game-mechanics) or sound (audio-design).",
+      "verifySummary": "Unit: two `HitStop.request` calls in one tick freeze for the longer one, and no run exceeds `cap`."
+    },
+    {
+      "id": "hud-and-menus",
+      "category": "user-experience",
+      "description": "HUD readouts, prompts, notifications, pause and settings menus that stay readable on phones and desktops, with safe areas, text sizes and accessibility settings. Use when players miss information, the HUD clutters or menus fail on a device. Not for controls (input-and-controls) or impact effects (game-feel).",
+      "path": "skills/user-experience/hud-and-menus/GUIDE.md",
+      "owner": "experience-designer",
+      "topics": [
+        "hud",
+        "menus",
+        "responsive ui",
+        "pause and settings",
+        "notifications",
+        "accessibility"
+      ],
+      "engines": [
+        "portable",
+        "phaser@3.90"
+      ],
+      "kit": [
+        "kit/input",
+        "kit/loop",
+        "starter",
+        "starter/phaser"
+      ],
+      "requires": [],
+      "related": [
+        "art-direction",
+        "game-feel",
+        "input-and-controls",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "experience-designer"
+      ],
+      "notFor": "controls (input-and-controls) or impact effects (game-feel).",
+      "verifySummary": "`auditTouchLayout(measureTouchLayout())` returns nothing at 667x375, 844x390 and 932x430 with a notch inset."
+    }
+  ],
+  "roles": [
+    "experience-designer"
+  ]
+}

@@ -44,10 +44,10 @@ All four games in this repository use the Kit. The two three.js games are built 
 
 | App | Kit modules it uses | Run |
 |---|---|---|
-| `apps/ridgeline-racer` | contracts, handling, pool, dispose, camera, vehicle, character, world, stage, input, loop, random | `npm run dev -w ridgeline-racer` |
-| `apps/trail-walk` | contracts, collision, controller, camera, character, vehicle, world, stage, input, loop, random | `npm run dev -w trail-walk` |
-| `apps/gravity-shift` | collision (tile mover), controller (platformer body) | `npm run dev -w gravity-shift` |
-| `apps/neon-survivor` | fsm (run state), steering (chasers), random | `npm run dev -w neon-survivor` |
+| `examples/ridgeline-racer` | contracts, handling, pool, dispose, camera, vehicle, character, world, stage, input, loop, random | `npm run dev -w ridgeline-racer` |
+| `examples/trail-walk` | contracts, collision, controller, camera, character, vehicle, world, stage, input, loop, random | `npm run dev -w trail-walk` |
+| `examples/gravity-shift` | collision (tile mover), controller (platformer body) | `npm run dev -w gravity-shift` |
+| `examples/neon-survivor` | fsm (run state), steering (chasers), random | `npm run dev -w neon-survivor` |
 
 ## Start a game
 
@@ -93,7 +93,7 @@ Build with Vite, then pack the build: `node tools/single-file.mjs dist game.html
 
 ## Use the Kit outside this repository
 
-The GameDNA Power ships the Kit source in `power/kit/`. Copy its `src/` folder into your project as `src/kit/`, install `three@0.170.0` if you use the three.js modules, and import from `./kit/input.js` and the other module files. Each skill in `power/skills/` names the modules it relies on in its `metadata.kit` field.
+The generated Kiro Power ships the Kit source in `distributions/kiro-power/kit/src/`. The installer copies it into a project as `src/kit/` with `--kit`, or you copy the `src/` folder yourself, install `three@0.170.0` if you use the three.js modules, and import from `./kit/input.js` and the other module files. Each skill in `library/gamedna/skills/` names the modules it relies on in its `metadata.kit` field.
 
 ## Check your game
 

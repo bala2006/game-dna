@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamedna.dev/schemas/agent.schema.json",
+  "title": "GameDNA role definition frontmatter",
+  "description": "Frontmatter of library/gamedna/agents/<id>.md. Host tool names and model names are not allowed here.",
+  "type": "object",
+  "required": ["id", "title", "description", "skills", "modules"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+    "title": { "type": "string", "minLength": 3 },
+    "description": { "type": "string", "minLength": 40, "maxLength": 600 },
+    "skills": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "modules": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+  },
+  "additionalProperties": false
+}

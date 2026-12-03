@@ -41,7 +41,7 @@ jobs:
         run: npm run typecheck
       - name: Docs formatting rules (docs/rules.md)
         run: npm run check:docs
-      - name: Knowledge validation (skills, agents, compiled samples)
+      - name: Knowledge and library validation (skills, roles, engines, registry paths, compiled samples)
         run: npm run check:knowledge
       - name: Evaluation dataset check
         run: npm run check:eval
@@ -62,23 +62,26 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-      - name: Build the Power Kit copy and all four games
-        run: npm run build
-      - name: Committed power/kit matches packages/kit
+      - name: Check the committed registry and distributions are fresh
         run: |
-          if ! git diff --exit-code --stat -- power/kit || [ -n "$(git status --porcelain -- power/kit)" ]; then
-            echo "::error title=Stale Power Kit copy::power/kit is out of date. Run 'npm run build:power' and commit the result."
-            exit 1
-          fi
+          npm run check:registry
+          npm run check:distributions
+      - name: Build all four games
+        run: npm run build
+      - name: Build and test the installer against a scratch project
+        run: |
+          node scripts/install.mjs --host kiro --project "$RUNNER_TEMP" --dry-run
+          node scripts/install.mjs --host generic --target "$RUNNER_TEMP/skills" --json > /dev/null
+          node scripts/install.mjs --version
       - name: Upload game builds
         uses: actions/upload-artifact@v7
         with:
           name: game-builds
           path: |
-            apps/gravity-shift/dist
-            apps/neon-survivor/dist
-            apps/ridgeline-racer/dist
-            apps/trail-walk/dist
+            examples/gravity-shift/dist
+            examples/neon-survivor/dist
+            examples/ridgeline-racer/dist
+            examples/trail-walk/dist
           retention-days: 7
 
   e2e:

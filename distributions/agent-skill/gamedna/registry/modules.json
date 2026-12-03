@@ -1,0 +1,425 @@
+{
+  "modules": [
+    {
+      "id": "kit/behavior",
+      "targetCategory": "ai",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/behavior.ts",
+      "tests": [
+        "packages/kit/tests/behavior.test.ts"
+      ],
+      "skills": [
+        "enemy-ai"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/budget",
+      "targetCategory": "core",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/budget.ts",
+      "tests": [
+        "packages/kit/tests/budget.test.ts"
+      ],
+      "skills": [
+        "performance-budgets"
+      ],
+      "roles": [
+        "performance-engineer"
+      ]
+    },
+    {
+      "id": "kit/camera",
+      "targetCategory": "camera",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/camera.ts",
+      "tests": [],
+      "skills": [
+        "camera-systems"
+      ],
+      "roles": [
+        "interaction-engineer"
+      ]
+    },
+    {
+      "id": "kit/character",
+      "targetCategory": "animation",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/character.ts",
+      "tests": [],
+      "skills": [
+        "art-direction",
+        "character-animation"
+      ],
+      "roles": [
+        "animation-engineer",
+        "graphics-engineer"
+      ]
+    },
+    {
+      "id": "kit/collision",
+      "targetCategory": "physics",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/collision.ts",
+      "tests": [
+        "packages/kit/tests/collision.test.ts"
+      ],
+      "skills": [
+        "character-movement",
+        "collision-and-response",
+        "enemy-ai"
+      ],
+      "roles": [
+        "gameplay-engineer",
+        "simulation-engineer"
+      ]
+    },
+    {
+      "id": "kit/contracts",
+      "targetCategory": "core",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/contracts.ts",
+      "tests": [
+        "packages/kit/tests/contracts.test.ts"
+      ],
+      "skills": [
+        "collision-and-response",
+        "fixed-step-simulation",
+        "game-architecture",
+        "game-feel",
+        "game-mechanics",
+        "input-and-controls",
+        "pacing-and-onboarding",
+        "performance-budgets",
+        "vehicle-dynamics"
+      ],
+      "roles": [
+        "experience-designer",
+        "gameplay-engineer",
+        "interaction-engineer",
+        "performance-engineer",
+        "simulation-engineer"
+      ]
+    },
+    {
+      "id": "kit/controller",
+      "targetCategory": "character",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/controller.ts",
+      "tests": [
+        "packages/kit/tests/controller.test.ts"
+      ],
+      "skills": [
+        "character-movement",
+        "level-design"
+      ],
+      "roles": [
+        "simulation-engineer",
+        "world-designer"
+      ]
+    },
+    {
+      "id": "kit/dispose",
+      "targetCategory": "core",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/dispose.ts",
+      "tests": [
+        "packages/kit/tests/dispose.test.ts"
+      ],
+      "skills": [
+        "performance-budgets",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "graphics-engineer",
+        "performance-engineer"
+      ]
+    },
+    {
+      "id": "kit/events",
+      "targetCategory": "core",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/events.ts",
+      "tests": [
+        "packages/kit/tests/events.test.ts"
+      ],
+      "skills": [
+        "game-architecture",
+        "game-mechanics",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "experience-designer",
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/feedback",
+      "targetCategory": "feedback",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/feedback.ts",
+      "tests": [
+        "packages/kit/tests/feedback.test.ts"
+      ],
+      "skills": [
+        "game-feel"
+      ],
+      "roles": [
+        "experience-designer"
+      ]
+    },
+    {
+      "id": "kit/fsm",
+      "targetCategory": "ai",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/fsm.ts",
+      "tests": [
+        "packages/kit/tests/fsm.test.ts"
+      ],
+      "skills": [
+        "enemy-ai",
+        "game-architecture"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/handling",
+      "targetCategory": "vehicle",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/handling.ts",
+      "tests": [
+        "packages/kit/tests/handling.test.ts"
+      ],
+      "skills": [
+        "vehicle-dynamics"
+      ],
+      "roles": [
+        "simulation-engineer"
+      ]
+    },
+    {
+      "id": "kit/input",
+      "targetCategory": "input",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/input.ts",
+      "tests": [],
+      "skills": [
+        "game-verification",
+        "hud-and-menus",
+        "input-and-controls",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "experience-designer",
+        "interaction-engineer",
+        "quality-engineer"
+      ]
+    },
+    {
+      "id": "kit/inventory",
+      "targetCategory": "inventory",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/inventory.ts",
+      "tests": [
+        "packages/kit/tests/inventory.test.ts"
+      ],
+      "skills": [
+        "game-mechanics"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/loop",
+      "targetCategory": "core",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/loop.ts",
+      "tests": [
+        "packages/kit/tests/loop.test.ts"
+      ],
+      "skills": [
+        "audio-design",
+        "camera-systems",
+        "fixed-step-simulation",
+        "game-verification",
+        "hud-and-menus",
+        "input-and-controls"
+      ],
+      "roles": [
+        "audio-engineer",
+        "experience-designer",
+        "interaction-engineer",
+        "quality-engineer",
+        "simulation-engineer"
+      ]
+    },
+    {
+      "id": "kit/nav",
+      "targetCategory": "navigation",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/nav.ts",
+      "tests": [
+        "packages/kit/tests/nav.test.ts"
+      ],
+      "skills": [
+        "enemy-ai",
+        "level-design",
+        "world-generation"
+      ],
+      "roles": [
+        "gameplay-engineer",
+        "world-designer"
+      ]
+    },
+    {
+      "id": "kit/pool",
+      "targetCategory": "core",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/pool.ts",
+      "tests": [
+        "packages/kit/tests/pool.test.ts"
+      ],
+      "skills": [
+        "game-architecture",
+        "performance-budgets",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "gameplay-engineer",
+        "graphics-engineer",
+        "performance-engineer"
+      ]
+    },
+    {
+      "id": "kit/random",
+      "targetCategory": "math",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/random.ts",
+      "tests": [
+        "packages/kit/tests/random.test.ts"
+      ],
+      "skills": [
+        "art-direction",
+        "audio-design",
+        "camera-systems",
+        "character-animation",
+        "enemy-ai",
+        "fixed-step-simulation",
+        "game-mechanics",
+        "procedural-assets",
+        "vehicle-dynamics",
+        "world-generation"
+      ],
+      "roles": [
+        "animation-engineer",
+        "audio-engineer",
+        "gameplay-engineer",
+        "graphics-engineer",
+        "interaction-engineer",
+        "simulation-engineer",
+        "world-designer"
+      ]
+    },
+    {
+      "id": "kit/rooms",
+      "targetCategory": "world",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/rooms.ts",
+      "tests": [
+        "packages/kit/tests/rooms.test.ts"
+      ],
+      "skills": [
+        "enemy-ai",
+        "level-design",
+        "world-generation"
+      ],
+      "roles": [
+        "gameplay-engineer",
+        "world-designer"
+      ]
+    },
+    {
+      "id": "kit/save",
+      "targetCategory": "persistence",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/save.ts",
+      "tests": [
+        "packages/kit/tests/save.test.ts"
+      ],
+      "skills": [
+        "game-architecture",
+        "pacing-and-onboarding"
+      ],
+      "roles": [
+        "experience-designer",
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/stage",
+      "targetCategory": "rendering",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/stage.ts",
+      "tests": [
+        "packages/kit/tests/stage.test.ts"
+      ],
+      "skills": [
+        "art-direction",
+        "procedural-assets",
+        "rendering-and-lighting"
+      ],
+      "roles": [
+        "graphics-engineer"
+      ]
+    },
+    {
+      "id": "kit/steering",
+      "targetCategory": "ai",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/steering.ts",
+      "tests": [
+        "packages/kit/tests/steering.test.ts"
+      ],
+      "skills": [
+        "enemy-ai"
+      ],
+      "roles": [
+        "gameplay-engineer"
+      ]
+    },
+    {
+      "id": "kit/vehicle",
+      "targetCategory": "vehicle",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/vehicle.ts",
+      "tests": [],
+      "skills": [
+        "vehicle-design"
+      ],
+      "roles": [
+        "animation-engineer"
+      ]
+    },
+    {
+      "id": "kit/world",
+      "targetCategory": "world",
+      "status": "kit-source",
+      "implementation": "packages/kit/src/world.ts",
+      "tests": [],
+      "skills": [
+        "level-design",
+        "rendering-and-lighting",
+        "world-generation"
+      ],
+      "roles": [
+        "graphics-engineer",
+        "world-designer"
+      ]
+    }
+  ]
+}

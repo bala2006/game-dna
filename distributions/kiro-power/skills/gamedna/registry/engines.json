@@ -1,0 +1,71 @@
+{
+  "engines": [
+    {
+      "id": "generic",
+      "name": "Custom engine or no engine",
+      "version": null,
+      "language": "any",
+      "status": "portable-reference",
+      "profile": "engines/generic/profile.md",
+      "evidence": [
+        "library/gamedna/skills",
+        "packages/kit/src"
+      ]
+    },
+    {
+      "id": "godot",
+      "name": "Godot",
+      "version": null,
+      "language": "gdscript",
+      "status": "unknown",
+      "profile": "engines/godot/profile.md",
+      "evidence": []
+    },
+    {
+      "id": "phaser",
+      "name": "Phaser",
+      "version": "3.90.0",
+      "language": "typescript",
+      "status": "reference-tested",
+      "profile": "engines/phaser/profile.md",
+      "evidence": [
+        "library/gamedna/engines/phaser/profile.md",
+        "packages/starter/tests",
+        "examples/gravity-shift/tests",
+        "examples/neon-survivor/tests"
+      ]
+    },
+    {
+      "id": "threejs",
+      "name": "three.js",
+      "version": "0.170.0",
+      "language": "typescript",
+      "status": "reference-tested",
+      "profile": "engines/threejs/profile.md",
+      "evidence": [
+        "library/gamedna/engines/threejs/profile.md",
+        "packages/kit/tests",
+        "examples/ridgeline-racer/tests",
+        "examples/trail-walk/tests"
+      ]
+    },
+    {
+      "id": "unity",
+      "name": "Unity",
+      "version": null,
+      "language": "csharp",
+      "status": "unknown",
+      "profile": "engines/unity/profile.md",
+      "evidence": []
+    },
+    {
+      "id": "unreal",
+      "name": "Unreal Engine",
+      "version": null,
+      "language": "cpp",
+      "status": "unknown",
+      "profile": "engines/unreal/profile.md",
+      "evidence": []
+    }
+  ]
+}

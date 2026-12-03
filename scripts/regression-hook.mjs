@@ -19,7 +19,7 @@ try {
     .split('\n')
     .filter(Boolean)
     .map((l) => l.slice(3).trim().replace(/^"|"$/g, ''))
-    .filter((f) => /\.(ts|tsx|json|mjs)$/.test(f) && !f.startsWith('power/kit/'));
+    .filter((f) => /\.(ts|tsx|json|mjs)$/.test(f) && !f.startsWith('distributions/'));
 } catch {
   say('git not available; skipping');
   process.exit(0);

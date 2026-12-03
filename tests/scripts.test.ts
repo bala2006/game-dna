@@ -15,7 +15,7 @@ describe('copy-licenses.mjs', () => {
   it('writes the license text of the named packages', () => {
     const dist = path.join(tmp, 'dist');
     mkdirSync(dist, { recursive: true });
-    expect(run('copy-licenses.mjs', [dist, 'phaser'], path.join(root, 'apps/gravity-shift')).status).toBe(0);
+    expect(run('copy-licenses.mjs', [dist, 'phaser'], path.join(root, 'examples/gravity-shift')).status).toBe(0);
     const text = readFileSync(path.join(dist, 'THIRD_PARTY_LICENSES.txt'), 'utf8');
     expect(text).toContain('phaser@3.90.0 (MIT)');
     expect(text).toContain('Permission is hereby granted');

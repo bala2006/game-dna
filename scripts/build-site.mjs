@@ -3,7 +3,7 @@
 // screenshots and the benchmark builds for the lab. Dependency-free. Run `npm run build:apps` first.
 //
 //   site/**                    -> _site/**            (except site/lab/builds/**)
-//   apps/<app>/dist/**         -> _site/play/<app>/**
+//   examples/<app>/dist/**         -> _site/play/<app>/**
 //   docs/images/*.png          -> _site/img/
 //   site/lab/builds/<name>/**  -> _site/lab/builds/<name>/**, with the lab harness injected as the
 //                                 first child of <head> in index.html
@@ -33,9 +33,9 @@ function warn(message) {
 // 1. Check the inputs before touching _site/.
 if (!existsSync(path.join(siteDir, 'index.html'))) fail('site/index.html is missing.');
 
-const missing = APPS.filter((app) => !existsSync(path.join(root, 'apps', app, 'dist', 'index.html')));
+const missing = APPS.filter((app) => !existsSync(path.join(root, 'examples', app, 'dist', 'index.html')));
 if (missing.length) {
-  fail(`no build found for ${missing.map((a) => `apps/${a}/dist`).join(', ')}. Run \`npm run build:apps\` first, then run this script again.`);
+  fail(`no build found for ${missing.map((a) => `examples/${a}/dist`).join(', ')}. Run \`npm run build:apps\` first, then run this script again.`);
 }
 
 for (const name of existsSync(path.join(siteDir, 'data')) ? readdirSync(path.join(siteDir, 'data')) : []) {
@@ -64,7 +64,7 @@ cpSync(siteDir, out, {
 
 // 4. The four demo games.
 for (const app of APPS) {
-  cpSync(path.join(root, 'apps', app, 'dist'), path.join(out, 'play', app), { recursive: true });
+  cpSync(path.join(root, 'examples', app, 'dist'), path.join(out, 'play', app), { recursive: true });
 }
 
 // 5. Screenshots.
