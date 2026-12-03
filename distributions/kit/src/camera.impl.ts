@@ -85,12 +85,19 @@ export function createCameraRig(camera: THREE.PerspectiveCamera, {
   const pos = new THREE.Vector3(), look = new THREE.Vector3(), center = new THREE.Vector3(), pivot = new THREE.Vector3();
   const right = new THREE.Vector3(), back = new THREE.Vector3(), dir = new THREE.Vector3(), q = new THREE.Quaternion(), fwd = new THREE.Vector3();
   const viewAt = (i: number) => views[i] as ViewPreset;
+  const presetKeyOf = (v: ViewPreset): string | undefined => (Object.keys(VIEW_PRESETS) as (keyof typeof VIEW_PRESETS)[]).find((k) => VIEW_PRESETS[k] === v);
   const applyNear = (v: ViewPreset) => { camera.near = isMount(v) ? near.inside : near.outside; camera.updateProjectionMatrix(); };
   applyNear(viewAt(index));
 
   function setView(next: number | string): void {
-    const i = typeof next === 'number' ? ((next % views.length) + views.length) % views.length : views.findIndex((v) => v.name === next);
-    if (i < 0 || i === index) return;
+    let i: number;
+    if (typeof next === 'number') i = ((next % views.length) + views.length) % views.length;
+    else {
+      // Accept the preset key (such as "topDown") or the view's display name (such as "Top down").
+      i = views.findIndex((v) => v.name === next || presetKeyOf(v) === next);
+      if (i < 0) throw new RangeError(`no view named "${next}"; use a preset key or a display name of the views given`);
+    }
+    if (i === index) return;
     const from = viewAt(index), to = viewAt(i);
     if (!isMount(from) && !isMount(to)) {
       blendT = 0;
