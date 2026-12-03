@@ -72,3 +72,28 @@ describe('registry queries', () => {
     expect(tokenize('the game and a jump')).toEqual(['jump']);
   });
 });
+
+// @ts-expect-error plain ESM script without type declarations
+import { buildFacades, facadeFor } from '../scripts/build-kit-facades.mjs';
+// @ts-expect-error plain ESM script without type declarations
+import { kitFlat } from '../scripts/build-distributions.mjs';
+
+describe('module packaging', () => {
+  it('writes each Kit export as a facade that re-exports its module', () => {
+    const f = facadeFor('kit/random', 'math/random');
+    expect(f.file).toBe('packages/kit/src/random.ts');
+    expect(f.text).toContain("export * from '../../../library/gamedna/modules/math/random/implementation.js';");
+    expect(buildFacades(repo).size).toBe(24);
+  });
+
+  it('flattens the Kit so each import is a sibling file or three', () => {
+    const flat = kitFlat(repo) as Map<string, string>;
+    expect(flat.size).toBe(24);
+    for (const [name, text] of flat) {
+      for (const m of text.matchAll(/from '([^']+)'/g)) {
+        const spec = m[1] ?? '';
+        expect(spec === 'three' || spec.startsWith('three/') || /^\.\/[a-z]+\.js$/.test(spec), `${name} imports ${spec}`).toBe(true);
+      }
+    }
+  });
+});

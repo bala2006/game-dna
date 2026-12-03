@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/camera",
+  "category": "camera",
+  "description": "Camera rigs with follow, orbit, fixed and mount views, field-of-view and pitch limits.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/camera"
+  ],
+  "dependencies": [
+    "kit/random"
+  ],
+  "engines": [
+    "three@0.170.0"
+  ],
+  "runtime": "three.js",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "packages/kit/tests/kit.test.ts",
+      "packages/kit/tests/stage.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

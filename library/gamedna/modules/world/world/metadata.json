@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/world",
+  "category": "world",
+  "description": "Height fields, path indexes, ribbon and scatter helpers for terrain geometry.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/world"
+  ],
+  "dependencies": [
+    "kit/random"
+  ],
+  "engines": [
+    "three@0.170.0"
+  ],
+  "runtime": "three.js",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "packages/kit/tests/kit.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

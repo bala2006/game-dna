@@ -1,8 +1,8 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { createGrid, findPath } from '../src/nav.js';
-import { createRng } from '../src/random.js';
-import { TILE, floodDistances, generateDungeon, type DungeonOptions } from '../src/rooms.js';
+import { createGrid, findPath } from '../../../library/gamedna/modules/navigation/nav/implementation.js';
+import { createRng } from '../../../library/gamedna/modules/math/random/implementation.js';
+import { TILE, floodDistances, generateDungeon, type DungeonOptions } from '../../../library/gamedna/modules/world/rooms/implementation.js';
 
 const options = fc.record({
   seed: fc.integer(),

@@ -1,8 +1,8 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { createFrameSampler, createQualityGovernor, frameBudgetMs, measure } from '../src/budget.js';
-import { defineContracts } from '../src/contracts.js';
-import { createRng } from '../src/random.js';
+import { createFrameSampler, createQualityGovernor, frameBudgetMs, measure } from '../../../library/gamedna/modules/core/budget/implementation.js';
+import { defineContracts } from '../../../library/gamedna/modules/core/contracts/implementation.js';
+import { createRng } from '../../../library/gamedna/modules/math/random/implementation.js';
 
 const nearestRank = (window: number[], q: number) => {
   const s = [...window].sort((a, b) => a - b);

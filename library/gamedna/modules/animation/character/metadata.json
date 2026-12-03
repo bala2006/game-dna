@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/character",
+  "category": "animation",
+  "description": "Humanoid proportions, gait phase and pose logic, plus a three.js humanoid rig.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/character"
+  ],
+  "dependencies": [
+    "kit/camera",
+    "kit/random"
+  ],
+  "engines": [
+    "three@0.170.0"
+  ],
+  "runtime": "three.js",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "packages/kit/tests/kit.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

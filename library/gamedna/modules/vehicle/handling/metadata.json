@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/handling",
+  "category": "vehicle",
+  "description": "Arcade vehicle handling on the ground plane: forward speed, lateral slide, grip and drift.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/handling"
+  ],
+  "dependencies": [
+    "kit/random"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "library/gamedna/modules/vehicle/handling/implementation.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

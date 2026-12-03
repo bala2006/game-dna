@@ -2,11 +2,20 @@
   "modules": [
     {
       "id": "kit/behavior",
-      "targetCategory": "ai",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/behavior.ts",
+      "category": "ai",
+      "description": "Behavior trees and utility scoring for agents, with per-agent run state.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/ai/behavior/implementation.ts",
+      "guide": "modules/ai/behavior/GUIDE.md",
       "tests": [
-        "packages/kit/tests/behavior.test.ts"
+        "library/gamedna/modules/ai/behavior/implementation.test.ts"
       ],
       "skills": [
         "enemy-ai"
@@ -17,9 +26,18 @@
     },
     {
       "id": "kit/budget",
-      "targetCategory": "core",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/budget.ts",
+      "category": "core",
+      "description": "Frame budgets: rolling frame statistics and a quality governor that steps quality down and back up.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/contracts"
+      ],
+      "implementation": "modules/core/budget/implementation.ts",
+      "guide": "modules/core/budget/GUIDE.md",
       "tests": [
         "packages/kit/tests/budget.test.ts"
       ],
@@ -32,10 +50,22 @@
     },
     {
       "id": "kit/camera",
-      "targetCategory": "camera",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/camera.ts",
-      "tests": [],
+      "category": "camera",
+      "description": "Camera rigs with follow, orbit, fixed and mount views, field-of-view and pitch limits.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/camera/camera/implementation.ts",
+      "guide": "modules/camera/camera/GUIDE.md",
+      "tests": [
+        "packages/kit/tests/kit.test.ts",
+        "packages/kit/tests/stage.test.ts"
+      ],
       "skills": [
         "camera-systems"
       ],
@@ -45,10 +75,22 @@
     },
     {
       "id": "kit/character",
-      "targetCategory": "animation",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/character.ts",
-      "tests": [],
+      "category": "animation",
+      "description": "Humanoid proportions, gait phase and pose logic, plus a three.js humanoid rig.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/camera",
+        "kit/random"
+      ],
+      "implementation": "modules/animation/character/implementation.ts",
+      "guide": "modules/animation/character/GUIDE.md",
+      "tests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
       "skills": [
         "art-direction",
         "character-animation"
@@ -60,11 +102,21 @@
     },
     {
       "id": "kit/collision",
-      "targetCategory": "physics",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/collision.ts",
+      "category": "physics",
+      "description": "Collision tests, push-outs, casts, a tile-grid mover and a spatial hash.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/physics/collision/implementation.ts",
+      "guide": "modules/physics/collision/GUIDE.md",
       "tests": [
-        "packages/kit/tests/collision.test.ts"
+        "library/gamedna/modules/physics/collision/implementation.test.ts",
+        "packages/kit/tests/controller.test.ts"
       ],
       "skills": [
         "character-movement",
@@ -78,11 +130,20 @@
     },
     {
       "id": "kit/contracts",
-      "targetCategory": "core",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/contracts.ts",
+      "category": "core",
+      "description": "Game Contracts: typed, frozen shared facts (units, timestep, update order, events, budgets) validated at startup.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/contracts/implementation.ts",
+      "guide": "modules/core/contracts/GUIDE.md",
       "tests": [
-        "packages/kit/tests/contracts.test.ts"
+        "library/gamedna/modules/core/contracts/implementation.test.ts",
+        "packages/kit/tests/budget.test.ts",
+        "packages/kit/tests/events.test.ts"
       ],
       "skills": [
         "collision-and-response",
@@ -105,9 +166,19 @@
     },
     {
       "id": "kit/controller",
-      "targetCategory": "character",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/controller.ts",
+      "category": "character",
+      "description": "Platformer and on-foot character step functions over plain state, with no rendering or clocks.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/collision",
+        "kit/random"
+      ],
+      "implementation": "modules/character/controller/implementation.ts",
+      "guide": "modules/character/controller/GUIDE.md",
       "tests": [
         "packages/kit/tests/controller.test.ts"
       ],
@@ -122,11 +193,18 @@
     },
     {
       "id": "kit/dispose",
-      "targetCategory": "core",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/dispose.ts",
+      "category": "core",
+      "description": "Frees three.js geometries, materials and textures exactly once each, through a resource tracker.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/dispose/implementation.ts",
+      "guide": "modules/core/dispose/GUIDE.md",
       "tests": [
-        "packages/kit/tests/dispose.test.ts"
+        "library/gamedna/modules/core/dispose/implementation.test.ts"
       ],
       "skills": [
         "performance-budgets",
@@ -139,9 +217,16 @@
     },
     {
       "id": "kit/events",
-      "targetCategory": "core",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/events.ts",
+      "category": "core",
+      "description": "Typed event queue. Systems emit during a tick; handlers run on flush in emission order.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/events/implementation.ts",
+      "guide": "modules/core/events/GUIDE.md",
       "tests": [
         "packages/kit/tests/events.test.ts"
       ],
@@ -157,11 +242,21 @@
     },
     {
       "id": "kit/feedback",
-      "targetCategory": "feedback",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/feedback.ts",
+      "category": "feedback",
+      "description": "Trauma screen shake, hit stop, hit flashes, easing curves and number tweens, with seeded shake noise.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/contracts",
+        "kit/random"
+      ],
+      "implementation": "modules/feedback/feedback/implementation.ts",
+      "guide": "modules/feedback/feedback/GUIDE.md",
       "tests": [
-        "packages/kit/tests/feedback.test.ts"
+        "library/gamedna/modules/feedback/feedback/implementation.test.ts"
       ],
       "skills": [
         "game-feel"
@@ -172,11 +267,18 @@
     },
     {
       "id": "kit/fsm",
-      "targetCategory": "ai",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/fsm.ts",
+      "category": "ai",
+      "description": "Finite state machine with a fixed transition table. Ignores unlisted events and counts time in ticks.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/ai/fsm/implementation.ts",
+      "guide": "modules/ai/fsm/GUIDE.md",
       "tests": [
-        "packages/kit/tests/fsm.test.ts"
+        "library/gamedna/modules/ai/fsm/implementation.test.ts"
       ],
       "skills": [
         "enemy-ai",
@@ -188,11 +290,20 @@
     },
     {
       "id": "kit/handling",
-      "targetCategory": "vehicle",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/handling.ts",
+      "category": "vehicle",
+      "description": "Arcade vehicle handling on the ground plane: forward speed, lateral slide, grip and drift.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/vehicle/handling/implementation.ts",
+      "guide": "modules/vehicle/handling/GUIDE.md",
       "tests": [
-        "packages/kit/tests/handling.test.ts"
+        "library/gamedna/modules/vehicle/handling/implementation.test.ts"
       ],
       "skills": [
         "vehicle-dynamics"
@@ -203,10 +314,21 @@
     },
     {
       "id": "kit/input",
-      "targetCategory": "input",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/input.ts",
-      "tests": [],
+      "category": "input",
+      "description": "Maps keyboard, mouse, gamepad and touch to semantic actions, with bindings, dead zones and touch layouts.",
+      "status": "unit-tested",
+      "runtime": "browser-hooks",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/input/input/implementation.ts",
+      "guide": "modules/input/input/GUIDE.md",
+      "tests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
       "skills": [
         "game-verification",
         "hud-and-menus",
@@ -221,11 +343,18 @@
     },
     {
       "id": "kit/inventory",
-      "targetCategory": "inventory",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/inventory.ts",
+      "category": "inventory",
+      "description": "Slot inventory with per-item stack limits, optional weight limits and a deterministic fill order.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/inventory/inventory/implementation.ts",
+      "guide": "modules/inventory/inventory/GUIDE.md",
       "tests": [
-        "packages/kit/tests/inventory.test.ts"
+        "library/gamedna/modules/inventory/inventory/implementation.test.ts"
       ],
       "skills": [
         "game-mechanics"
@@ -236,11 +365,19 @@
     },
     {
       "id": "kit/loop",
-      "targetCategory": "core",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/loop.ts",
+      "category": "core",
+      "description": "Fixed-step clock and loop that turn elapsed time into a bounded number of simulation ticks. Includes browser hooks for page visibility and the first user gesture.",
+      "status": "unit-tested",
+      "runtime": "browser-hooks",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/loop/implementation.ts",
+      "guide": "modules/core/loop/GUIDE.md",
       "tests": [
-        "packages/kit/tests/loop.test.ts"
+        "library/gamedna/modules/core/loop/implementation.test.ts",
+        "packages/kit/tests/kit.test.ts"
       ],
       "skills": [
         "audio-design",
@@ -260,11 +397,19 @@
     },
     {
       "id": "kit/nav",
-      "targetCategory": "navigation",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/nav.ts",
+      "category": "navigation",
+      "description": "Grid A* paths, line of sight, path smoothing and flow fields for many agents.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/navigation/nav/implementation.ts",
+      "guide": "modules/navigation/nav/GUIDE.md",
       "tests": [
-        "packages/kit/tests/nav.test.ts"
+        "packages/kit/tests/nav.test.ts",
+        "packages/kit/tests/rooms.test.ts"
       ],
       "skills": [
         "enemy-ai",
@@ -278,11 +423,18 @@
     },
     {
       "id": "kit/pool",
-      "targetCategory": "core",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/pool.ts",
+      "category": "core",
+      "description": "Capped object pool and fixed ring buffer for hot paths, so a busy frame allocates nothing.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/core/pool/implementation.ts",
+      "guide": "modules/core/pool/GUIDE.md",
       "tests": [
-        "packages/kit/tests/pool.test.ts"
+        "library/gamedna/modules/core/pool/implementation.test.ts"
       ],
       "skills": [
         "game-architecture",
@@ -297,11 +449,24 @@
     },
     {
       "id": "kit/random",
-      "targetCategory": "math",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/random.ts",
+      "category": "math",
+      "description": "Seeded PRNG, value noise and shaping helpers (clamp, lerp, smoothstep, wrapAngle, easing). Deterministic on every engine.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/math/random/implementation.ts",
+      "guide": "modules/math/random/GUIDE.md",
       "tests": [
-        "packages/kit/tests/random.test.ts"
+        "library/gamedna/modules/math/random/implementation.test.ts",
+        "packages/kit/tests/budget.test.ts",
+        "packages/kit/tests/kit.test.ts",
+        "packages/kit/tests/nav.test.ts",
+        "packages/kit/tests/rooms.test.ts",
+        "packages/kit/tests/save.test.ts",
+        "packages/kit/tests/steering.test.ts"
       ],
       "skills": [
         "art-direction",
@@ -327,9 +492,18 @@
     },
     {
       "id": "kit/rooms",
-      "targetCategory": "world",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/rooms.ts",
+      "category": "world",
+      "description": "Seeded dungeon generator: rooms joined by corridors, with reachability checked before return.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/world/rooms/implementation.ts",
+      "guide": "modules/world/rooms/GUIDE.md",
       "tests": [
         "packages/kit/tests/rooms.test.ts"
       ],
@@ -345,9 +519,16 @@
     },
     {
       "id": "kit/save",
-      "targetCategory": "persistence",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/save.ts",
+      "category": "persistence",
+      "description": "Versioned saves: one checksummed string, migrations, refusal of newer saves and injected storage.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [],
+      "implementation": "modules/persistence/save/implementation.ts",
+      "guide": "modules/persistence/save/GUIDE.md",
       "tests": [
         "packages/kit/tests/save.test.ts"
       ],
@@ -362,9 +543,19 @@
     },
     {
       "id": "kit/stage",
-      "targetCategory": "rendering",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/stage.ts",
+      "category": "rendering",
+      "description": "three.js stage: scene setup, shadow framing, procedural surfaces and post-processing.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/camera",
+        "kit/dispose"
+      ],
+      "implementation": "modules/rendering/stage/implementation.ts",
+      "guide": "modules/rendering/stage/GUIDE.md",
       "tests": [
         "packages/kit/tests/stage.test.ts"
       ],
@@ -379,9 +570,18 @@
     },
     {
       "id": "kit/steering",
-      "targetCategory": "ai",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/steering.ts",
+      "category": "ai",
+      "description": "2D steering behaviors (seek, flee, arrive, pursue, evade, wander, separation, obstacle avoidance) and integration.",
+      "status": "unit-tested",
+      "runtime": "portable",
+      "engines": [
+        "portable"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/ai/steering/implementation.ts",
+      "guide": "modules/ai/steering/GUIDE.md",
       "tests": [
         "packages/kit/tests/steering.test.ts"
       ],
@@ -394,10 +594,22 @@
     },
     {
       "id": "kit/vehicle",
-      "targetCategory": "vehicle",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/vehicle.ts",
-      "tests": [],
+      "category": "vehicle",
+      "description": "three.js car model and view: real dimensions, wheels, cockpit view and motion animation.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/camera",
+        "kit/random"
+      ],
+      "implementation": "modules/vehicle/vehicle/implementation.ts",
+      "guide": "modules/vehicle/vehicle/GUIDE.md",
+      "tests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
       "skills": [
         "vehicle-design"
       ],
@@ -407,10 +619,21 @@
     },
     {
       "id": "kit/world",
-      "targetCategory": "world",
-      "status": "kit-source",
-      "implementation": "packages/kit/src/world.ts",
-      "tests": [],
+      "category": "world",
+      "description": "Height fields, path indexes, ribbon and scatter helpers for terrain geometry.",
+      "status": "unit-tested",
+      "runtime": "three.js",
+      "engines": [
+        "three@0.170.0"
+      ],
+      "dependencies": [
+        "kit/random"
+      ],
+      "implementation": "modules/world/world/implementation.ts",
+      "guide": "modules/world/world/GUIDE.md",
+      "tests": [
+        "packages/kit/tests/kit.test.ts"
+      ],
       "skills": [
         "level-design",
         "rendering-and-lighting",

@@ -15,14 +15,6 @@ import { parseFrontmatter } from './validate-knowledge.mjs';
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const LIB = path.join('library', 'gamedna');
 
-/** Where each Kit source file belongs in the target module categories (see docs/MIGRATION_INVENTORY.md, section 2.3). */
-export const KIT_MODULE_TARGETS = {
-  random: 'math', loop: 'core', events: 'core', contracts: 'core', pool: 'core', dispose: 'core', budget: 'core',
-  fsm: 'ai', behavior: 'ai', steering: 'ai', nav: 'navigation', collision: 'physics', handling: 'vehicle',
-  vehicle: 'vehicle', controller: 'character', character: 'animation', camera: 'camera', feedback: 'feedback',
-  input: 'input', inventory: 'inventory', save: 'persistence', world: 'world', rooms: 'world', stage: 'rendering',
-};
-
 const read = (p) => readFileSync(p, 'utf8');
 const list = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(',').map((s) => s.trim()).filter(Boolean) : []);
 const json = (v) => `${JSON.stringify(v, null, 2)}\n`;
@@ -75,10 +67,16 @@ function loadEngines(root) {
   return dirs(base).filter((d) => existsSync(path.join(base, d, 'engine.json'))).map((d) => JSON.parse(read(path.join(base, d, 'engine.json'))));
 }
 
-function loadKit(root) {
-  const pj = path.join(root, 'packages', 'kit', 'package.json');
-  if (!existsSync(pj)) return [];
-  return Object.keys(JSON.parse(read(pj)).exports ?? {}).filter((k) => k !== '.').map((k) => k.slice(2)).sort();
+/** Module metadata from library/gamedna/modules/<category>/<name>/metadata.json, sorted by id. */
+function loadModules(root) {
+  const base = path.join(root, LIB, 'modules');
+  const out = [];
+  for (const cat of dirs(base)) for (const name of dirs(path.join(base, cat))) {
+    const file = path.join(base, cat, name, 'metadata.json');
+    if (!existsSync(file)) continue;
+    out.push({ folder: `${cat}/${name}`, meta: JSON.parse(read(file)) });
+  }
+  return out.sort((x, y) => (x.meta.id < y.meta.id ? -1 : x.meta.id > y.meta.id ? 1 : 0));
 }
 
 /** Builds every registry document in memory. Pure: it reads the library and returns the contents. */
@@ -87,7 +85,7 @@ export function buildRegistry(root = ROOT) {
   const skills = loadSkills(root);
   const agents = loadAgents(root);
   const engines = loadEngines(root);
-  const kitExports = loadKit(root);
+  const modules = loadModules(root);
   const skillIds = new Set(skills.map((s) => s.data.name));
 
   const agentEntries = agents.map((a) => ({
@@ -125,15 +123,19 @@ export function buildRegistry(root = ROOT) {
     };
   }).sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
 
-  const moduleEntries = kitExports.map((name) => {
-    const linked = skillEntries.filter((s) => s.kit.includes(`kit/${name}`));
-    const tests = [`packages/kit/tests/${name}.test.ts`].filter((t) => existsSync(path.join(root, t)));
+  const moduleEntries = modules.map(({ folder, meta }) => {
+    const linked = skillEntries.filter((s) => meta.exports.some((e) => s.kit.includes(e)));
     return {
-      id: `kit/${name}`,
-      targetCategory: KIT_MODULE_TARGETS[name] ?? 'unassigned',
-      status: 'kit-source',
-      implementation: `packages/kit/src/${name}.ts`,
-      tests,
+      id: meta.id,
+      category: meta.category,
+      description: meta.description,
+      status: meta.verification.status,
+      runtime: meta.runtime,
+      engines: [...meta.engines],
+      dependencies: [...meta.dependencies],
+      implementation: `modules/${folder}/implementation.ts`,
+      guide: `modules/${folder}/SKILL.md`,
+      tests: [...meta.verification.tests],
       skills: linked.map((s) => s.id),
       roles: [...new Set(linked.flatMap((s) => s.roles))].sort(),
     };

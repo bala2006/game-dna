@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { defineContracts } from '../src/contracts.js';
-import { createEventQueue } from '../src/events.js';
+import { defineContracts } from '../../../library/gamedna/modules/core/contracts/implementation.js';
+import { createEventQueue } from '../../../library/gamedna/modules/core/events/implementation.js';
 
 interface Ev {
   hit: { target: number; damage: number };

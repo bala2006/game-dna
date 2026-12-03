@@ -10,6 +10,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseFrontmatter, validate as validateSkills } from './validate-knowledge.mjs';
 import { h2Titles, LIB, ROOT, staleRegistryFiles } from './build-registry.mjs';
+import { loadModuleMeta, staleFacades } from './build-kit-facades.mjs';
 
 export const ROOT_SKILL_TOKEN_BUDGET = 2000;
 export const AGENT_SECTIONS = [
@@ -17,6 +18,11 @@ export const AGENT_SECTIONS = [
   'Delegation criteria', 'Inputs', 'Outputs', 'File ownership', 'Verification', 'Context management', 'Failure handling',
 ];
 export const AGENT_FIELDS = ['id', 'title', 'description', 'skills', 'modules'];
+export const MODULE_SECTIONS = [
+  'What it does', 'When to use', 'When not to use', 'Public interface', 'Algorithm and invariants',
+  'Reuse and customization', 'Porting notes', 'Failure cases', 'Acceptance criteria', 'Related',
+];
+export const MODULE_RUNTIMES = ['portable', 'browser-hooks', 'three.js'];
 export const ENGINE_STATUSES = ['reference-tested', 'engine-integration-tested', 'portable-reference', 'experimental', 'unsupported', 'unknown'];
 const HOST_TOKENS = [
   [/skill:\/\//, 'skill:// resource URI (a Kiro form)'],
@@ -100,7 +106,7 @@ export function validateLibrary(root = ROOT) {
   for (const f of ['routing', 'delegation', 'task-decomposition', 'context-management', 'dependency-planning', 'engine-detection', 'integration', 'verification', 'recovery', 'principles']) {
     if (!existsSync(path.join(lib, 'orchestration', `${f}.md`))) add(path.join(lib, 'orchestration'), 'structure', `missing orchestration/${f}.md`);
   }
-  for (const f of ['exploration', 'first-person', 'platformer', 'puzzle', 'racing', 'roguelike', 'rpg', 'strategy', 'survival', 'third-person']) {
+  for (const f of ['exploration', 'first-person', 'open-world', 'platformer', 'puzzle', 'racing', 'roguelike', 'rpg', 'strategy', 'survival', 'third-person']) {
     if (!existsSync(path.join(lib, 'genres', `${f}.md`))) add(path.join(lib, 'genres'), 'structure', `missing genres/${f}.md`);
   }
 
@@ -215,7 +221,54 @@ export function validateLibrary(root = ROOT) {
 
   if (statusSeen.size === 0) add(path.join(lib, 'engines'), 'engine', 'no engine records found');
 
-  // 11. Registry freshness.
+  // 11. Modules: guide, metadata and implementation per module, consistent with the registry rules.
+  const modulesRoot = path.join(lib, 'modules');
+  const moduleCategories = new Set(manifest.moduleCategories);
+  const moduleIds = new Set();
+  const moduleDirs = [];
+  if (existsSync(modulesRoot)) for (const cat of readdirSync(modulesRoot).sort()) for (const name of readdirSync(path.join(modulesRoot, cat)).sort()) moduleDirs.push({ cat, name });
+  if (moduleDirs.length === 0) add(modulesRoot, 'module', 'no modules found');
+  for (const { cat, name } of moduleDirs) {
+    const dir = path.join(modulesRoot, cat, name);
+    if (!moduleCategories.has(cat)) add(dir, 'module', `category "${cat}" is not in library.json moduleCategories`);
+    for (const need of ['SKILL.md', 'metadata.json', 'implementation.ts']) {
+      if (!existsSync(path.join(dir, need))) add(dir, 'module', `missing ${need}`);
+    }
+    if (!existsSync(path.join(dir, 'metadata.json'))) continue;
+    let meta;
+    try { meta = JSON.parse(readFileSync(path.join(dir, 'metadata.json'), 'utf8')); } catch (err) { add(dir, 'module', `metadata.json does not parse: ${err.message}`); continue; }
+    const mfile = path.join(dir, 'metadata.json');
+    if (meta.id !== `kit/${name}`) add(mfile, 'module', `id "${meta.id}" must be "kit/${name}"`);
+    if (meta.category !== cat) add(mfile, 'module', `category "${meta.category}" must match the folder "${cat}"`);
+    moduleIds.add(meta.id);
+    if (typeof meta.description !== 'string' || meta.description.length < 40) add(mfile, 'module', 'description must be at least 40 characters');
+    if (meta.language !== 'typescript' || meta.referenceLanguage !== 'typescript') add(mfile, 'module', 'reference language must be typescript');
+    if (!MODULE_RUNTIMES.includes(meta.runtime)) add(mfile, 'module', `runtime "${meta.runtime}" is not one of ${MODULE_RUNTIMES.join(', ')}`);
+    if (!Array.isArray(meta.exports) || meta.exports.length === 0) add(mfile, 'module', 'exports must list at least one kit export');
+    if (meta.license !== 'MIT') add(mfile, 'module', 'license must be MIT');
+    for (const t of meta.verification?.tests ?? []) if (!existsSync(path.join(root, t))) add(mfile, 'module', `test "${t}" does not exist`);
+    if (meta.verification?.status === 'unit-tested' && (meta.verification.tests ?? []).length === 0) add(mfile, 'module', 'unit-tested needs at least one test file');
+    if (meta.engines?.includes('three@0.170.0') === false && meta.runtime === 'three.js') add(mfile, 'module', 'a three.js module must declare three@0.170.0');
+    const guide = path.join(dir, 'SKILL.md');
+    if (existsSync(guide)) {
+      const titles = h2Titles(readFileSync(guide, 'utf8'));
+      const missing = MODULE_SECTIONS.filter((t) => !titles.includes(t));
+      if (missing.length) add(guide, 'module', `missing sections: ${missing.join(', ')}`);
+      for (const h of hostTokenHits(readFileSync(guide, 'utf8'))) add(guide, 'host', h);
+    }
+  }
+  // Module dependencies must name real modules.
+  for (const { meta } of loadModuleMeta(root)) for (const d of meta.dependencies ?? []) if (!moduleIds.has(d)) add(path.join(modulesRoot), 'module', `${meta.id} depends on "${d}", which is not a module`);
+  // Every export has a facade in packages/kit that matches the generator, and a package export entry.
+  const pkgFile = path.join(root, 'packages', 'kit', 'package.json');
+  const pkgExports = existsSync(pkgFile) ? JSON.parse(readFileSync(pkgFile, 'utf8')).exports ?? {} : {};
+  for (const { meta } of loadModuleMeta(root)) for (const e of meta.exports ?? []) {
+    const name = e.replace(/^kit\//, '');
+    if (pkgExports[`./${name}`] !== `./src/${name}.ts`) add(pkgFile, 'module', `package export "./${name}" must point to ./src/${name}.ts`);
+  }
+  for (const f of staleFacades(root)) add(path.join(root, f), 'module', 'facade is missing or out of date: run node scripts/build-kit-facades.mjs');
+
+  // 12. Registry freshness.
   for (const f of staleRegistryFiles(root)) add(path.join(root, f), 'registry', 'stale: run node scripts/build-registry.mjs and commit the result');
 
   return problems.map((p) => ({ ...p, file: p.file.split(path.sep).join('/') }));

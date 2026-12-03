@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/save",
+  "category": "persistence",
+  "description": "Versioned saves: one checksummed string, migrations, refusal of newer saves and injected storage.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/save"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "packages/kit/tests/save.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

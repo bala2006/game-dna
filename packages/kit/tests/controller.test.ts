@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { TileSolid } from '../src/collision.js';
+import type { TileSolid } from '../../../library/gamedna/modules/physics/collision/implementation.js';
 import {
   approach, createPlatformerBody, createPlatformerStep, stepGround, stepPlatformer,
   type GroundBody, type GroundCollide, type GroundHeight, type GroundInput, type GroundTuning, type PlatformerBody, type PlatformerInput, type PlatformerParams,
-} from '../src/controller.js';
+} from '../../../library/gamedna/modules/character/controller/implementation.js';
 
 const T = 32, DT = 1 / 60, W = 20, H = 26;
 const P: PlatformerParams = {

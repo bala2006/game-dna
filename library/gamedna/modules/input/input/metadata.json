@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/input",
+  "category": "input",
+  "description": "Maps keyboard, mouse, gamepad and touch to semantic actions, with bindings, dead zones and touch layouts.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/input"
+  ],
+  "dependencies": [
+    "kit/random"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "browser-hooks",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "packages/kit/tests/kit.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

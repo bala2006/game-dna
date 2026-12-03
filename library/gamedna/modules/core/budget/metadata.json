@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/budget",
+  "category": "core",
+  "description": "Frame budgets: rolling frame statistics and a quality governor that steps quality down and back up.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/budget"
+  ],
+  "dependencies": [
+    "kit/contracts"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "packages/kit/tests/budget.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

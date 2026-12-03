@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/rooms",
+  "category": "world",
+  "description": "Seeded dungeon generator: rooms joined by corridors, with reachability checked before return.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/rooms"
+  ],
+  "dependencies": [
+    "kit/random"
+  ],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "packages/kit/tests/rooms.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

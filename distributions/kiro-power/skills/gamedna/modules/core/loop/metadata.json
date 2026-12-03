@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/loop",
+  "category": "core",
+  "description": "Fixed-step clock and loop that turn elapsed time into a bounded number of simulation ticks. Includes browser hooks for page visibility and the first user gesture.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/loop"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "browser-hooks",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "library/gamedna/modules/core/loop/implementation.test.ts",
+      "packages/kit/tests/kit.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

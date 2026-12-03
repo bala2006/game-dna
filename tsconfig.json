@@ -32,6 +32,7 @@
     "examples/*/vite.config.ts",
     "vitest.config.ts",
     "tests/**/*.ts",
-    "vitest.e2e.config.ts"
+    "vitest.e2e.config.ts",
+    "library/gamedna/modules/**/*"
   ]
 }

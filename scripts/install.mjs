@@ -103,7 +103,7 @@ export function planFor(target, opts, root = ROOT) {
   }
   if (opts.kit) {
     if (target.scope !== 'project') throw new Error('--kit installs into a project only');
-    const kitDir = path.join(root, 'packages', 'kit', 'src');
+    const kitDir = path.join(root, 'distributions', 'kit', 'src');
     for (const rel of listFiles(kitDir)) planned.push({ from: path.join(kitDir, rel), to: `src/kit/${rel}` });
   }
   return planned;

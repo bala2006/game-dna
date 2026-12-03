@@ -5,6 +5,7 @@
 //   distributions/agent-skill/gamedna/     the portable skill folder. Its only SKILL.md is the root.
 //                                          Nested guides are renamed GUIDE.md so hosts that discover
 //                                          nested SKILL.md files do not load every guide.
+//   distributions/kit/src/                 the flat Kit source, one file per module (copied by --kit)
 //   distributions/kiro-power/              the optional Kiro Power: one skill plus the Kit source
 //   distributions/kiro/agents/             Kiro custom agents (JSON)
 //   distributions/codex/agents/            Codex custom agents (TOML)
@@ -17,15 +18,37 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, LIB } from './build-registry.mjs';
 import { listFiles } from '../integrations/common/installer.mjs';
+import { loadModuleMeta } from './build-kit-facades.mjs';
 import { loadRoles, rolePrompt } from '../integrations/common/roles.mjs';
 import kiro from '../integrations/kiro/adapter.mjs';
 import codex from '../integrations/codex/adapter.mjs';
 import claude from '../integrations/claude-code/adapter.mjs';
 
 const SKILL_ROOT_DIST = 'distributions/agent-skill/gamedna';
-const GUIDE = (text) => text.replace(/(skills\/[a-z-]+\/[a-z-]+\/)SKILL\.md/g, '$1GUIDE.md');
-const guidePath = (rel) => rel.replace(/^skills\/([a-z-]+)\/([a-z-]+)\/SKILL\.md$/, 'skills/$1/$2/GUIDE.md');
+// Nested guides (skills and modules) are renamed so a host that discovers SKILL.md files sees only the root.
+const GUIDE = (text) => text.replace(/((?:skills|modules)\/[a-z-]+\/[a-z-]+\/)SKILL\.md/g, '$1GUIDE.md');
+const guidePath = (rel) => rel.replace(/^((?:skills|modules)\/[a-z-]+\/[a-z-]+)\/SKILL\.md$/, '$1/GUIDE.md');
 const TEXT = /\.(md|json|mjs|ts|toml|txt)$/;
+
+/** Flat Kit files: { "<name>.ts": text } with each module import rewritten to "./<name>.js". */
+export function kitFlat(root = ROOT) {
+  const mods = loadModuleMeta(root);
+  const byImpl = new Map();
+  for (const { folder, meta } of mods) byImpl.set(path.join(root, LIB, 'modules', folder, 'implementation.ts'), meta.exports[0].replace(/^kit\//, ''));
+  const out = new Map();
+  for (const { folder, meta } of mods) {
+    const file = path.join(root, LIB, 'modules', folder, 'implementation.ts');
+    const name = meta.exports[0].replace(/^kit\//, '');
+    const text = readFileSync(file, 'utf8').replace(/from '(\.[^']+)'/g, (m, spec) => {
+      const target = path.resolve(path.dirname(file), spec).replace(/\.js$/, '.ts');
+      const dep = byImpl.get(target);
+      if (!dep) throw new Error(`${folder} imports ${spec}, which is not a module`);
+      return `from './${dep}.js'`;
+    });
+    out.set(`${name}.ts`, text);
+  }
+  return out;
+}
 
 /** Every file the generated distributions must contain, as a map from relative path to content. */
 export function buildDistributions(root = ROOT) {
@@ -38,6 +61,10 @@ export function buildDistributions(root = ROOT) {
     const data = readFileSync(path.join(libDir, rel));
     out.set(dist, TEXT.test(rel) ? GUIDE(data.toString('utf8')) : data);
   }
+
+  // 2a. Flat Kit copy: one file per module export, with imports rewritten to sibling file names, so a
+  // game can copy the folder as src/kit/ without the library tree.
+  for (const [rel, text] of kitFlat(root)) out.set(`distributions/kit/src/${rel}`, text);
 
   // 2. Kiro Power: one skill and the Kit source for games.
   const power = JSON.parse(readFileSync(path.join(root, 'integrations', 'kiro', 'power.json'), 'utf8'));
@@ -54,9 +81,7 @@ export function buildDistributions(root = ROOT) {
   for (const [rel, data] of [...out]) {
     if (rel.startsWith(`${SKILL_ROOT_DIST}/`)) out.set(`distributions/kiro-power/skills/gamedna/${rel.slice(SKILL_ROOT_DIST.length + 1)}`, data);
   }
-  for (const rel of listFiles(path.join(root, 'packages', 'kit', 'src'))) {
-    out.set(`distributions/kiro-power/kit/src/${rel}`, readFileSync(path.join(root, 'packages', 'kit', 'src', rel)));
-  }
+  for (const [rel, text] of kitFlat(root)) out.set(`distributions/kiro-power/kit/src/${rel}`, text);
 
   // 3. Host agents, rendered from the canonical roles.
   const roles = loadRoles(root);
@@ -72,7 +97,7 @@ export function buildDistributions(root = ROOT) {
   return out;
 }
 
-const DIST_DIRS = ['distributions/agent-skill', 'distributions/kiro-power', 'distributions/kiro', 'distributions/codex', 'distributions/claude-code'];
+const DIST_DIRS = ['distributions/agent-skill', 'distributions/kit', 'distributions/kiro-power', 'distributions/kiro', 'distributions/codex', 'distributions/claude-code'];
 
 /** Files on disk under the distribution folders that the build does not produce. */
 export function staleDistributionFiles(root = ROOT) {

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/fsm",
+  "category": "ai",
+  "description": "Finite state machine with a fixed transition table. Ignores unlisted events and counts time in ticks.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/fsm"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "library/gamedna/modules/ai/fsm/implementation.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

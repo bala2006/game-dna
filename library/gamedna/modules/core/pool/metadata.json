@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/pool",
+  "category": "core",
+  "description": "Capped object pool and fixed ring buffer for hot paths, so a busy frame allocates nothing.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/pool"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "library/gamedna/modules/core/pool/implementation.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}

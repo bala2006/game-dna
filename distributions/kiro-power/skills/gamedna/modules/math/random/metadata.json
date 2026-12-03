@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schemas/module.schema.json",
+  "id": "kit/random",
+  "category": "math",
+  "description": "Seeded PRNG, value noise and shaping helpers (clamp, lerp, smoothstep, wrapAngle, easing). Deterministic on every engine.",
+  "version": "2.0.0",
+  "language": "typescript",
+  "referenceLanguage": "typescript",
+  "entry": "implementation.ts",
+  "exports": [
+    "kit/random"
+  ],
+  "dependencies": [],
+  "engines": [
+    "portable"
+  ],
+  "runtime": "portable",
+  "verification": {
+    "status": "unit-tested",
+    "tests": [
+      "library/gamedna/modules/math/random/implementation.test.ts",
+      "packages/kit/tests/budget.test.ts",
+      "packages/kit/tests/kit.test.ts",
+      "packages/kit/tests/nav.test.ts",
+      "packages/kit/tests/rooms.test.ts",
+      "packages/kit/tests/save.test.ts",
+      "packages/kit/tests/steering.test.ts"
+    ]
+  },
+  "fixtures": null,
+  "license": "MIT"
+}
