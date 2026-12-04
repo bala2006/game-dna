@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games built on GameDNA</title>
-<meta name="description" content="Apex GP, a three.js racer, and Gravity Flip, a Phaser platformer, share one GameDNA foundation. Four more demo games run in your browser.">
+<meta name="description" content="Apex GP, a three.js racer, and Gravity Flip, a Phaser platformer, share one GameDNA foundation. All six demo games run in your browser.">
 <link rel="canonical" href="https://bala2006.github.io/game-dna/games.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GameDNA">
 <meta property="og:title" content="Games built on GameDNA">
-<meta property="og:description" content="Apex GP, a three.js racer, and Gravity Flip, a Phaser platformer, share one GameDNA foundation. Four more demo games run in your browser.">
+<meta property="og:description" content="Apex GP, a three.js racer, and Gravity Flip, a Phaser platformer, share one GameDNA foundation. All six demo games run in your browser.">
 <meta property="og:url" content="https://bala2006.github.io/game-dna/games.html">
 <meta property="og:image" content="https://bala2006.github.io/game-dna/media/og-card.jpg">
 <meta property="og:image:alt" content="The GameDNA 3.0 title above the skeleton crew: the Director, a Programmer and a World Designer.">
@@ -53,7 +53,7 @@
       <ol class="crumbs"><li><a href="./">Home</a></li><li aria-current="page">The games</li></ol>
       <p class="kicker kicker--red">04 · Games</p>
       <h1 id="page-title">One foundation. Different worlds.</h1>
-      <p class="lede">Apex GP and Gravity Flip are the two games in the demo, built with GameDNA 3.0. They share almost nothing on screen and a lot underneath. Four more demo games, built with GameDNA 2.0, run here in your browser.</p>
+      <p class="lede">Apex GP and Gravity Flip are the two games in the demo, built with GameDNA 3.0. They share almost nothing on screen and a lot underneath. Both run here in your browser, next to four more demo games built with GameDNA 2.0.</p>
       <ul class="toc" aria-label="On this page">
         <li><a href="#apex">Apex GP</a></li>
         <li><a href="#gravity">Gravity Flip</a></li>
@@ -90,13 +90,14 @@
             <li>AI rivals that follow racing lines</li>
             <li>Tire smoke and sparks</li>
             <li>Chase, cockpit and TV cameras</li>
-            <li>A live timing display</li>
+            <li>A live standings board</li>
           </ul>
           <div class="proof">
             <p><strong>In its source</strong></p>
-            <p>16 GameDNA modules, 18 files, are identical byte for byte (SHA-256) to <code>library/gamedna/modules/</code>: the fixed-step loop, input, vehicle handling, camera rigs and shots, the chase camera, screen shake, world building, the three.js stage, collision, seeded random, object pools, resource disposal, feedback, steering and voices.</p>
-            <p><code>npx vitest --run</code> on a copy: 14 test files, <b>145 tests passed</b>.</p>
+            <p>16 GameDNA modules, 18 files, are identical byte for byte (SHA-256) to <code>library/gamedna/modules/</code>. The game imports 11 of them directly and reaches one more through them. Four modules are not used yet.</p>
+            <p><code>npm test -w apex-gp</code> in the repository: 16 test files, <b>148 tests passed</b>.</p>
           </div>
+          <a class="btn" href="./play/apex-gp/">Play Apex GP</a>
         </div>
       </div>
     </div>
@@ -126,7 +127,7 @@
           <blockquote class="quote">src/game/sim.ts is a FixedStepSimulation holding every rule, with no Phaser import<cite>GameDNA · engines/phaser/profile.md:11</cite></blockquote>
           <blockquote class="quote">Pure fixed-step simulation (60 Hz). No Phaser import: runs in Node for level verification.<cite>Gravity Flip · src/game/sim.ts:1</cite></blockquote>
           <div class="proof">
-            <p><strong>A solver proves every level</strong> · <code>npx tsx tests/levels.test.ts</code>, run on a copy</p>
+            <p><strong>A solver proves every level</strong> · <code>npm test -w gravity-flip</code> in the repository</p>
             <div class="table-wrap">
               <table class="data">
                 <thead><tr><th scope="col">Level</th><th scope="col">Name</th><th scope="col">Solution</th></tr></thead>
@@ -141,9 +142,10 @@
             </div>
             <p><span class="yes">All levels verified</span></p>
           </div>
+          <a class="btn" href="./play/gravity-flip/">Play Gravity Flip</a>
         </div>
       </div>
-      <p class="note">Apex GP and Gravity Flip are shown in the demo. Their source is not part of the GameDNA repository, so they are not hosted on this site.</p>
+      <p class="note">Both games have their source in this repository, under examples/apex-gp and examples/gravity-flip, and both play on this site.</p>
     </div>
   </section>
 
@@ -162,7 +164,7 @@
 
   <section class="block" id="play" aria-labelledby="play-title">
     <div class="wrap">
-      <h2 id="play-title">Play four more in your browser</h2>
+      <h2 id="play-title">Four more to play in your browser</h2>
       <p class="lede">Built with GameDNA 2.0 during Kiroween 2026 and rebuilt on the current GameDNA Kit. Two are Phaser games and two are three.js games.</p>
       <div class="games">
 
