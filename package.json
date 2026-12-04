@@ -16,7 +16,7 @@
     "build": "npm run build:distributions && npm run build:apps",
     "build:distributions": "node scripts/build-distributions.mjs",
     "build:registry": "node scripts/build-registry.mjs && node scripts/build-kit-facades.mjs && node scripts/build-catalog.mjs",
-    "build:apps": "npm run build -w gravity-shift && npm run build -w neon-survivor && npm run build -w ridgeline-racer && npm run build -w trail-walk",
+    "build:apps": "npm run build -w gravity-shift && npm run build -w neon-survivor && npm run build -w ridgeline-racer && npm run build -w trail-walk && npm run build -w apex-gp && npm run build -w gravity-flip",
     "build:site": "node scripts/build-site.mjs",
     "assets": "npm run assets -w gravity-shift && npm run assets -w neon-survivor",
     "typecheck": "tsc -p tsconfig.json --noEmit",

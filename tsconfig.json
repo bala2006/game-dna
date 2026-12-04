@@ -34,5 +34,9 @@
     "tests/**/*.ts",
     "vitest.e2e.config.ts",
     "library/gamedna/modules/**/*"
+  ],
+  "exclude": [
+    "examples/apex-gp",
+    "examples/gravity-flip"
   ]
 }

@@ -1,6 +1,6 @@
 name: Pages
 
-# Builds the project website (site/, the four demo games and the lab builds) into _site/ and
+# Builds the project website (site/, the six demo games and the lab builds) into _site/ and
 # publishes it as a new commit on the gh-pages branch. GitHub Pages serves that branch at
 # https://bala2006.github.io/game-dna/ (Settings > Pages > Deploy from a branch > gh-pages, / (root)).
 on:
@@ -35,7 +35,7 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-      - name: Build the four games
+      - name: Build the six games
         run: npm run build:apps
       - name: Build the site
         run: npm run build:site

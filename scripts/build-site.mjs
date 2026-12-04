@@ -3,7 +3,7 @@
 // screenshots and the benchmark builds for the lab. Dependency-free. Run `npm run build:apps` first.
 //
 //   site/**                    -> _site/**            (except site/lab/builds/**)
-//   examples/<app>/dist/**         -> _site/play/<app>/**
+//   examples/<app>/dist/**         -> _site/play/<app>/**   (the six games in APPS)
 //   docs/images/*.png          -> _site/img/
 //   site/lab/builds/<name>/**  -> _site/lab/builds/<name>/**, with the lab harness injected as the
 //                                 first child of <head> in index.html
@@ -15,7 +15,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const siteDir = path.join(root, 'site');
 const out = path.join(root, '_site');
-const APPS = ['gravity-shift', 'neon-survivor', 'ridgeline-racer', 'trail-walk'];
+const APPS = ['gravity-shift', 'neon-survivor', 'ridgeline-racer', 'trail-walk', 'apex-gp', 'gravity-flip'];
 const BUILDS_REL = path.join('lab', 'builds');
 const HARNESS_TAG = '<script src="../../harness.js"></script>';
 
