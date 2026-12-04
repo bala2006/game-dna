@@ -56,7 +56,7 @@ jobs:
         run: npm run check:portability
       - name: Context estimator routing and accounting
         run: node evaluations/context-efficiency/measure.mjs
-      - name: Unit, property and scenario tests
+      - name: Unit, property and scenario tests (root and the example games)
         run: npx vitest --run --reporter=default --reporter=github-actions
 
   portability-csharp:
@@ -110,7 +110,7 @@ jobs:
         run: |
           npm run check:registry
           npm run check:distributions
-      - name: Build all four games and validate website packaging
+      - name: Build all six games and validate website packaging
         run: |
           npm run build:apps
           npm run build:site
@@ -123,6 +123,8 @@ jobs:
             examples/neon-survivor/dist
             examples/ridgeline-racer/dist
             examples/trail-walk/dist
+            examples/apex-gp/dist
+            examples/gravity-flip/dist
           retention-days: 7
 
   e2e:
@@ -136,7 +138,11 @@ jobs:
           - suite: Phaser games
             test: tests/e2e/phaser-games.e2e.test.ts
             filter: '.*'
-            build: npm run build -w gravity-shift && npm run build -w neon-survivor
+            build: npm run build -w gravity-shift && npm run build -w neon-survivor && npm run build -w gravity-flip
+          - suite: Apex GP
+            test: tests/e2e/apex-gp.e2e.test.ts
+            filter: '.*'
+            build: npm run build -w apex-gp
           - suite: Racer keyboard and camera
             test: tests/e2e/ridgeline-racer.e2e.test.ts
             filter: 'drives with keyboard, mouse look and gamepad, and cycles four camera views$'

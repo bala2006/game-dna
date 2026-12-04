@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectId": "apex-gp",
+  "name": "Apex GP",
+  "engine": {
+    "id": "three",
+    "version": "0.170.0"
+  },
+  "design": {
+    "genre": "racing",
+    "coreLoop": "Wait for the countdown, drive three laps against seven AI cars, and finish ahead of them",
+    "experienceGoals": [
+      "responsive",
+      "readable",
+      "fair"
+    ]
+  },
+  "requirementsFile": ".kiro/specs/game/requirements.md",
+  "constraints": [
+    {
+      "id": "SIM-01",
+      "requirementRef": "REQ-6",
+      "statement": "The race simulation runs at a fixed 60 Hz and reads no clock, DOM or three.js object (src/sim/physics.ts)"
+    },
+    {
+      "id": "RACE-01",
+      "requirementRef": "REQ-1",
+      "statement": "Eight cars start a race and each car completes three laps before it finishes"
+    },
+    {
+      "id": "KIT-01",
+      "requirementRef": "REQ-7",
+      "statement": "Each file under src/kit is byte-identical to its GameDNA library module when the library is present"
+    }
+  ],
+  "parameters": {
+    "race.cars": {
+      "type": "number",
+      "unit": "count",
+      "min": 2,
+      "max": 8,
+      "group": "race",
+      "description": "Cars in the race, including the player car"
+    },
+    "race.laps": {
+      "type": "number",
+      "unit": "count",
+      "min": 1,
+      "max": 5,
+      "group": "race",
+      "description": "Laps to finish"
+    },
+    "sim.hz": {
+      "type": "number",
+      "unit": "Hz",
+      "min": 60,
+      "max": 60,
+      "protected": true,
+      "group": "sim",
+      "description": "Fixed simulation rate. Changing it changes every tuned value."
+    }
+  }
+}

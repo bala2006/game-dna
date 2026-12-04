@@ -33,8 +33,8 @@ The [recorded Kiro demonstration](https://bala2006.github.io/game-dna/how-it-wor
 
 | Engine | Status | Evidence in this repository |
 |---|---|---|
-| Phaser 3.90.0 | `reference-tested` | Gravity Shift and Neon Survivor, with tests |
-| three.js 0.170.0 | `reference-tested` | Ridgeline Racer and Trail Walk, with tests |
+| Phaser 3.90.0 | `reference-tested` | Gravity Shift, Neon Survivor and Gravity Flip, with tests |
+| three.js 0.170.0 | `reference-tested` | Ridgeline Racer, Trail Walk and Apex GP, with tests |
 | Unity | `unknown` | Guidance only |
 | Godot | `unknown` | Guidance only |
 | Unreal Engine | `unknown` | Guidance only |
@@ -64,6 +64,21 @@ node scripts/install.mjs --host generic --target ./skills
 ```
 
 Update, check and remove with the same command, using `--update`, `--verify` or `--uninstall`. The installer never overwrites a file it did not install. Full guide: [docs/INSTALLATION.md](docs/INSTALLATION.md).
+
+## Demo games
+
+Six playable demo games use the GameDNA foundation. Each folder has its own run steps and licence. The website plays each one in the browser.
+
+| Game | Engine | Folder | Play on the site |
+|---|---|---|---|
+| Gravity Shift | Phaser 3.90.0 | `examples/gravity-shift` | `play/gravity-shift/` |
+| Neon Survivor | Phaser 3.90.0 | `examples/neon-survivor` | `play/neon-survivor/` |
+| Gravity Flip | Phaser 3.90.0 | `examples/gravity-flip` | `play/gravity-flip/` |
+| Ridgeline Racer | three.js 0.170.0 | `examples/ridgeline-racer` | `play/ridgeline-racer/` |
+| Trail Walk | three.js 0.170.0 | `examples/trail-walk` | `play/trail-walk/` |
+| Apex GP | three.js 0.170.0 | `examples/apex-gp` | `play/apex-gp/` |
+
+The play links sit under https://bala2006.github.io/game-dna/, for example https://bala2006.github.io/game-dna/play/apex-gp/.
 
 ## Architecture
 
@@ -163,7 +178,7 @@ Port behavior, not syntax. The checklist is in [orchestration/integration.md](li
 | `scripts/` | Installer, generators and validators |
 | `packages/` | Starter, scenario runner, asset generators, and the Kit package paths (generated facades) |
 | `templates/` | Contributor templates for skills, modules, engines, genres, roles, hosts and evaluation cases |
-| `examples/` | Four demo games |
+| `examples/` | Six demo games |
 | `evaluations/` | Evaluation datasets, results and protocols |
 | `docs/` | Architecture, installation, workflow and system documents |
 | `site/` | Project website and test lab |
@@ -191,7 +206,7 @@ Verified in this repository:
 - Typecheck passes.
 - Skill, role, engine, registry and link validators pass. The registry and the distributions match a fresh build.
 - The 495-case skill-selection dataset passes its check.
-- The four demo games build, and the browser end-to-end suite passes (8 tests, Chromium).
+- The six demo games build. The browser end-to-end suite covers all six (Chromium).
 - The documentation format check passes.
 - Latest recorded main CI: [11 passing jobs](https://github.com/bala2006/game-dna/actions/runs/47383998366), including Linux Node 22/24, Windows/macOS installer checks and browser tests.
 
@@ -199,7 +214,7 @@ Recorded demonstrations (not a controlled benchmark):
 
 The [recorded Kiro demonstration](https://bala2006.github.io/game-dna/how-it-works.html) shows a global IDE install of 3.0.0, selective guide loading for a Gravity Flip camera question in Kiro CLI 3.8.2, and a Director-led planning-only delegation to six specialists on a temporary Apex GP copy. The two CLI examples did not edit game files. The website quotes shortened session outputs; complete raw logs and a controlled activation suite are not archived here.
 
-The current [demo](https://youtu.be/ir2jNC5PtHk) showcases Apex GP (three.js) and Gravity Flip (Phaser), two additional games developed with GameDNA 3.0 according to the team. The [games page](https://bala2006.github.io/game-dna/games.html) includes gameplay footage and implementation summaries. Their exact source trees and builds are not included in this repository; the four older playable applications remain the reproducible examples. Do not substitute historical benchmark builds for the new games.
+The current [demo](https://youtu.be/ir2jNC5PtHk) showcases Apex GP (three.js) and Gravity Flip (Phaser), two additional games developed with GameDNA 3.0 according to the team. The [games page](https://bala2006.github.io/game-dna/games.html) includes gameplay footage and implementation summaries. Their source is in this repository under examples/apex-gp and examples/gravity-flip, and both play on the website; the four older playable applications remain the historical examples. Do not substitute historical benchmark builds for the new games.
 
 Not verified, and not run:
 

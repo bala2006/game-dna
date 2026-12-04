@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `examples/apex-gp`: Apex GP, a three.js race with eight cars, three laps, AI racing lines and chase, cockpit and third-person cameras. It has 16 test files (148 tests), a test that keeps its `src/kit` copies byte-identical to the library, a test that keeps the simulation pure, and its own `.gamedna/`, `.kiro/`, README and MIT licence. The F1 name, real driver codes and real sponsor names from the source folder are removed.
+- `examples/gravity-flip`: Gravity Flip, a Phaser 3.90 platformer with five levels. A solver proves each level has a winning route and reachable candy. It has its own `.gamedna/`, `.kiro/`, README and MIT licence.
+- Both games play on the project website (`play/apex-gp/` and `play/gravity-flip/`). Both are built by `npm run build:apps`, and both are covered by CI: the build job, a Phaser browser suite that now includes Gravity Flip, and a new Apex GP browser suite.
+
+### Changed
+
+- The root typecheck skips the two new games. Each one typechecks with its own `tsconfig.json` during its build.
+- The games page and home page describe all six games as playable on the site.
+
 ## 3.0.0
 
 ### Changed (breaking)

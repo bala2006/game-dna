@@ -1,5 +1,5 @@
 /**
- * Browser smoke test of the production builds of the two Phaser games (needs `npm run build` and
+ * Browser smoke test of the production builds of the three Phaser games (needs `npm run build` and
  * `npx playwright install chromium`). Each game must draw its canvas, start from the title screen
  * on a key press and keep running without page errors.
  */
@@ -19,7 +19,7 @@ afterAll(async () => {
 });
 
 describe('Phaser production builds', () => {
-  for (const app of ['gravity-shift', 'neon-survivor']) {
+  for (const app of ['gravity-shift', 'neon-survivor', 'gravity-flip']) {
     it(`${app} loads, starts on a key press and runs without page errors`, async () => {
       const server = await serveDist(path.join(root, 'examples', app, 'dist'));
       const page = await browser.newPage({ viewport: { width: 960, height: 540 } });

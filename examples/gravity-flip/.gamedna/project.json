@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "projectId": "gravity-flip",
+  "name": "Gravity Flip",
+  "engine": {
+    "id": "phaser",
+    "version": "3.90.0"
+  },
+  "design": {
+    "genre": "puzzle-platformer",
+    "coreLoop": "Flip gravity to walk ceilings, collect the candy and reach the exit of five levels",
+    "experienceGoals": [
+      "responsive",
+      "readable",
+      "forgiving"
+    ]
+  },
+  "requirementsFile": ".kiro/specs/game/requirements.md",
+  "constraints": [
+    {
+      "id": "SIM-01",
+      "requirementRef": "REQ-5",
+      "statement": "The game rules run at a fixed 60 Hz and import nothing from Phaser (src/game/sim.ts)"
+    },
+    {
+      "id": "FLIP-01",
+      "requirementRef": "REQ-2",
+      "statement": "Gravity flips on a press with coyote time and an input buffer, as implemented in src/game/sim.ts"
+    },
+    {
+      "id": "ORB-01",
+      "requirementRef": "REQ-2",
+      "statement": "A spirit orb grants one extra flip in mid-air"
+    },
+    {
+      "id": "LVL-01",
+      "requirementRef": "REQ-4",
+      "statement": "Every level has a winning route that avoids death, and every candy can be reached (tests/levels.test.ts)"
+    }
+  ],
+  "parameters": {},
+  "fixtures": {
+    "solutions": "tests/solutions.json"
+  }
+}

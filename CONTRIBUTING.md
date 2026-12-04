@@ -21,7 +21,7 @@ npm run check:knowledge        # skills, roles, engines, registry paths, compile
 npm run check:registry         # after any change under library/gamedna/
 npm run check:distributions    # after any change under library/gamedna/, integrations/ or packages/kit/src/
 npm run check:eval
-npm run build                  # distributions and the four example games
+npm run build                  # distributions and the six example games
 npm run test:e2e               # when a game or the Kit's browser code changed; run npm run build first
 ```
 
