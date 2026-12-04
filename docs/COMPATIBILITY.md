@@ -1,6 +1,6 @@
 # <span style="color:#B84D73">🧬 Compatibility matrix</span>
 
-This matrix states, for each host, engine and platform, what has been checked and how. Every status names its evidence. A status is "verified" only when a run in this repository produced it. Anything else is marked unverified, and the cell says why.
+This matrix states, for each host, engine and platform, what has been checked and how. Every status names its evidence. A status is "verified" only when a run in this repository produced it. Recorded external demonstrations are labeled separately. Anything else is marked unverified, and the cell says why.
 
 Reading key:
 
@@ -15,7 +15,7 @@ Reading key:
 
 | Host | Locations | Installer tests | Native discovery | Custom agents | Live activation |
 |---|---|---|---|---|---|
-| Kiro (IDE and CLI) | Skill: `.kiro/skills/gamedna/` or `~/.kiro/skills/gamedna/`. Agents: `.kiro/agents/*.json` or `~/.kiro/agents/*.json` (IDE/CLI) | Passed: files, updates, edits, uninstall, legacy manifest (temporary folders) | Documented in kiro.dev/docs/skills | JSON, documented in kiro.dev/docs/custom-agents | 🚧 Not run. No Kiro session was driven from this repository. |
+| Kiro (IDE and CLI) | Skill: `.kiro/skills/gamedna/` or `~/.kiro/skills/gamedna/`. Agents: `.kiro/agents/*.json` or `~/.kiro/agents/*.json` (IDE/CLI) | Passed: files, updates, edits, uninstall, legacy manifest (temporary folders) | Documented in kiro.dev/docs/skills | JSON, documented in kiro.dev/docs/custom-agents | Recorded IDE installation and Kiro CLI 3.8.2 guide-loading and planning-only delegation examples: [demo evidence](https://bala2006.github.io/game-dna/how-it-works.html). Controlled suite and raw logs pending. |
 | OpenAI Codex | Skill: `.agents/skills/gamedna/` or `~/.agents/skills/gamedna/`. Agents: `.codex/agents/*.toml` | Passed: placement and TOML content | Documented in developers.openai.com/codex/skills | TOML, documented in the Codex subagents page | 🚧 Not run. Codex is not available in this sandbox. |
 | Claude Code | Skill: `.claude/skills/gamedna/` or `~/.claude/skills/gamedna/`. Agents: `.claude/agents/*.md` | Passed: placement and frontmatter | Documented in code.claude.com/docs/en/skills | Markdown, documented in code.claude.com/docs/en/sub-agents | 🚧 Not run. Claude Code is not available in this sandbox. |
 | Generic Agent Skills folder | Any folder passed with `--target` | Passed: placement and no agent files | Not known. Load `gamedna/SKILL.md` by hand. | None | 🚧 Not applicable without a host. |
@@ -26,9 +26,11 @@ Reading key:
 | Platform | Node | Installer and unit tests | Browser tests | Status |
 |---|---|---|---|---|
 | Linux | 22.23.4 in this repository | Passed (recorded unit suite, including installer tests) | Passed (8 tests, Chromium) | Verified here |
-| Linux | 24 | Configured in `.github/workflows/ci.yml` | Not run here | 🚧 Runs in CI on the pull request |
-| Windows | Not run | Not run | Not run | 🚧 The installer uses platform-independent path handling and has a test for backslash paths, but no Windows run exists |
-| macOS | Not run | Not run | Not run | 🚧 No macOS run exists |
+| Linux | 24 | Passed in latest main CI | Browser suite runs separately on Node 22 | Verified unit/installer checks |
+| Windows | 22 | Passed installer smoke tests | Not run | Verified installer smoke tests only |
+| macOS | 22 | Passed installer smoke tests | Not run | Verified installer smoke tests only |
+
+Recorded run: [main CI, 11 jobs passed](https://github.com/bala2006/game-dna/actions/runs/47383998366).
 
 ## <span style="color:#B84D73">🧱 3. Engines</span>
 

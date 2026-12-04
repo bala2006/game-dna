@@ -1,6 +1,6 @@
 # GameDNA 3.0
 
-Current version: `3.0.0`. See [submission readiness](docs/SUBMISSION.md) for the remaining live verification and entrant steps.
+Current version: `3.0.0`. Built by a two-person team for Kiroween 2026, Skeleton Crew. [Watch the public demo](https://youtu.be/ir2jNC5PtHk) (2:58 on YouTube) · [Explore the website](https://bala2006.github.io/game-dna/) · [Submission readiness](docs/SUBMISSION.md).
 
 GameDNA gives your coding agent game development knowledge, reusable game code and specialist roles. Install it once. Keep using your agent as usual. When you ask for game work, the agent finds GameDNA and uses it.
 
@@ -27,7 +27,7 @@ Coding agents know a lot of general programming and very little about game-speci
 | Claude Code | `--host claude-code --global` or `--project` | Documented skill discovery, plus Markdown subagents |
 | Any tool that reads files | `--host generic --target` | Not known. Load `gamedna/SKILL.md` by hand. |
 
-Automatic activation depends on each host. This repository has not yet run a live activation test in any host. See [Verified and unverified](#verified-and-unverified).
+The [recorded Kiro demonstration](https://bala2006.github.io/game-dna/how-it-works.html) shows a global IDE install of 3.0.0, selective guide loading for a Gravity Flip camera question in Kiro CLI 3.8.2, and a Director-led planning-only delegation to six specialists on a temporary Apex GP copy. The two CLI examples did not edit game files. The website quotes shortened session outputs; complete raw logs and a controlled activation suite are not archived here. Automatic activation in other hosts is not live-tested. See [Verified and unverified](#verified-and-unverified).
 
 ## Supported engines
 
@@ -114,7 +114,7 @@ flowchart TD
   class B,C,D,E,F,G gd
 ```
 
-The root skill's description states the intended triggers. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". No live activation test runs yet, so these triggers are not verified in any host.
+The root skill's description states the intended triggers. Its positive examples include "Create a racing game" and "Implement enemy AI". Its negative examples include "Build an expense tracker" and "Optimize a database query". A positive camera-planning example is documented for Kiro CLI; systematic positive and negative trigger coverage in fresh sessions is not established.
 
 ## Progressive loading
 
@@ -193,7 +193,7 @@ After installing into a game project, ask for the work in plain words:
 - "Add enemy patrols that chase the player when they see them."
 - "The third-person camera clips through walls. Fix it."
 
-GameDNA is designed to activate for requests like these, read the contract, run the work through the right roles and report what was checked. Activation in each host is not yet verified (see above).
+GameDNA is designed to activate for requests like these, read the contract, run the work through the right roles and report what was checked. The Kiro demo documents focused guide loading and planning delegation; other host behavior remains unverified.
 
 ## Verified and unverified
 
@@ -208,17 +208,24 @@ Verified in this repository:
 - The 495-case skill-selection dataset passes its check.
 - The six demo games build. The browser end-to-end suite covers all six (Chromium).
 - The documentation format check passes.
+- Latest recorded main CI: [11 passing jobs](https://github.com/bala2006/game-dna/actions/runs/47383998366), including Linux Node 22/24, Windows/macOS installer checks and browser tests.
+
+Recorded demonstrations (not a controlled benchmark):
+
+The [recorded Kiro demonstration](https://bala2006.github.io/game-dna/how-it-works.html) shows a global IDE install of 3.0.0, selective guide loading for a Gravity Flip camera question in Kiro CLI 3.8.2, and a Director-led planning-only delegation to six specialists on a temporary Apex GP copy. The two CLI examples did not edit game files. The website quotes shortened session outputs; complete raw logs and a controlled activation suite are not archived here.
+
+The current [demo](https://youtu.be/ir2jNC5PtHk) showcases Apex GP (three.js) and Gravity Flip (Phaser), two additional games developed with GameDNA 3.0 according to the team. The [games page](https://bala2006.github.io/game-dna/games.html) includes gameplay footage and implementation summaries. Their source is in this repository under examples/apex-gp and examples/gravity-flip, and both play on the website; the four older playable applications remain the historical examples. Do not substitute historical benchmark builds for the new games.
 
 Not verified, and not run:
 
-- Live activation in Kiro, Codex or Claude Code. Installed files are checked on disk only.
-- Live 3.0 activation, delegation, game-quality comparisons and actual host-token measurements. The portability fixtures above have run; the native-engine ports have not.
+- Controlled Kiro activation/delegation coverage, live Codex or Claude Code runs, and Kiro Power runtime activation.
+- New 3.0 comparative game-quality experiments and actual host-token measurements. The portability fixtures above have run; the native-engine ports have not.
 - Any engine other than Phaser and three.js.
 
 ## Limitations
 
 - Camera shake has its own module as well as feedback helpers. Mixing, music layers and voice limits beyond the voice limiter are not built. Combat covers health and damage only, not hit detection or abilities.
-- Live activation in Kiro, Codex and Claude Code, live context measurements, and native Unity, Godot and Unreal runs are not done. `docs/COMPATIBILITY.md` lists each one.
+- Live Codex and Claude Code activation, systematic Kiro verification, live context measurements, and native Unity, Godot and Unreal runs are not done. `docs/COMPATIBILITY.md` lists each one.
 - The 2.0 skill-selection results measured the 2.0 layout. Recall and combined selection were below their targets in 2.0 (see `docs/archive/PENDING_2.0.md`).
 - Engine profiles for Unity, Godot and Unreal Engine are guidance only.
 - The Kiro Power and the Kiro skill install both list GameDNA. Install only one.

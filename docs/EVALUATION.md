@@ -82,7 +82,7 @@ The complete configuration took about five times the wall-clock span of ordinary
 
 The 2.0 results above describe the 2.0 layout, through the 2.0 labels. The scorer maps those labels to 3.0 names, and the dataset is unchanged. Its check passes with 495 cases.
 
-Live 3.0 host evaluations are defined and not yet run:
+Controlled live 3.0 host evaluations are defined and not yet run. The recorded Kiro examples in the [demo](https://bala2006.github.io/game-dna/how-it-works.html) are qualitative evidence, not a completed controlled evaluation:
 
 - `evaluations/activation/`: whether each host activates GameDNA for game requests only.
 - `evaluations/context-efficiency/`: four arms compared on total and per-agent tokens. See `docs/CONTEXT-EFFICIENCY.md`.
@@ -99,4 +99,4 @@ What has been run, with the file that holds each result:
 - Portability: `evaluations/portability/results/python-fixtures.json` records 108 passed, 0 failed and 9 skipped in Python 3.11. `evaluations/portability/results/csharp-fixtures.json` records 24 passed, 0 failed in five C# modules. These are language tests, not native-engine tests.
 - Skill selection: the 2.0 dataset still checks with 495 cases under the 3.0 aliases. No new selection run was made.
 
-Not run: live activation in Kiro, Codex or Claude Code; delegation runs; the four-arm context comparison with real usage reports; quality comparisons on games; native Unity, Godot and Unreal builds.
+Not run as controlled evaluations: Kiro activation and delegation, live Codex or Claude Code activation, the four-arm context comparison with real usage reports, new 3.0 game-quality comparisons, and native Unity, Godot and Unreal builds. Recorded Kiro planning examples are not measured implementation or token benchmarks.

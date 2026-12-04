@@ -9,7 +9,7 @@ const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
 const SECTIONS = ['demo.html', 'inside.html', 'how-it-works.html', 'games.html', 'results.html', 'built-with-kiro.html', 'install.html'];
 const NAV = [...SECTIONS, 'lab.html'];
 const PAGES = ['index.html', ...NAV];
-const GAMES = ['gravity-shift', 'neon-survivor', 'ridgeline-racer', 'trail-walk'];
+const GAMES = ['gravity-shift', 'neon-survivor', 'ridgeline-racer', 'trail-walk', 'apex-gp', 'gravity-flip'];
 const YOUTUBE = 'https://www.youtube-nocookie.com/embed/ir2jNC5PtHk';
 
 const navLinks = (html: string) => {
