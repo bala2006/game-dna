@@ -27,6 +27,6 @@ Create `integrations/<host>/adapter.mjs` with the same shape as the existing ada
 
 ## <span style="color:#B84D73">🚧 3. Not verified</span>
 
-- No live session in Kiro, Codex or Claude Code has activated the installed GameDNA skill. The installer tests only check files on disk.
+- The installer tests only check files on disk. The public [Kiro demonstration](https://bala2006.github.io/game-dna/how-it-works.html) separately documents global IDE installation, positive CLI guide loading and planning-only Director delegation. Controlled host evaluation and live Codex/Claude Code runs remain open.
 - The Kiro Power is an alternative to the skill install. Installing both lists GameDNA twice. Kiro's documentation says a workspace skill overrides a global one with the same name, which avoids the double listing only inside one scope.
-- Kiro IDE and CLI document global and project custom agents; Web uses project agents. Both installer scopes register roles unless `--no-agents` is used. See <https://kiro.dev/docs/custom-agents/> and <https://kiro.dev/docs/custom-agents/configuration-reference/>. Live tests remain pending.
+- Kiro IDE and CLI document global and project custom agents; Web uses project agents. Both installer scopes register roles unless `--no-agents` is used. See <https://kiro.dev/docs/custom-agents/> and <https://kiro.dev/docs/custom-agents/configuration-reference/>. Controlled live tests remain pending; the recorded Kiro examples are linked above.
