@@ -1,0 +1,24 @@
+{
+  "name": "apex-gp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Apex GP: a three.js race with eight cars, three laps, AI racing lines and chase, cockpit and third-person cameras, built with GameDNA 3.0.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5176 --strictPort",
+    "build": "tsc --noEmit && vite build && node ../../scripts/copy-licenses.mjs dist three vite",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 4176 --strictPort",
+    "test": "vitest --run --root . --dir tests --testTimeout=60000"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
+}

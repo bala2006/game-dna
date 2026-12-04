@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>HUD preview</title>
+  <style>
+    html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#6d8fb3 0 45%,#3d4a3a 45% 60%,#55585e 60%)}
+    #hud{position:fixed;inset:0;pointer-events:none}
+    #report{position:fixed;left:0;bottom:0;margin:0;font:11px monospace;color:#ff0;background:#000a;white-space:pre;display:none}
+  </style>
+</head>
+<body>
+  <div id="hud"></div>
+  <pre id="report"></pre>
+  <script type="module" src="./preview.ts"></script>
+</body>
+</html>
