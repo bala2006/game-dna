@@ -51,7 +51,7 @@ flowchart TD
 | `distributions/` | Generated output: the portable skill folder, the Kiro Power, and host agent files. |
 | `scripts/` | Repository tools: registry and distribution builds, validators, the installer. |
 | `packages/` | The reference TypeScript code: the Kit, the starter, the scenario runner and the asset generators. |
-| `examples/` | Four demo games that test the reference code. |
+| `examples/` | Six demo games that test the reference code. |
 
 ## <span style="color:#B84D73">🧠 2. How a request reaches the right knowledge</span>
 

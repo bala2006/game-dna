@@ -9,7 +9,7 @@ inclusion: always
 - `distributions/`: generated only. `agent-skill/gamedna/` is the portable skill folder, `kiro-power/` the Power, and `kiro/`, `codex/`, `claude-code/` the host agent files. Never edit these by hand.
 - `scripts/`: `build-registry.mjs`, `build-distributions.mjs`, `validate-library.mjs`, `validate-knowledge.mjs`, `install.mjs`, plus the site and regression tools.
 - `packages/kit`: generated facades for the 32 canonical modules under `library/gamedna/modules/`. `packages/starter`: the 2D skeleton. `packages/core`: the scenario runner. `packages/assets`: seeded generators.
-- `examples/`: the four demo games (two Phaser, two three.js). Each keeps its own `.kiro/` specs and `.gamedna/` records as history.
+- `examples/`: the six demo games (three Phaser, three three.js). Each keeps its own `.kiro/` specs and `.gamedna/` records as history.
 - `evaluations/`: the skill-selection dataset and results, the delegation and quality records, the real-world benchmark, and the activation, context and portability protocols.
 - `integration/kiro/installation/install.mjs`: compatibility wrapper for the 2.0 command. It forwards to `scripts/install.mjs`.
 - `docs/`: current documents. `docs/archive/` holds the 2.0 documents. `docs/rules.md` governs the formatting of every document in `docs/`.

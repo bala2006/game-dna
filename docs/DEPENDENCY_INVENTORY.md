@@ -16,8 +16,8 @@ Reading key for this document:
 
 | Package | Version | Purpose | License | Source | Ships in |
 |---|---|---|---|---|---|
-| `phaser` | 3.90.0 | Game engine for the Phaser demo games | MIT | https://github.com/phaserjs/phaser | `examples/gravity-shift` and `examples/neon-survivor` builds; peer dependency of `packages/starter` |
-| `three` | 0.170.0 | 3D rendering for the GameDNA Kit and its two apps | MIT | https://github.com/mrdoob/three.js | `examples/ridgeline-racer` and `examples/trail-walk` builds; peer dependency of `packages/kit` |
+| `phaser` | 3.90.0 | Game engine for the Phaser demo games | MIT | https://github.com/phaserjs/phaser | `examples/gravity-shift`, `examples/neon-survivor` and `examples/gravity-flip` builds; peer dependency of `packages/starter` |
+| `three` | 0.170.0 | 3D rendering for the GameDNA Kit and its two apps | MIT | https://github.com/mrdoob/three.js | `examples/ridgeline-racer`, `examples/trail-walk` and `examples/apex-gp` builds; peer dependency of `packages/kit` |
 | `zod` | 4.6.7 | Schema validation for `@gamedna/core` | MIT | https://github.com/colinhacks/zod | Not in any build; used by `packages/core` in development and tests |
 | `playwright` | 1.65.1 | Headless Chromium for the browser end-to-end tests and the real-world benchmark harness | Apache-2.0 | https://github.com/microsoft/playwright | Not bundled |
 | `vite` | 7.3.8 | Dev server and production builds of the games | MIT | https://github.com/vitejs/vite | Build tool. Its module preload polyfill, 710 to 738 bytes minified, is in every game bundle (`docs/THIRD_PARTY_NOTICES.md` section 1) |
@@ -60,9 +60,11 @@ flowchart TD
   STARTER["packages/starter"] -.->|"peer"| PH["phaser"]
   GS["examples/gravity-shift"] --> PH
   NS["examples/neon-survivor"] --> PH
+  GF["examples/gravity-flip"] --> PH
   RR["examples/ridgeline-racer"] --> KIT
   RR --> THREE
   TW["examples/trail-walk"] --> KIT
+  AG["examples/apex-gp"] --> THREE
   TW --> THREE
   E2E["tests/e2e"] -.->|"test only"| PW["playwright"]
   RW["evaluations/real-world harness"] -.->|"test only"| PW
@@ -70,7 +72,7 @@ flowchart TD
   classDef gd fill:#E7DCCB,stroke:#6B2038,color:#242424
   classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
   class CORE,KIT,STARTER gd
-  class GS,NS,RR,TW,E2E,RW game
+  class GS,NS,GF,RR,TW,AG,E2E,RW game
   class ZOD,THREE,PH,PW game
 ```
 
@@ -78,14 +80,14 @@ Game builds contain the engine each game uses, the Vite module preload polyfill 
 
 ## <span style="color:#B84D73">🗃️ 3. Submission material outside the games</span>
 
-These items are part of the Kiroween submission. They are not part of the npm workspace in section 1, and none of them is shipped inside the four games.
+These items are part of the Kiroween submission. They are not part of the npm workspace in section 1, and none of them is shipped inside the six games.
 
 The flowchart below shows how the items in sections 3.1 to 3.3 connect.
 
 ```mermaid
 flowchart TD
   SITE["Project website in site/"] --> FONTS["Google Fonts from fonts.googleapis.com"]
-  SITE --> DEMOS["Four demo games from examples/*"]
+  SITE --> DEMOS["Six demo games from examples/*"]
   SITE --> BENCH["Four benchmark game builds made by Kiro"]
   SITE --> YT["YouTube player for the 3.0 demo"]
   BENCH --> THREE["three 0.170.0"]
@@ -103,7 +105,7 @@ flowchart TD
 
 ### <span style="color:#9A7B5F">3.1 Project website</span>
 
-The project website is published with GitHub Pages from `site/`. It hosts the four demo games and four benchmark game builds made by Kiro. `site/` itself has no npm dependencies; its only third-party material is the four fonts and the YouTube player below. Checked on 30 November 2026 after it was written, and again on 4 December 2026 when the YouTube player was added.
+The project website is published with GitHub Pages from `site/`. It hosts the six demo games and four benchmark game builds made by Kiro. `site/` itself has no npm dependencies; its only third-party material is the four fonts and the YouTube player below. Checked on 30 November 2026 after it was written, and again on 4 December 2026 when the YouTube player was added.
 
 | Item | Version | License | Use | Source |
 |---|---|---|---|---|
@@ -112,7 +114,7 @@ The project website is published with GitHub Pages from `site/`. It hosts the fo
 | Courier Prime | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/courierprime/OFL.txt) |
 | Inter | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt) |
 | YouTube player | Not pinned; served by YouTube | YouTube Terms of Service | Embedded from `www.youtube-nocookie.com` on the home and demo pages to play the demo video | [Embedded players](https://developers.google.com/youtube/player_parameters) |
-| Four demo games | Builds of `examples/*` | As in `docs/THIRD_PARTY_NOTICES.md` section 1 | Hosted on the site | This repository |
+| Six demo games | Builds of `examples/*` | As in `docs/THIRD_PARTY_NOTICES.md` section 1 | Hosted on the site | This repository |
 | Four benchmark game builds | three 0.170.0 | MIT | Hosted on the site. Each build bundles three.js | Section 3.2 |
 
 ### <span style="color:#9A7B5F">3.2 Real-world benchmark</span>
@@ -128,7 +130,7 @@ The project website is published with GitHub Pages from `site/`. It hosts the fo
 | `@types/three` | 0.170.0 | MIT | Type definitions |
 | `playwright` | 1.65.1 | Apache-2.0 | The harness drives headless Chromium with the root devDependency |
 
-The four builds' `package.json` files were checked on 30 November 2026: each pins exactly the five packages above, at the versions above.
+The four 2.0 builds' `package.json` files were checked on 30 November 2026: each pins exactly the five packages above, at the versions above. The two 3.0 games, `examples/apex-gp` and `examples/gravity-flip`, pin the same `three` 0.170.0, `phaser` 3.90.0, `vite` 7.3.8, `vitest` 4.1.12 and `typescript` 5.9.3 versions.
 
 ### <span style="color:#9A7B5F">3.3 Demo video tools</span>
 
