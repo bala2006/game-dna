@@ -1,30 +1,51 @@
-// Landing page: the demo video, the real-world scoreboard and the copy button.
+// Behaviour shared by the site's pages. Each part runs only on pages that have its elements:
+// old landing-page anchors, demo chapters, the real-world scoreboard, copy buttons and game loops.
 import { buildLabel, checksFor, chip, el, loadJSON, normaliseResult } from './common.js';
 
-const YOUTUBE_ID = /^[A-Za-z0-9_-]{6,20}$/;
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-async function setUpVideo() {
-  const slot = document.getElementById('video-slot');
-  const poster = document.getElementById('video-poster');
-  if (!slot || !poster) return;
-  let config;
-  try {
-    config = await loadJSON('data/config.json');
-  } catch {
-    return; // The poster in the HTML already links to the video on GitHub.
+// The landing page used to hold every section. Links to its old anchors open the new section pages.
+const MOVED = { video: 'demo.html', what: 'inside.html', test: 'results.html', play: 'games.html#play', kiro: 'built-with-kiro.html', install: 'install.html' };
+
+function redirectOldAnchors() {
+  const id = location.hash.slice(1);
+  if (/\/(index\.html)?$/.test(location.pathname) && Object.hasOwn(MOVED, id)) location.replace(MOVED[id]);
+}
+
+// Chapter links reload the embedded player at their time; without JavaScript they open YouTube there.
+function setUpChapters() {
+  const frame = document.querySelector('#video-slot iframe');
+  if (!frame) return;
+  const base = new URL(frame.src);
+  for (const link of document.querySelectorAll('[data-seek]')) {
+    link.addEventListener('click', (event) => {
+      const seconds = Number(link.dataset.seek);
+      if (!Number.isInteger(seconds) || seconds < 0) return;
+      event.preventDefault();
+      const url = new URL(base);
+      url.searchParams.set('start', String(seconds));
+      url.searchParams.set('autoplay', '1');
+      frame.src = url.href;
+      frame.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
+    });
   }
-  const fallback = typeof config.videoFallbackUrl === 'string' && /^https:\/\//.test(config.videoFallbackUrl) ? config.videoFallbackUrl : null;
-  if (fallback) poster.href = fallback;
-  const id = typeof config.youtubeId === 'string' ? config.youtubeId.trim() : '';
-  if (!id || !YOUTUBE_ID.test(id)) return;
-  const frame = document.createElement('iframe');
-  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`;
-  frame.title = 'GameDNA demo video';
-  frame.loading = 'lazy';
-  frame.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-  frame.allowFullscreen = true;
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  slot.replaceChildren(frame);
+}
+
+// Game footage loops play muted while on screen. With reduced motion they keep their controls and wait.
+function setUpLoops() {
+  const videos = [...document.querySelectorAll('video[loop]')];
+  if (!videos.length || reducedMotion() || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) target.play().catch(() => { target.controls = true; });
+      else target.pause();
+    }
+  }, { threshold: 0.35 });
+  for (const video of videos) {
+    video.controls = false;
+    video.preload = 'auto';
+    observer.observe(video);
+  }
 }
 
 function tallyText(checks, side) {
@@ -141,6 +162,9 @@ function setUpCopy() {
   }
 }
 
-setUpVideo();
+redirectOldAnchors();
+addEventListener('hashchange', redirectOldAnchors);
+setUpChapters();
+setUpLoops();
 setUpScoreboard();
 setUpCopy();

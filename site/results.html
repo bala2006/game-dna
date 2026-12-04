@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results: Kiro alone against Kiro with GameDNA</title>
+<meta name="description" content="The real-world test: the same game request went to Kiro alone and to Kiro with GameDNA. Every player-facing check and result is published, and you can rerun them in the lab.">
+<link rel="canonical" href="https://bala2006.github.io/game-dna/results.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GameDNA">
+<meta property="og:title" content="Results: Kiro alone against Kiro with GameDNA">
+<meta property="og:description" content="The real-world test: the same game request went to Kiro alone and to Kiro with GameDNA. Every player-facing check and result is published, and you can rerun them in the lab.">
+<meta property="og:url" content="https://bala2006.github.io/game-dna/results.html">
+<meta property="og:image" content="https://bala2006.github.io/game-dna/media/og-card.jpg">
+<meta property="og:image:alt" content="The GameDNA 3.0 title above the skeleton crew: the Director, a Programmer and a World Designer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2E5D2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body class="kiroween-theme">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="GameDNA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#51364c"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#e5a15d" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#efc677" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#fff8e9" stroke-width="1.8" stroke-linecap="round"/></svg>
+      GameDNA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="inside.html">Inside</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="results.html" aria-current="page">Results</a></li>
+        <li><a href="built-with-kiro.html">Built with Kiro</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="lab.html">Lab</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="./">Home</a></li><li aria-current="page">Results</li></ol>
+      <p class="kicker kicker--red">05 · Results</p>
+      <h1 id="page-title">Same request, two builds</h1>
+      <p class="lede">We wrote two game requests the way a person would ask for a game: a zombie survival game and a racer. Each request went unchanged to Kiro alone and to Kiro <mark>with GameDNA</mark>, one run each. The checks test problems players run into, and were written before any build existed. These runs used GameDNA 2.0. The 3.0 library has not been run through them.</p>
+    </div>
+    <img class="hero-art" src="art/gamepad.webp" width="320" height="189" alt="">
+    </div>
+  </section>
+
+  <section class="block" id="test" aria-label="Scoreboards">
+    <div class="wrap">
+      <div class="boards" id="boards" aria-live="polite">
+        <p class="muted" id="boards-loading">Loading the results…</p>
+      </div>
+      <p class="boards-note" id="boards-note" hidden></p>
+      <noscript><p class="board-foot">The scoreboard needs JavaScript. The checks are in <a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">evaluations/real-world/</a>.</p></noscript>
+      <div class="below-boards">
+        <p>Every result is published, including checks that both builds pass. Run the checks yourself in the browser.</p>
+        <a class="btn btn--yellow" href="lab.html">Test it yourself</a>
+        <a class="btn btn--ghost" href="https://github.com/bala2006/game-dna/blob/main/evaluations/real-world/TESTS.md">Read the checks</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="More sections">
+      <a class="prev" href="games.html"><span class="dir">← Previous</span><strong>The games</strong></a>
+      <a class="next" href="built-with-kiro.html"><span class="dir">Next →</span><strong>Built with Kiro</strong></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="closing">
+      <p class="footer-edition">✦ &nbsp; Kiroween 2026 · Skeleton Crew &nbsp; ✦</p>
+      <p>Kiro writes the code. GameDNA gives it the <span class="hl">instincts</span> of a game studio.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="https://youtu.be/ir2jNC5PtHk">Demo on YouTube</a></li>
+      <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">Install guide</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">Real-world test</a></li>
+      <li><a href="lab.html">Lab</a></li>
+    </ul>
+    <p class="legal">GameDNA is open source under the <a href="https://github.com/bala2006/game-dna/blob/main/LICENSE">MIT license</a>. By Moole Bala Chandra Sekhar Reddy, for Kiroween 2026, Skeleton Crew category.</p>
+  </div>
+</footer>
+</body>
+</html>
