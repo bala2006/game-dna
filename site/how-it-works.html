@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How GameDNA works in a real Kiro session</title>
+<meta name="description" content="Real Kiro IDE and Kiro CLI sessions with GameDNA 3.0: the one-prompt install, the single gamedna skill, progressive loading of only the guides a question needs, and the Director briefing six specialists.">
+<link rel="canonical" href="https://bala2006.github.io/game-dna/how-it-works.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GameDNA">
+<meta property="og:title" content="How GameDNA works in a real Kiro session">
+<meta property="og:description" content="Real Kiro IDE and Kiro CLI sessions with GameDNA 3.0: the one-prompt install, the single gamedna skill, progressive loading of only the guides a question needs, and the Director briefing six specialists.">
+<meta property="og:url" content="https://bala2006.github.io/game-dna/how-it-works.html">
+<meta property="og:image" content="https://bala2006.github.io/game-dna/media/og-card.jpg">
+<meta property="og:image:alt" content="The GameDNA 3.0 title above the skeleton crew: the Director, a Programmer and a World Designer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2E5D2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body class="kiroween-theme">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="GameDNA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#51364c"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#e5a15d" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#efc677" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#fff8e9" stroke-width="1.8" stroke-linecap="round"/></svg>
+      GameDNA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="inside.html">Inside</a></li>
+        <li><a href="how-it-works.html" aria-current="page">How it works</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="built-with-kiro.html">Built with Kiro</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="lab.html">Lab</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="./">Home</a></li><li aria-current="page">How it works in Kiro</li></ol>
+      <p class="kicker kicker--red">03 · How it works</p>
+      <h1 id="page-title">GameDNA in a real Kiro session</h1>
+      <p class="lede">The screenshots are frames of the Kiro IDE install recording from the demo. The tool calls and answers are quoted from Kiro CLI 3.8.2 session logs, shortened.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#install">The install</a></li>
+        <li><a href="#skill">One skill</a></li>
+        <li><a href="#question">A plain question</a></li>
+        <li><a href="#director">The Director</a></li>
+      </ul>
+    </div>
+    <img class="hero-art" src="art/ghost.webp" width="309" height="360" alt="">
+    </div>
+  </section>
+
+  <section class="block" id="install" aria-labelledby="install-title">
+    <div class="wrap step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="install-title">One prompt installs it</h2>
+        <p class="lede">Kiro read <code>INSTALL_FOR_AGENTS.md</code>, ran a dry run with zero conflicts, installed 315 files (303 skill files and 12 agent files) and ran the installer&#8217;s own check. It left the existing settings and agents alone.</p>
+        <div class="grid-2">
+        <figure class="shot-card paper tape tilt-l">
+          <div class="sheet">
+            <a class="zoom" href="media/kiro-installed.webp" title="Open the full-size screenshot"><img src="media/kiro-installed.webp" width="508" height="450" loading="lazy" decoding="async" alt="Kiro IDE chat panel: GameDNA is installed globally for Kiro IDE and verified. Version 3.0.0, root skill SKILL.md, all 12 specialist agents installed, the verify check passes with 315 files and the dry run reported zero conflicts."></a>
+            <figcaption><b>Kiro IDE.</b> Kiro&#8217;s report at the end of the install.</figcaption>
+          </div>
+        </figure>
+          <div>
+            <ul class="facts">
+              <li>Version 3.0.0, installed globally for Kiro IDE.</li>
+              <li>One root skill, <code>SKILL.md</code>, and all 12 roles as Kiro custom agents.</li>
+              <li>The installer&#8217;s check passed: 315 files, none edited or missing.</li>
+              <li>Existing <code>mcp.json</code>, <code>cli.json</code> and agents were not modified.</li>
+            </ul>
+            <a class="btn" href="install.html">Get the install prompt</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skill" aria-labelledby="skill-title">
+    <div class="wrap step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h2 id="skill-title">GameDNA appears as one skill</h2>
+        <p class="lede">Kiro lists a single skill, <code>gamedna</code>. Its description tells the agent when to use it, and it stays inactive for software that is not a game.</p>
+        <div class="grid-2 grid-shots">
+        <figure class="shot-card paper tape tilt-l">
+          <div class="sheet">
+            <a class="zoom" href="media/kiro-skill-list.webp" title="Open the full-size screenshot"><img src="media/kiro-skill-list.webp" width="740" height="318" loading="lazy" decoding="async" alt="Kiro IDE Agent Steering and Skills panel with the gamedna skill and its description: game development intelligence for video games, game engines, gameplay, characters, cameras, vehicles, game physics, graphics, levels, game AI, animation, game audio and interactive game worlds."></a>
+            <figcaption><b>Agent Steering &amp; Skills.</b> The <code>gamedna</code> entry and its description.</figcaption>
+          </div>
+        </figure>
+        <figure class="shot-card paper tape tilt-r">
+          <div class="sheet">
+            <a class="zoom" href="media/kiro-skill-md.webp" title="Open the full-size screenshot"><img src="media/kiro-skill-md.webp" width="940" height="628" loading="lazy" decoding="async" alt="The gamedna SKILL.md file open in the Kiro editor: name gamedna, the description, license MIT, metadata library gamedna, version 3.0.0, and the heading GameDNA."></a>
+            <figcaption><b>The skill itself.</b> <code>~/.kiro/skills/gamedna/SKILL.md</code>, version 3.0.0.</figcaption>
+          </div>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="question" aria-labelledby="question-title">
+    <div class="wrap step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h2 id="question-title">A plain game question, with no mention of GameDNA</h2>
+        <p class="lede">Kiro CLI got a camera question about Gravity Flip. It was run on a temporary copy of the game on 4 December 2026.</p>
+        <blockquote class="quote">When gravity flips in this platformer, the camera should look further ahead in the new direction instead of snapping. Find the right guidance before deciding, then give me a five-line plan. Do not edit any files.<cite>The prompt, verbatim</cite></blockquote>
+        <div class="grid-2">
+          <div class="code-card term paper tape">
+            <div class="sheet sheet--ink on-dark">
+              <div class="code-bar"><p class="kicker">kiro-cli chat · tool calls, shortened</p></div>
+<pre><code>[tool] Reading SKILL.md:1
+[tool] Reading index.json:1, listing gamedna
+[tool] Searching for 'camera' in registry
+[tool] Reading GUIDE.md:1, profile.md:1
+[tool] Reading GameScene.ts:486-520
+<span class="dim">The guidance is in gamedna's camera-systems guide. ...</span>
+<span class="ok">5. Verify with a scenario that flips gravity and asserts scrollY moves over several frames rather than in one step.</span></code></pre>
+            </div>
+          </div>
+          <article class="paper tape tilt-r">
+            <div class="sheet sheet--alt">
+              <p class="kicker">Opened in this session</p>
+              <ul class="checks">
+                <li><span>Root skill</span><span class="yes">Yes</span></li>
+                <li><span>Registry index</span><span class="yes">Yes</span></li>
+                <li><span><code>camera-systems</code> guide</span><span class="yes">Yes</span></li>
+                <li><span>Phaser engine profile</span><span class="yes">Yes</span></li>
+                <li><span>The other 21 skill guides</span><span class="no">No</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="director" aria-labelledby="director-title">
+    <div class="wrap step">
+      <span class="step-num" aria-hidden="true">4</span>
+      <div>
+        <h2 id="director-title">Bigger work goes to the Director</h2>
+        <p class="lede">Kiro CLI with <code>--agent director</code>, on a temporary copy of Apex GP. Planning only: the run took 658 seconds, about 11 minutes, and changed no files.</p>
+        <blockquote class="quote">Plan a ghost-car time-trial mode for this racing game: record the player's best lap and replay it as a translucent ghost. It touches simulation, rendering, HUD and saves. As Director, delegate the planning of each system to the right specialist, then give me one short combined plan. Planning only: do not edit or create any files.<cite>The request, verbatim</cite></blockquote>
+        <div class="code-card term paper tape">
+          <div class="sheet sheet--ink on-dark">
+            <div class="code-bar"><p class="kicker">Director output, verbatim, shortened</p></div>
+<pre><code>Engine evidence points to three.js 0.170.0 (strong evidence in package.json).
+Sending the planning packets to the six specialists in parallel.
+Each one plans only and writes nothing.
+[tool] Sub-agent: simulation-engineer
+[tool] Sub-agent: gameplay-engineer
+[tool] Sub-agent: graphics-engineer
+[tool] Sub-agent: animation-engineer
+[tool] Sub-agent: experience-designer
+[tool] Sub-agent: quality-engineer
+<span class="dim">All six specialists returned. Their plans overlap and conflict in a few places:
+sample rate and format, the lap validity rule, the race.ts change, and the
+ghost's file ownership.</span>
+<span class="dim">Gameplay's proposed change to crossCheckpoints in race.ts is rejected, so normal
+race timing and the 8-car race stay as they are.</span>
+<span class="ok">Nothing was written: the project has no new or changed files.</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="More sections">
+      <a class="prev" href="inside.html"><span class="dir">← Previous</span><strong>What is inside</strong></a>
+      <a class="next" href="games.html"><span class="dir">Next →</span><strong>The games</strong></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="closing">
+      <p class="footer-edition">✦ &nbsp; Kiroween 2026 · Skeleton Crew &nbsp; ✦</p>
+      <p>Kiro writes the code. GameDNA gives it the <span class="hl">instincts</span> of a game studio.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="https://youtu.be/ir2jNC5PtHk">Demo on YouTube</a></li>
+      <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">Install guide</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">Real-world test</a></li>
+      <li><a href="lab.html">Lab</a></li>
+    </ul>
+    <p class="legal">GameDNA is open source under the <a href="https://github.com/bala2006/game-dna/blob/main/LICENSE">MIT license</a>. By Moole Bala Chandra Sekhar Reddy, for Kiroween 2026, Skeleton Crew category.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games built on GameDNA</title>
+<meta name="description" content="Apex GP, a three.js racer, and Gravity Flip, a Phaser platformer, share one GameDNA foundation. Four more demo games run in your browser.">
+<link rel="canonical" href="https://bala2006.github.io/game-dna/games.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GameDNA">
+<meta property="og:title" content="Games built on GameDNA">
+<meta property="og:description" content="Apex GP, a three.js racer, and Gravity Flip, a Phaser platformer, share one GameDNA foundation. Four more demo games run in your browser.">
+<meta property="og:url" content="https://bala2006.github.io/game-dna/games.html">
+<meta property="og:image" content="https://bala2006.github.io/game-dna/media/og-card.jpg">
+<meta property="og:image:alt" content="The GameDNA 3.0 title above the skeleton crew: the Director, a Programmer and a World Designer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2E5D2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body class="kiroween-theme">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="GameDNA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#51364c"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#e5a15d" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#efc677" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#fff8e9" stroke-width="1.8" stroke-linecap="round"/></svg>
+      GameDNA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="inside.html">Inside</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="games.html" aria-current="page">Games</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="built-with-kiro.html">Built with Kiro</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="lab.html">Lab</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="./">Home</a></li><li aria-current="page">The games</li></ol>
+      <p class="kicker kicker--red">04 · Games</p>
+      <h1 id="page-title">One foundation. Different worlds.</h1>
+      <p class="lede">Apex GP and Gravity Flip are the two games in the demo, built with GameDNA 3.0. They share almost nothing on screen and a lot underneath. Four more demo games, built with GameDNA 2.0, run here in your browser.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#apex">Apex GP</a></li>
+        <li><a href="#gravity">Gravity Flip</a></li>
+        <li><a href="#shared">What they share</a></li>
+        <li><a href="#play">Play in your browser</a></li>
+      </ul>
+    </div>
+    <img class="hero-art" src="art/world-designer.webp" width="413" height="520" alt="">
+    </div>
+  </section>
+
+  <section class="block" id="apex" aria-labelledby="apex-title">
+    <div class="wrap">
+      <div class="game-feature">
+        <div class="media">
+            <figure class="shot-card paper tape tilt-l">
+              <div class="sheet">
+                <video src="media/apex-loop.mp4" poster="media/apex-chase.webp" width="960" height="540" muted loop playsinline preload="none" controls aria-label="Apex GP: a red open-wheel car on the chase camera, racing through a bend."></video>
+                <figcaption><b>Apex GP, demo mode.</b> The AI drives the player car. Footage from the demo.</figcaption>
+              </div>
+            </figure>
+            <figure class="shot-card paper tilt-r">
+              <div class="sheet sheet--alt">
+                <img src="media/apex-cockpit.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Apex GP from the cockpit camera: the car&#8217;s nose and front wheels, the steering display in seventh gear and the speed readout at 228 km/h.">
+                <figcaption><b>Cockpit camera.</b> One of three camera rigs.</figcaption>
+              </div>
+            </figure>
+        </div>
+        <div>
+          <ul class="game-meta" aria-label="Details"><li class="pill pill--engine">three.js 0.170</li><li class="pill">3D</li><li class="pill">8 cars · 3 laps</li></ul>
+          <h2 id="apex-title">Apex GP</h2>
+          <p>A 3D circuit racer in three.js. Eight cars race three laps.</p>
+          <ul class="facts">
+            <li>AI rivals that follow racing lines</li>
+            <li>Tire smoke and sparks</li>
+            <li>Chase, cockpit and TV cameras</li>
+            <li>A live timing display</li>
+          </ul>
+          <div class="proof">
+            <p><strong>In its source</strong></p>
+            <p>16 GameDNA modules, 18 files, are identical byte for byte (SHA-256) to <code>library/gamedna/modules/</code>: the fixed-step loop, input, vehicle handling, camera rigs and shots, the chase camera, screen shake, world building, the three.js stage, collision, seeded random, object pools, resource disposal, feedback, steering and voices.</p>
+            <p><code>npx vitest --run</code> on a copy: 14 test files, <b>145 tests passed</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="gravity" aria-labelledby="gravity-title">
+    <div class="wrap">
+      <div class="game-feature flip">
+        <div class="media">
+            <figure class="shot-card paper tape tilt-r">
+              <div class="sheet">
+                <video src="media/gravity-loop.mp4" poster="media/gravity-elevators.webp" width="960" height="540" muted loop playsinline preload="none" controls aria-label="Gravity Flip, level 3, Haunted Elevators: Jack rides moving platforms under a full moon in a purple graveyard."></video>
+                <figcaption><b>Level 3, Haunted Elevators.</b> The solver&#8217;s inputs replayed in the real game, in real time.</figcaption>
+              </div>
+            </figure>
+            <figure class="shot-card paper tilt-l">
+              <div class="sheet sheet--alt">
+                <img src="media/gravity-belfry.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Gravity Flip, level 4 title card: Belfry of Bats. Spirit orbs grant one flip in mid-air.">
+                <figcaption><b>Level 4, Belfry of Bats.</b> Spirit orbs grant one flip in mid-air.</figcaption>
+              </div>
+            </figure>
+        </div>
+        <div>
+          <ul class="game-meta" aria-label="Details"><li class="pill pill--engine">Phaser 3.90</li><li class="pill">2D</li><li class="pill">5 levels</li></ul>
+          <h2 id="gravity-title">Gravity Flip</h2>
+          <p>A 2D Halloween platformer in Phaser. Jack can&#8217;t jump. He reverses gravity to walk ceilings over spikes and ride haunted elevators.</p>
+          <blockquote class="quote">src/game/sim.ts is a FixedStepSimulation holding every rule, with no Phaser import<cite>GameDNA · engines/phaser/profile.md:11</cite></blockquote>
+          <blockquote class="quote">Pure fixed-step simulation (60 Hz). No Phaser import: runs in Node for level verification.<cite>Gravity Flip · src/game/sim.ts:1</cite></blockquote>
+          <div class="proof">
+            <p><strong>A solver proves every level</strong> · <code>npx tsx tests/levels.test.ts</code>, run on a copy</p>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th scope="col">Level</th><th scope="col">Name</th><th scope="col">Solution</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>Graveyard Gate</td><td class="num">4.4 s</td></tr>
+                  <tr><td class="num">2</td><td>Crypt Corridors</td><td class="num">7.5 s</td></tr>
+                  <tr><td class="num">3</td><td>Haunted Elevators</td><td class="num">12.4 s</td></tr>
+                  <tr><td class="num">4</td><td>Belfry of Bats</td><td class="num">9.3 s</td></tr>
+                  <tr><td class="num">5</td><td>The Witching Hour</td><td class="num">13.2 s</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><span class="yes">All levels verified</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="note">Apex GP and Gravity Flip are shown in the demo. Their source is not part of the GameDNA repository, so they are not hosted on this site.</p>
+    </div>
+  </section>
+
+  <section class="block" id="shared" aria-labelledby="shared-title">
+    <div class="wrap">
+      <h2 id="shared-title">What they share underneath</h2>
+      <p class="lede">Different engine, dimension and genre. The same instincts.</p>
+      <div class="grid-3">
+        <article class="paper tape tilt-l"><div class="sheet"><span class="big big--red" aria-hidden="true">01</span><h3>A fixed-step simulation</h3><p>The rules run separately from rendering, so the game behaves the same at any frame rate.</p></div></article>
+        <article class="paper tape tilt-r"><div class="sheet sheet--alt"><span class="big" aria-hidden="true">02</span><h3>Art and sound made in code</h3><p>Both games generate their art and sound. Neither ships asset files.</p></div></article>
+        <article class="paper tape tilt-l"><div class="sheet"><span class="big big--red" aria-hidden="true">03</span><h3>Tests that drive the real rules</h3><p>The tests run the game&#8217;s own simulation, not a copy of it.</p></div></article>
+      </div>
+      <p class="statement">Two games from one set of instincts, rather than <mark>one template copied twice</mark>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="play" aria-labelledby="play-title">
+    <div class="wrap">
+      <h2 id="play-title">Play four more in your browser</h2>
+      <p class="lede">Built with GameDNA 2.0 during Kiroween 2026 and rebuilt on the current GameDNA Kit. Two are Phaser games and two are three.js games.</p>
+      <div class="games">
+
+        <article class="game paper tape tilt-l">
+          <div class="sheet">
+            <div class="shot">
+              <img src="img/gravity-shift.png" width="960" height="540" loading="lazy" decoding="async" alt="Gravity Shift, level one: a small orange character on a stone floor, a row of red spikes, floating platforms, a key and the exit door, with pale hills behind.">
+            </div>
+            <div class="game-body">
+              <ul class="game-meta" aria-label="Details">
+                <li class="pill pill--engine">Phaser</li>
+                <li class="pill">Keyboard</li>
+              </ul>
+              <h3><a href="./play/gravity-shift/">Gravity Shift</a></h3>
+              <p>A short puzzle platformer in three levels. Flip gravity to walk on the ceiling, collect the key, then reach the door.</p>
+              <dl class="controls">
+                <dt>Controls</dt>
+                <dd><kbd>Enter</kbd> begin · arrows or <kbd>A</kbd><kbd>D</kbd> move · <kbd>Space</kbd> jump · <kbd>Shift</kbd> or <kbd>G</kbd> reverse gravity · <kbd>R</kbd> restart · <kbd>P</kbd> pause · <kbd>V</kbd> reduced motion · <kbd>M</kbd> mute</dd>
+              </dl>
+              <a class="btn" href="./play/gravity-shift/">Play Gravity Shift</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game paper tape tilt-r">
+          <div class="sheet sheet--alt">
+            <div class="shot">
+              <img src="img/neon-survivor.png" width="960" height="540" loading="lazy" decoding="async" alt="Neon Survivor, wave one: a cyan arrow ship in the middle of eight red enemies on a purple neon grid.">
+            </div>
+            <div class="game-body">
+              <ul class="game-meta" aria-label="Details">
+                <li class="pill pill--engine">Phaser</li>
+                <li class="pill">Keyboard</li>
+              </ul>
+              <h3><a href="./play/neon-survivor/">Neon Survivor</a></h3>
+              <p>Top-down survival in neon. Clear five waves of three enemy types with a pulse attack.</p>
+              <dl class="controls">
+                <dt>Controls</dt>
+                <dd><kbd>Enter</kbd> begin · arrows or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> or <kbd>J</kbd> pulse attack · <kbd>R</kbd> restart · <kbd>P</kbd> pause · <kbd>V</kbd> reduced motion · <kbd>M</kbd> mute</dd>
+              </dl>
+              <a class="btn" href="./play/neon-survivor/">Play Neon Survivor</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game paper tape tilt-r">
+          <div class="sheet">
+            <div class="shot">
+              <img src="media/ridgeline-racer.webp" width="960" height="540" loading="lazy" decoding="async" alt="Ridgeline Racer: a red car on the start line of a mountain circuit, lap 1 of 3, with pine trees and hazy mountains behind.">
+            </div>
+            <div class="game-body">
+              <ul class="game-meta" aria-label="Details">
+                <li class="pill pill--engine">three.js</li>
+                <li class="pill">Keyboard, mouse, gamepad, touch</li>
+              </ul>
+              <h3><a href="./play/ridgeline-racer/">Ridgeline Racer</a></h3>
+              <p>A 3D circuit racer. Drive three laps against the clock and switch between four camera views.</p>
+              <dl class="controls">
+                <dt>Controls</dt>
+                <dd><kbd>W</kbd>/<kbd>S</kbd> throttle and brake · <kbd>A</kbd>/<kbd>D</kbd> steer · <kbd>Space</kbd> drift · <kbd>C</kbd> camera · click to look with the mouse · <kbd>P</kbd> pause · <kbd>R</kbd> race again · <kbd>N</kbd> new track. Gamepad and on-screen touch controls work too.</dd>
+              </dl>
+              <a class="btn" href="./play/ridgeline-racer/">Play Ridgeline Racer</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game paper tape tilt-l">
+          <div class="sheet sheet--alt">
+            <div class="shot">
+              <img src="media/trail-walk.webp" width="960" height="540" loading="lazy" decoding="async" alt="Trail Walk in third person: a walker on a grassy path beside a stone arch, with trees around and a parked blue car.">
+            </div>
+            <div class="game-body">
+              <ul class="game-meta" aria-label="Details">
+                <li class="pill pill--engine">three.js</li>
+                <li class="pill">Keyboard, mouse, gamepad, touch</li>
+              </ul>
+              <h3><a href="./play/trail-walk/">Trail Walk</a></h3>
+              <p>A 3D walk in third or first person. Find all eight markers along the way.</p>
+              <dl class="controls">
+                <dt>Controls</dt>
+                <dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · click to look with the mouse · <kbd>Space</kbd> jump · <kbd>Shift</kbd> run · <kbd>E</kbd> collect · <kbd>V</kbd> view · <kbd>P</kbd> pause · <kbd>R</kbd> walk again. Gamepad and on-screen touch controls work too.</dd>
+              </dl>
+              <a class="btn" href="./play/trail-walk/">Play Trail Walk</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="More sections">
+      <a class="prev" href="how-it-works.html"><span class="dir">← Previous</span><strong>How it works in Kiro</strong></a>
+      <a class="next" href="results.html"><span class="dir">Next →</span><strong>Results</strong></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="closing">
+      <p class="footer-edition">✦ &nbsp; Kiroween 2026 · Skeleton Crew &nbsp; ✦</p>
+      <p>Kiro writes the code. GameDNA gives it the <span class="hl">instincts</span> of a game studio.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="https://youtu.be/ir2jNC5PtHk">Demo on YouTube</a></li>
+      <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">Install guide</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">Real-world test</a></li>
+      <li><a href="lab.html">Lab</a></li>
+    </ul>
+    <p class="legal">GameDNA is open source under the <a href="https://github.com/bala2006/game-dna/blob/main/LICENSE">MIT license</a>. By Moole Bala Chandra Sekhar Reddy, for Kiroween 2026, Skeleton Crew category.</p>
+  </div>
+</footer>
+</body>
+</html>

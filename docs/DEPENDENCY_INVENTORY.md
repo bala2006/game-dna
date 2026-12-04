@@ -87,6 +87,7 @@ flowchart TD
   SITE["Project website in site/"] --> FONTS["Google Fonts from fonts.googleapis.com"]
   SITE --> DEMOS["Four demo games from examples/*"]
   SITE --> BENCH["Four benchmark game builds made by Kiro"]
+  SITE --> YT["YouTube player for the 3.0 demo"]
   BENCH --> THREE["three 0.170.0"]
   HARNESS["Benchmark harness in evaluations/real-world"] -.->|"measures"| BENCH
   HARNESS -.->|"test only"| PW["playwright 1.65.1"]
@@ -97,12 +98,12 @@ flowchart TD
   classDef game fill:#FAF7F2,stroke:#9A7B5F,color:#242424
   class SITE,HARNESS gd
   class DEMOS,BENCH,VIDEO game
-  class FONTS,THREE,PW,VOX,TTS game
+  class FONTS,THREE,PW,VOX,TTS,YT game
 ```
 
 ### <span style="color:#9A7B5F">3.1 Project website</span>
 
-The project website is published with GitHub Pages from `site/`. It hosts the four demo games and four benchmark game builds made by Kiro. `site/` itself has no npm dependencies; its only third-party material is the four fonts below. Checked on 30 November 2026 after it was written.
+The project website is published with GitHub Pages from `site/`. It hosts the four demo games and four benchmark game builds made by Kiro. `site/` itself has no npm dependencies; its only third-party material is the four fonts and the YouTube player below. Checked on 30 November 2026 after it was written, and again on 4 December 2026 when the YouTube player was added.
 
 | Item | Version | License | Use | Source |
 |---|---|---|---|---|
@@ -110,6 +111,7 @@ The project website is published with GitHub Pages from `site/`. It hosts the fo
 | Anton | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/anton/OFL.txt) |
 | Courier Prime | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/courierprime/OFL.txt) |
 | Inter | Not pinned; served by Google Fonts | SIL Open Font License 1.1 | Loaded by `site/` from `fonts.googleapis.com` | [OFL.txt](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt) |
+| YouTube player | Not pinned; served by YouTube | YouTube Terms of Service | Embedded from `www.youtube-nocookie.com` on the home and demo pages to play the demo video | [Embedded players](https://developers.google.com/youtube/player_parameters) |
 | Four demo games | Builds of `examples/*` | As in `docs/THIRD_PARTY_NOTICES.md` section 1 | Hosted on the site | This repository |
 | Four benchmark game builds | three 0.170.0 | MIT | Hosted on the site. Each build bundles three.js | Section 3.2 |
 

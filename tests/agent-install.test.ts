@@ -10,7 +10,7 @@ describe('agent-first installation', () => {
     const prompt = read('INSTALL_FOR_AGENTS.md').match(/\x60\x60\x60text\n([^\n]+)\n\x60\x60\x60/)?.[1];
     expect(prompt).toBeTruthy();
     expect(read('README.md')).toContain('\x60\x60\x60text\n' + prompt + '\n\x60\x60\x60');
-    const html = read('site/index.html');
+    const html = read('site/install.html');
     expect(html).toContain('data-copy-target="agent-install-prompt"');
     expect(html).toContain('<code>' + prompt + '</code>');
     expect(html).toContain('Manual terminal installation (alternative)');

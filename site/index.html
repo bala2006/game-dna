@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameDNA 3.0 — a game studio's instincts for AI agents</title>
-<meta name="description" content="GameDNA 3.0: 22 game development skills, 32 tested reference modules and 12 roles for Kiro and other coding agents. Kiroween 2026 Skeleton Crew.">
+<title>GameDNA 3.0: a game studio&#8217;s instincts for AI agents</title>
+<meta name="description" content="GameDNA 3.0 gives Kiro and other coding agents 22 game development skills, 32 tested reference modules and 12 specialist roles. One prompt to install. Kiroween 2026 Skeleton Crew.">
 <link rel="canonical" href="https://bala2006.github.io/game-dna/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GameDNA">
-<meta property="og:title" content="GameDNA 3.0 — a game studio’s instincts for AI agents.">
-<meta property="og:description" content="One prompt to install. Game knowledge, reusable code and specialist roles. Kiroween 2026 · Skeleton Crew.">
+<meta property="og:title" content="GameDNA 3.0: a game studio&#8217;s instincts for AI agents">
+<meta property="og:description" content="GameDNA 3.0 gives Kiro and other coding agents 22 game development skills, 32 tested reference modules and 12 specialist roles. One prompt to install. Kiroween 2026 Skeleton Crew.">
 <meta property="og:url" content="https://bala2006.github.io/game-dna/">
-<meta property="og:image" content="https://bala2006.github.io/game-dna/img/gravity-shift.png">
-<meta property="og:image:alt" content="Gravity Shift, one of the four GameDNA demo games">
+<meta property="og:image" content="https://bala2006.github.io/game-dna/media/og-card.jpg">
+<meta property="og:image:alt" content="The GameDNA 3.0 title above the skeleton crew: the Director, a Programmer and a World Designer.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F2E5D2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
 <link rel="stylesheet" href="css/site.css">
-<script type="module" src="js/home.js"></script>
+<script type="module" src="js/site.js"></script>
 </head>
 <body class="kiroween-theme">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,16 +28,18 @@
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="./" aria-label="GameDNA home">
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="#171310"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#D2251D" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#F1D01A" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#F7F3EB" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#51364c"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#e5a15d" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#efc677" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#fff8e9" stroke-width="1.8" stroke-linecap="round"/></svg>
       GameDNA
     </a>
     <nav class="nav" aria-label="Main">
       <ul>
-        <li><a href="#video">Demo</a></li>
-        <li><a href="#test">The test</a></li>
-        <li><a href="#play">Games</a></li>
-        <li><a href="#kiro">Built with Kiro</a></li>
-        <li><a href="#install">Install</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="inside.html">Inside</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="built-with-kiro.html">Built with Kiro</a></li>
+        <li><a href="install.html">Install</a></li>
         <li><a href="lab.html">Lab</a></li>
       </ul>
     </nav>
@@ -45,334 +47,141 @@
 </header>
 
 <main id="main">
-
-  <section class="hero hero--crew" aria-labelledby="hero-title">
+<section class="hero hero--crew" aria-labelledby="hero-title">
     <div class="wrap hero-layout">
       <div class="hero-copy">
         <div class="crew-stamp"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 15a10 10 0 1 1 20 0c0 5-3 7-6 8v5h-8v-5c-3-1-6-3-6-8Z" fill="#fff3dc" stroke="#4b3249" stroke-width="1.8"/><ellipse cx="12" cy="15" rx="2.6" ry="3.2" fill="#4b3249"/><ellipse cx="20" cy="15" rx="2.6" ry="3.2" fill="#4b3249"/><path d="m16 19-1.6 3h3.2Z" fill="#4b3249"/><path d="M14.5 24v3m3-3v3" stroke="#4b3249" stroke-width="1.2"/></svg><span>Kiroween 2026 <span class="stamp-dot">·</span> Skeleton Crew</span></div>
-        <p class="hero-edition">One library. A whole studio.</p>
+        <p class="hero-edition">GameDNA 3.0 · One library. A whole studio.</p>
         <h1 id="hero-title">Give your AI agent the <mark>instincts</mark> of a game studio.</h1>
-        <p class="lede">GameDNA 3.0 brings game development knowledge, reusable code and specialist roles to Kiro and other coding agents. One prompt to install. Only the skills you need, when you need them.</p>
+        <p class="lede">GameDNA is a library of game development knowledge, tested reference code and specialist roles for Kiro and other coding agents. One prompt installs it, and your agent opens only the parts a task needs.</p>
         <div class="actions">
-          <a class="btn btn--pumpkin" href="#install">Install GameDNA</a>
-          <a class="btn btn--ghost" href="#play">Play the games</a>
+          <a class="btn btn--pumpkin" href="#demo">Watch the demo</a>
+          <a class="btn" href="install.html">Install with one prompt</a>
           <a class="btn btn--ghost" href="https://github.com/bala2006/game-dna">GitHub</a>
         </div>
         <p class="host-note">Kiro · Codex · Claude Code · other compatible agents</p>
       </div>
-      <figure class="crew-figure">
-        <img src="art/skeleton-crew.svg" width="720" height="600" alt="Paper-cut skeleton director, programmer and world designer building two different game worlds from a shared DNA foundation.">
-        <figcaption><span>Fig. 01</span> A small crew. Endless game worlds.</figcaption>
+      <figure class="crew-stage">
+        <img class="bats" src="art/bats.webp" width="420" height="120" alt="">
+        <img src="art/crew.webp" width="1100" height="552" fetchpriority="high" alt="The skeleton crew from the GameDNA demo: the Director in a pointed hat with a clipboard, a Programmer in headphones at a laptop, and a World Designer in goggles holding a level map.">
+        <figcaption>The crew from the demo: the Director, a Programmer and a World Designer.</figcaption>
       </figure>
     </div>
     <div class="wrap"><div class="crew-metrics" aria-label="GameDNA library in numbers">
-      <div><strong>22</strong><span>Domain skills</span></div>
-      <div><strong>32</strong><span>Reusable modules</span></div>
+      <div><strong>22</strong><span>Skill guides</span></div>
+      <div><strong>32</strong><span>Tested modules</span></div>
       <div><strong>12</strong><span>Agent roles</span></div>
       <div><strong>6</strong><span>Engine profiles</span></div>
-      <div><strong>4</strong><span>Playable demos</span></div>
+      <div><strong>1</strong><span>Prompt to install</span></div>
     </div></div>
   </section>
 
-  <section class="section" id="what" aria-labelledby="what-title">
+  <section class="section" id="demo" aria-labelledby="demo-title">
     <div class="wrap">
       <div class="section-head center">
-        <p class="kicker">The idea</p>
-        <h2 id="what-title">What is GameDNA?</h2>
+        <p class="kicker">The demo · 2:57</p>
+        <h2 id="demo-title">Watch GameDNA work in three minutes</h2>
+        <p class="lede">Two very different games, a one-prompt install in Kiro IDE and real Kiro CLI sessions. All the footage is real.</p>
       </div>
-      <div class="trio">
-        <article class="paper tape tilt-l">
-          <div class="sheet">
-            <span class="big big--red" aria-hidden="true">22</span>
-            <h3>Know-how</h3>
-            <p>Game know-how that Kiro reads at the right moment, such as how a camera should follow a player or how a car should grip the road.</p>
-            <p class="tech">22 skill guides in <code>library/gamedna/skills/</code>, grouped in 12 categories. Each owns one topic and loads engine detail only when a task needs it.</p>
-          </div>
-        </article>
-        <article class="paper tape tilt-r">
-          <div class="sheet sheet--alt">
-            <span class="big" aria-hidden="true">32</span>
-            <h3>Tested parts</h3>
-            <p>Ready-made game parts that already have tests, so Kiro builds with them instead of writing them again from scratch.</p>
-            <p class="tech">The GameDNA Kit: 32 modules in <code>library/gamedna/modules</code>, from input and cameras to pathfinding and saves. Every module has a shared fixture file that the TypeScript runner reads, and the Python runner reads the ones it has ported.</p>
-          </div>
-        </article>
-        <article class="paper tape tilt-l">
-          <div class="sheet">
-            <span class="big big--red" aria-hidden="true">12</span>
-            <h3>A director and a team</h3>
-            <p>A Director and Producer coordinate the work when needed. Ten specialists cover gameplay, world, visuals, controls, performance and more.</p>
-            <p class="tech">Twelve role definitions in <code>library/gamedna/agents/</code>, generated for Kiro, Codex and Claude Code. A scope check reports files written outside a specialist's area.</p>
-          </div>
-        </article>
-      </div>
-      <p class="statement">Your host agent writes the code. GameDNA is <mark>not an engine</mark> and not a separate AI. It has no server and no model API.</p>
-    </div>
-  </section>
-
-  <section class="section" id="video" aria-labelledby="video-title">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="kicker">The demo</p>
-        <h2 id="video-title">The GameDNA 3.0 demo: coming soon</h2>
-        <p class="lede">The demo will show GameDNA 3.0 with Kiro: what it adds, how the games are built, and how it was tested. It will appear here once it is on YouTube.</p>
-      </div>
-      <div class="video-frame paper tape">
+      <div class="feature-video paper tape">
         <div class="sheet sheet--ink">
-          <div class="ratio" id="video-slot">
-            <div class="poster on-dark" id="video-poster" role="status">
-              <strong>The GameDNA 3.0 demo video is coming soon</strong>
-              <span class="kicker">It will play here once it is on YouTube</span>
-            </div>
+          <div class="ratio">
+            <iframe src="https://www.youtube-nocookie.com/embed/ir2jNC5PtHk?rel=0" title="GameDNA 3.0: A Game Studio&#39;s Instincts for AI Agents | Kiroween 2026" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
         </div>
       </div>
+      <p class="video-caption"><a href="demo.html">Chapters, and what each part shows</a> · <a href="https://youtu.be/ir2jNC5PtHk">Watch on YouTube</a></p>
     </div>
   </section>
 
-  <section class="section" id="test" aria-labelledby="test-title">
+  <section class="section" id="explore" aria-labelledby="explore-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">The real-world test</p>
-        <h2 id="test-title">Same request, two builds</h2>
-        <p class="lede">We wrote two game requests the way a person would ask for a game: a zombie survival game and a racer. Each request went unchanged to Kiro alone and to Kiro <mark>with GameDNA</mark>, one run each. The checks test problems players run into, and were written before any build existed. These runs used GameDNA 2.0. The 3.0 library has not been run through them.</p>
+        <p class="kicker">Explore</p>
+        <h2 id="explore-title">Pick a part of GameDNA</h2>
+        <p class="lede">Each part has its own page with the full detail. Start anywhere.</p>
       </div>
-      <div class="boards" id="boards" aria-live="polite">
-        <p class="muted" id="boards-loading">Loading the results…</p>
-      </div>
-      <p class="boards-note" id="boards-note" hidden></p>
-      <noscript><p class="board-foot">The scoreboard needs JavaScript. The checks are in <a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">evaluations/real-world/</a>.</p></noscript>
-      <div class="below-boards">
-        <p>Every result is published, including checks that both builds pass. Run the checks yourself in the browser.</p>
-        <a class="btn btn--yellow" href="lab.html">Test it yourself</a>
-        <a class="btn btn--ghost" href="https://github.com/bala2006/game-dna/blob/main/evaluations/real-world/TESTS.md">Read the checks</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="play" aria-labelledby="play-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Behind the scenes: GameDNA 2.0</p>
-        <h2 id="play-title">Four demo games built with GameDNA 2.0</h2>
-        <p class="lede">These games were made with GameDNA 2.0 during Kiroween 2026 and are shown behind the scenes. Two are Phaser games and two are three.js games. All four run on the current GameDNA Kit in your browser. These demonstrate the shared foundation, not a live 3.0 orchestration run.</p>
-      </div>
-      <aside class="shared-foundation"><span class="foundation-icon" aria-hidden="true">✳</span><div><strong>One foundation, four different games.</strong><p>Our Skeleton Crew entry demonstrates how the same reusable GameDNA knowledge and Kit can support distinct applications across genres and engines.</p></div></aside>
-      <div class="games">
-
-        <article class="game paper tape tilt-l">
+      <div class="doors">
+        <article class="door door--wide paper tape tilt-l">
           <div class="sheet">
-            <div class="shot">
-              <img src="img/gravity-shift.png" width="960" height="540" loading="lazy" decoding="async" alt="Gravity Shift, level one: a small orange character on a stone floor, a row of red spikes, floating platforms, a key and the exit door, with pale hills behind.">
-            </div>
-            <div class="game-body">
-              <ul class="game-meta" aria-label="Details">
-                <li class="pill pill--engine">Phaser</li>
-                <li class="pill">Keyboard</li>
-              </ul>
-              <h3><a href="./play/gravity-shift/">Gravity Shift</a></h3>
-              <p>A short puzzle platformer in three levels. Flip gravity to walk on the ceiling, collect the key, then reach the door.</p>
-              <dl class="controls">
-                <dt>Controls</dt>
-                <dd><kbd>Enter</kbd> begin · arrows or <kbd>A</kbd><kbd>D</kbd> move · <kbd>Space</kbd> jump · <kbd>Shift</kbd> or <kbd>G</kbd> reverse gravity · <kbd>R</kbd> restart · <kbd>P</kbd> pause · <kbd>V</kbd> reduced motion · <kbd>M</kbd> mute</dd>
-              </dl>
-              <a class="btn" href="./play/gravity-shift/">Play Gravity Shift</a>
+            <div class="door-art"><img src="media/demo-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""></div>
+            <div class="door-body">
+              <span class="door-num">01</span>
+              <h3><a href="demo.html">The demo, chapter by chapter</a></h3>
+              <p>Ten chapters, each linked to the page that shows its evidence.</p>
+              <span class="go" aria-hidden="true">Open the demo page →</span>
             </div>
           </div>
         </article>
-
-        <article class="game paper tape tilt-r">
-          <div class="sheet sheet--alt">
-            <div class="shot">
-              <img src="img/neon-survivor.png" width="960" height="540" loading="lazy" decoding="async" alt="Neon Survivor, wave one: a cyan arrow ship in the middle of eight red enemies on a purple neon grid.">
-            </div>
-            <div class="game-body">
-              <ul class="game-meta" aria-label="Details">
-                <li class="pill pill--engine">Phaser</li>
-                <li class="pill">Keyboard</li>
-              </ul>
-              <h3><a href="./play/neon-survivor/">Neon Survivor</a></h3>
-              <p>Top-down survival in neon. Clear five waves of three enemy types with a pulse attack.</p>
-              <dl class="controls">
-                <dt>Controls</dt>
-                <dd><kbd>Enter</kbd> begin · arrows or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> or <kbd>J</kbd> pulse attack · <kbd>R</kbd> restart · <kbd>P</kbd> pause · <kbd>V</kbd> reduced motion · <kbd>M</kbd> mute</dd>
-              </dl>
-              <a class="btn" href="./play/neon-survivor/">Play Neon Survivor</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="game paper tape tilt-r">
+        <article class="door door--tall paper tape tilt-r">
           <div class="sheet">
-            <div class="shot">
-              <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
-                <rect width="320" height="180" fill="#D9D2C7"/>
-                <circle cx="252" cy="44" r="17" fill="#F1D01A"/>
-                <path d="M0 104 40 78l38 18 42-34 48 32 42-26 42 22 38-20 30 14v96H0z" fill="#BDB5AA"/>
-                <path d="M0 128l50-18 50 12 50-20 55 18 55-14 60 10v64H0z" fill="#9E968C"/>
-                <path d="M-10 186c80-34 130-34 170-48s100-22 170-14" fill="none" stroke="#171310" stroke-width="18"/>
-                <path d="M-10 186c80-34 130-34 170-48s100-22 170-14" fill="none" stroke="#F7F3EB" stroke-width="1.6" stroke-dasharray="9 9"/>
-                <g transform="rotate(-9 166 132)"><rect x="150" y="124" width="32" height="12" rx="3" fill="#D2251D"/><rect x="158" y="119" width="15" height="7" rx="2" fill="#D2251D"/><circle cx="157" cy="137" r="3" fill="#171310"/><circle cx="176" cy="137" r="3" fill="#171310"/></g>
-                <text x="16" y="30" font-family="Anton, Impact, sans-serif" font-size="22" fill="#171310" letter-spacing="1">3D</text>
-              </svg>
-            </div>
-            <div class="game-body">
-              <ul class="game-meta" aria-label="Details">
-                <li class="pill pill--engine">three.js</li>
-                <li class="pill">Keyboard, mouse, gamepad, touch</li>
-              </ul>
-              <h3><a href="./play/ridgeline-racer/">Ridgeline Racer</a></h3>
-              <p>A 3D circuit racer. Drive three laps against the clock and switch between four camera views.</p>
-              <dl class="controls">
-                <dt>Controls</dt>
-                <dd><kbd>W</kbd>/<kbd>S</kbd> throttle and brake · <kbd>A</kbd>/<kbd>D</kbd> steer · <kbd>Space</kbd> drift · <kbd>C</kbd> camera · click to look with the mouse · <kbd>P</kbd> pause · <kbd>R</kbd> race again · <kbd>N</kbd> new track. Gamepad and on-screen touch controls work too.</dd>
-              </dl>
-              <a class="btn" href="./play/ridgeline-racer/">Play Ridgeline Racer</a>
+            <div class="door-art door-art--art"><img src="art/dna.webp" width="158" height="420" loading="lazy" decoding="async" alt=""></div>
+            <div class="door-body">
+              <span class="door-num">02</span>
+              <h3><a href="inside.html">What is inside</a></h3>
+              <p>22 skill guides, 32 tested modules, 12 roles and 6 engine profiles, listed in full.</p>
+              <span class="go" aria-hidden="true">See what is inside →</span>
             </div>
           </div>
         </article>
-
-        <article class="game paper tape tilt-l">
-          <div class="sheet sheet--alt">
-            <div class="shot">
-              <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
-                <rect width="320" height="180" fill="#DCD6CB"/>
-                <circle cx="70" cy="40" r="15" fill="#F7F3EB"/>
-                <path d="M0 96l46-26 44 20 52-36 50 30 48-22 40 18 40-16v116H0z" fill="#BDB5AA"/>
-                <path d="M0 122l60-16 46 10 56-22 52 16 50-12 56 10v72H0z" fill="#A39B90"/>
-                <path d="M30 186c40-26 120-14 140-34s-30-24 10-34 70-8 110-10" fill="none" stroke="#756F6A" stroke-width="10" stroke-linecap="round"/>
-                <path d="M30 186c40-26 120-14 140-34s-30-24 10-34 70-8 110-10" fill="none" stroke="#EBE5DC" stroke-width="1.6" stroke-dasharray="5 7"/>
-                <g fill="#F1D01A" stroke="#171310" stroke-width="1.5"><path d="M98 156l6-9 6 9-6 9z"/><path d="M196 114l5-8 5 8-5 8z"/><path d="M268 104l4-7 4 7-4 7z"/></g>
-                <g fill="#D2251D"><circle cx="150" cy="140" r="3.2"/><rect x="147.4" y="143" width="5.2" height="10" rx="2"/><rect x="147.6" y="152" width="1.8" height="7"/><rect x="150.6" y="152" width="1.8" height="7"/></g>
-                <text x="16" y="30" font-family="Anton, Impact, sans-serif" font-size="22" fill="#171310" letter-spacing="1">3D</text>
-              </svg>
-            </div>
-            <div class="game-body">
-              <ul class="game-meta" aria-label="Details">
-                <li class="pill pill--engine">three.js</li>
-                <li class="pill">Keyboard, mouse, gamepad, touch</li>
-              </ul>
-              <h3><a href="./play/trail-walk/">Trail Walk</a></h3>
-              <p>A 3D walk in third or first person. Find all eight markers along the way.</p>
-              <dl class="controls">
-                <dt>Controls</dt>
-                <dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · click to look with the mouse · <kbd>Space</kbd> jump · <kbd>Shift</kbd> run · <kbd>E</kbd> collect · <kbd>V</kbd> view · <kbd>P</kbd> pause · <kbd>R</kbd> walk again. Gamepad and on-screen touch controls work too.</dd>
-              </dl>
-              <a class="btn" href="./play/trail-walk/">Play Trail Walk</a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="kiro" aria-labelledby="kiro-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Built with Kiro</p>
-        <h2 id="kiro-title">How we built GameDNA with Kiro</h2>
-        <p class="lede">The project lives in Kiro's own folders. Specs set the plan, steering sets the rules, hooks re-run the checks, and custom agents carry GameDNA into your project.</p>
-      </div>
-      <div class="kiro-grid">
-        <article class="paper tilt-l">
+        <article class="door door--half paper tape tilt-r">
           <div class="sheet">
-            <span class="tag">Specs</span>
-            <h3>A spec for each phase</h3>
-            <ul>
-              <li><code>gamedna-3-release</code>: the current verification plan, with live checks explicitly pending.</li>
-              <li><code>gamedna-2</code>: requirements in EARS phrasing, a design and 16 tasks. A task is checked only after the command named next to it passes.</li>
-              <li><code>gamedna-mvp</code>: the 1.x plan, kept as history.</li>
-              <li>Each demo game has its own spec in <code>examples/&lt;game&gt;/.kiro/specs/</code>.</li>
-            </ul>
-            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/.kiro/specs">.kiro/specs/</a>
+            <div class="door-art"><img src="media/kiro-skill-md.webp" width="940" height="628" loading="lazy" decoding="async" alt=""></div>
+            <div class="door-body">
+              <span class="door-num">03</span>
+              <h3><a href="how-it-works.html">How it works in Kiro</a></h3>
+              <p>A real session: GameDNA shows up as one skill, then Kiro opens only the guides a question needs.</p>
+              <span class="go" aria-hidden="true">Follow the session →</span>
+            </div>
           </div>
         </article>
-        <article class="paper tilt-r">
-          <div class="sheet sheet--alt">
-            <span class="tag">Steering</span>
-            <h3>Rules Kiro always reads</h3>
-            <ul>
-              <li><code>product.md</code>: scope, supported engines and the competition.</li>
-              <li><code>tech.md</code> and <code>structure.md</code>: stack, pinned versions, commands and where code lives.</li>
-              <li><code>clean-slate.md</code>: write everything fresh, copy nothing.</li>
-              <li><code>docs-style.md</code>: loads only for files in <code>docs/</code>.</li>
-            </ul>
-            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/.kiro/steering">.kiro/steering/</a>
-          </div>
-        </article>
-        <article class="paper tilt-l">
+        <article class="door door--half paper tape tilt-l">
           <div class="sheet">
-            <span class="tag">Hooks</span>
-            <h3>Checks that run themselves</h3>
-            <ul>
-              <li>After each spec task, a hook runs a bounded regression with <code>scripts/regression-hook.mjs</code>.</li>
-              <li>When the agent stops, the same regression runs again.</li>
-              <li>Saving a file in <code>docs/</code> asks Kiro to check it against the docs rules.</li>
-            </ul>
-            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/.kiro/hooks">.kiro/hooks/</a>
+            <div class="door-art"><img src="media/apex-chase.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""></div>
+            <div class="door-body">
+              <span class="door-num">04</span>
+              <h3><a href="games.html">The games</a></h3>
+              <p>Apex GP and Gravity Flip from the demo, and four more games you can play in your browser.</p>
+              <span class="go" aria-hidden="true">See the games →</span>
+            </div>
           </div>
         </article>
-        <article class="paper tilt-r">
-          <div class="sheet sheet--alt">
-            <span class="tag">Custom agents</span>
-            <h3>Twelve roles, one crew</h3>
-            <ul>
-              <li>The Director plans the work, writes the shared Game Contracts and delegates.</li>
-              <li>Ten specialists: gameplay, simulation, world, graphics, animation, interaction, experience, audio, performance and quality, plus a Producer.</li>
-              <li>Each specialist's file names only the skills for its area.</li>
-            </ul>
-            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/library/gamedna/agents">library/gamedna/agents/</a>
+        <article class="door  paper tape tilt-l">
+          <div class="sheet">
+            <div class="door-art door-art--art"><img src="art/gamepad.webp" width="320" height="189" loading="lazy" decoding="async" alt=""></div>
+            <div class="door-body">
+              <span class="door-num">05</span>
+              <h3><a href="results.html">Results</a></h3>
+              <p>Same request, two builds: Kiro alone against Kiro with GameDNA. Every check is published.</p>
+              <span class="go" aria-hidden="true">Read the results →</span>
+            </div>
+          </div>
+        </article>
+        <article class="door  paper tape tilt-r">
+          <div class="sheet">
+            <div class="door-art door-art--art"><img src="art/director.webp" width="332" height="520" loading="lazy" decoding="async" alt=""></div>
+            <div class="door-body">
+              <span class="door-num">06</span>
+              <h3><a href="built-with-kiro.html">Built with Kiro</a></h3>
+              <p>The specs, steering rules and hooks this repository was built with.</p>
+              <span class="go" aria-hidden="true">See the Kiro setup →</span>
+            </div>
+          </div>
+        </article>
+        <article class="door  paper tape tilt-l">
+          <div class="sheet">
+            <div class="door-art door-art--art"><img src="art/programmer.webp" width="414" height="520" loading="lazy" decoding="async" alt=""></div>
+            <div class="door-body">
+              <span class="door-num">07</span>
+              <h3><a href="install.html">Install with one prompt</a></h3>
+              <p>Paste one prompt into your agent. It installs GameDNA, checks the install and tells you when it is ready.</p>
+              <span class="go" aria-hidden="true">Get the prompt →</span>
+            </div>
           </div>
         </article>
       </div>
     </div>
   </section>
-
-  <section class="section" id="install" aria-labelledby="install-title">
-    <div class="wrap install">
-      <div class="section-head">
-        <p class="kicker">Install</p>
-        <h2 id="install-title">Install GameDNA with one prompt</h2>
-        <p class="lede">Copy the prompt below into Kiro, Codex, Claude Code or another coding agent. It handles the setup using its existing tools and permissions. No API key or manual terminal commands are needed when the host supports installation.</p>
-      </div>
-      <div class="code-card paper tape">
-        <div class="sheet sheet--ink on-dark">
-          <div class="code-bar">
-            <p class="kicker">Paste into your coding agent</p>
-            <button class="btn btn--small btn-copy" type="button" id="copy-agent-install" data-copy-target="agent-install-prompt" data-copy-label="Copy prompt">Copy prompt</button>
-          </div>
-          <pre id="agent-install-prompt" class="agent-install-prompt"><code>Install GameDNA from https://github.com/bala2006/game-dna for the coding agent I am using. Read INSTALL_FOR_AGENTS.md in the repository and carry out the setup automatically. Prefer a global installation for this host, including its supported specialist agents. If global installation is unavailable, use the supported project scope. Preserve my existing settings, verify the installation, and tell me when it is ready. Do not just give me terminal commands or create a game yet.</code></pre>
-        </div>
-      </div>
-      <p class="install-agent-help">The agent chooses global installation when supported, or the current project otherwise. It checks for conflicts and verifies its work. Some hosts need a refresh or permission approval. <a href="https://github.com/bala2006/game-dna/blob/main/INSTALL_FOR_AGENTS.md">Agent setup instructions</a>.</p>
-      <details class="manual-install">
-        <summary>Manual terminal installation (alternative)</summary>
-      <div class="code-card paper tape">
-        <div class="sheet sheet--ink on-dark">
-          <div class="code-bar">
-            <p class="kicker">Terminal</p>
-            <button class="btn btn--small btn-copy" type="button" id="copy-install" data-copy-target="install-code">Copy</button>
-          </div>
-<pre id="install-code"><code><span class="c"># get GameDNA</span>
-git clone https://github.com/bala2006/game-dna.git
-cd game-dna
-<span class="c"># preview the changes, then install for Kiro (use codex, claude-code or generic for other hosts)</span>
-node scripts/install.mjs --host kiro --project ../my-game --dry-run
-node scripts/install.mjs --host kiro --project ../my-game</code></pre>
-        </div>
-      </div>
-      </details>
-      <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
-      <div class="install-notes">
-        <p><strong>What it adds.</strong> The 22 skills, the Director, Producer and ten specialists, written in the format each host reads. For Kiro IDE and CLI that is custom agents in <code>.kiro/agents/</code> (project) or <code>~/.kiro/agents/</code> (global). Add <code>--kit</code> to copy the Kit source into <code>src/kit/</code>.</p>
-        <p><strong>Safe to try.</strong> <code>--dry-run</code> writes nothing. The installer never overwrites a file it did not install, and <code>--uninstall</code> removes only the files you did not edit.</p>
-        <p><strong>Checked for 3.0.</strong> In successful CI: Linux Node 22/24, Windows and macOS installer smoke tests, the recorded TypeScript test suite, the shared fixtures for all 32 modules, the Python port's checks for 28 of 32 modules, the C# port's checks for five, and the installer tests. <strong>Not checked yet:</strong> live Kiro, Codex and Claude Code sessions, Unity, Godot and Unreal builds, and live host evaluation runs.</p>
-        <p><strong>More.</strong> Every flag and the Kiro setup are in the <a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">install guide</a>.</p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="footer on-dark">
@@ -382,6 +191,8 @@ node scripts/install.mjs --host kiro --project ../my-game</code></pre>
       <p>Kiro writes the code. GameDNA gives it the <span class="hl">instincts</span> of a game studio.</p>
     </div>
     <ul class="footer-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="https://youtu.be/ir2jNC5PtHk">Demo on YouTube</a></li>
       <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
       <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">Install guide</a></li>
       <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>

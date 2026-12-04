@@ -35,7 +35,7 @@ Reading key:
 | Website | <https://bala2006.github.io/game-dna/> |
 | Test lab | <https://bala2006.github.io/game-dna/lab.html> |
 | Applications | <https://bala2006.github.io/game-dna/play/gravity-shift/>, <https://bala2006.github.io/game-dna/play/neon-survivor/>, <https://bala2006.github.io/game-dna/play/ridgeline-racer/>, <https://bala2006.github.io/game-dna/play/trail-walk/> |
-| Demo video | Pending: public current-version YouTube URL, under three minutes |
+| Demo video | <https://youtu.be/ir2jNC5PtHk> (2 minutes 57 seconds), also embedded on the website's home and demo pages |
 | Built with | Kiro (documented historical development), TypeScript, Phaser, three.js, Vitest, Playwright, Vite, GitHub Actions and Pages |
 | Project description | Section 1 |
 | Kiro usage | Section 4; entrant must add the actual 3.0 Kiro usage record |
@@ -71,7 +71,7 @@ The current Kiro documentation was rechecked on 4 December 2026: global and proj
 | Current description and install instructions | Drafted for 3.0 |
 | Public deployment | Verify current deployed URLs in a clean browser |
 | Live Kiro activation and delegation | Pending; follow the verification plan in the root Kiro specs |
-| Public video URL and length | Pending entrant recording and upload |
+| Public video URL and length | On YouTube: <https://youtu.be/ir2jNC5PtHk>, 2 minutes 57 seconds |
 | Development credits | Entrant confirmed Kiroween credits only; Kiro Startup Grant not used |
 | Other originality, third-party and personal eligibility requirements | Pending final entrant review; see originality record and official rules |
 | Accurate 3.0 Kiro usage write-up | Pending actual entrant evidence |
