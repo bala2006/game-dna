@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is inside GameDNA 3.0</title>
+<meta name="description" content="The full GameDNA 3.0 library: 22 skill guides in 12 categories, 32 tested reference modules, 12 specialist roles and 6 engine profiles, and how an agent loads them.">
+<link rel="canonical" href="https://bala2006.github.io/game-dna/inside.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GameDNA">
+<meta property="og:title" content="What is inside GameDNA 3.0">
+<meta property="og:description" content="The full GameDNA 3.0 library: 22 skill guides in 12 categories, 32 tested reference modules, 12 specialist roles and 6 engine profiles, and how an agent loads them.">
+<meta property="og:url" content="https://bala2006.github.io/game-dna/inside.html">
+<meta property="og:image" content="https://bala2006.github.io/game-dna/media/og-card.jpg">
+<meta property="og:image:alt" content="The GameDNA 3.0 title above the skeleton crew: the Director, a Programmer and a World Designer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2E5D2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body class="kiroween-theme">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="GameDNA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#51364c"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#e5a15d" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#efc677" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#fff8e9" stroke-width="1.8" stroke-linecap="round"/></svg>
+      GameDNA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="inside.html" aria-current="page">Inside</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="built-with-kiro.html">Built with Kiro</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="lab.html">Lab</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="./">Home</a></li><li aria-current="page">What is inside</li></ol>
+      <p class="kicker kicker--red">02 · Inside</p>
+      <h1 id="page-title">What is inside GameDNA</h1>
+      <p class="lede">A library your existing agent loads only when the work needs it: game know-how, tested code and specialist roles. Your agent still does the reasoning and writes the code.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#engines">Engines</a></li>
+        <li><a href="#loading">How it loads</a></li>
+      </ul>
+    </div>
+    <img class="hero-art" src="art/dna.webp" width="158" height="420" alt="">
+    </div>
+  </section>
+
+  <section class="block" aria-label="What GameDNA is not">
+    <div class="wrap">
+      <ul class="not-list" aria-label="GameDNA is not">
+        <li>A game engine</li>
+        <li>A template</li>
+        <li>Another model</li>
+      </ul>
+      <p class="statement">No server, no API key and no extra subscription. Finished games run <mark>without an agent</mark> or GameDNA.</p>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">22 skill guides in 12 categories</h2>
+      <p class="lede">Each guide owns one topic and loads engine detail only when a task needs it. They are in <code>library/gamedna/skills/</code>.</p>
+      <div class="grid-4">
+        <article class="cat paper tilt-l">
+          <div class="sheet">
+            <h3>Animation<span class="count">2</span></h3>
+            <ul>
+              <li><code>character-animation</code><span>Builds and animates bodies.</span></li>
+              <li><code>vehicle-design</code><span>Builds what the player sees of a vehicle.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Architecture<span class="count">1</span></h3>
+            <ul>
+              <li><code>game-architecture</code><span>How game code is organized.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-l">
+          <div class="sheet">
+            <h3>Audio<span class="count">1</span></h3>
+            <ul>
+              <li><code>audio-design</code><span>Sound effects, generated sound, adaptive music, mixing buses, ducking, spatial audio and the browser audio unlock.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Game design<span class="count">1</span></h3>
+            <ul>
+              <li><code>pacing-and-onboarding</code><span>Session rhythm, the first minutes, contextual tutorials, guidance, wayfinding and environmental storytelling, with timings and checks.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-l">
+          <div class="sheet">
+            <h3>Gameplay<span class="count">2</span></h3>
+            <ul>
+              <li><code>enemy-ai</code><span>How enemies sense, decide and move.</span></li>
+              <li><code>game-mechanics</code><span>Rules players act through.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Graphics<span class="count">3</span></h3>
+            <ul>
+              <li><code>art-direction</code><span>Sets a game's look before assets exist.</span></li>
+              <li><code>procedural-assets</code><span>Generates and records art from code and seeds.</span></li>
+              <li><code>rendering-and-lighting</code><span>Renderer and color pipeline, PBR materials, light rigs, shadows, shaders, post-processing, fog, reflections and particles.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-l">
+          <div class="sheet">
+            <h3>Interaction<span class="count">2</span></h3>
+            <ul>
+              <li><code>camera-systems</code><span>Chase, cockpit, first-person, third-person, top-down and side cameras with framing, smoothing, FOV and near plane per view, wall collision and view switching.</span></li>
+              <li><code>input-and-controls</code><span>Maps keyboard, mouse, gamepad and touch onto semantic actions sampled per tick, with latched taps, dead zones, touch overlays, remapping and device prompts.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Optimization<span class="count">1</span></h3>
+            <ul>
+              <li><code>performance-budgets</code><span>Frame, draw-call, memory and simulation budgets for web games, and the profiling, pooling, instancing, culling, disposal and adaptive quality that meet them.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-l">
+          <div class="sheet">
+            <h3>Simulation<span class="count">4</span></h3>
+            <ul>
+              <li><code>character-movement</code><span>Platformer and on-foot 3D controllers.</span></li>
+              <li><code>collision-and-response</code><span>Collision shapes, contact detection and resolution, and broad phase.</span></li>
+              <li><code>fixed-step-simulation</code><span>Tick rate, accumulator, integration order, render interpolation, determinism and seeded randomness.</span></li>
+              <li><code>vehicle-dynamics</code><span>Car handling with throttle, braking, speed-dependent steering, tire grip, drift, surface limits, wall hits and suspension.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>User experience<span class="count">2</span></h3>
+            <ul>
+              <li><code>game-feel</code><span>Impact feedback with numbers.</span></li>
+              <li><code>hud-and-menus</code><span>HUD readouts, prompts, notifications, pause and settings menus that stay readable on phones and desktops, with safe areas, text sizes and accessibility settings.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-l">
+          <div class="sheet">
+            <h3>Verification<span class="count">1</span></h3>
+            <ul>
+              <li><code>game-verification</code><span>Proof that a game works.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cat paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>World design<span class="count">2</span></h3>
+            <ul>
+              <li><code>level-design</code><span>Level layout, critical path, connectivity, reachability under the real movement rules, landmarks and sightlines, optional paths and secrets.</span></li>
+              <li><code>world-generation</code><span>Seeded terrain, noise, roads and paths, vegetation scatter, dungeons, navigation grids, spatial indexes, streaming and terrain level of detail.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="modules" aria-labelledby="modules-title">
+    <div class="wrap">
+      <h2 id="modules-title">32 tested reference modules</h2>
+      <p class="lede">The GameDNA Kit in <code>library/gamedna/modules/</code>. Every module has a shared fixture file that the TypeScript runner reads. The Python port passes the fixtures of 28 modules and the C# port those of five.</p>
+      <div class="grid-4">
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>Ai<span class="count">3</span></h3>
+            <ul>
+              <li><code>behavior</code><span>Behavior trees and utility scoring for agents, with per-agent run state.</span></li>
+              <li><code>fsm</code><span>Finite state machine with a fixed transition table.</span></li>
+              <li><code>steering</code><span>2D steering behaviors (seek, flee, arrive, pursue, evade, wander, separation, obstacle avoidance) and integration.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Animation<span class="count">1</span></h3>
+            <ul>
+              <li><code>character</code><span>Humanoid proportions, gait phase and pose math in implementation.ts (portable).</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>Audio<span class="count">1</span></h3>
+            <ul>
+              <li><code>voices</code><span>Voice limiter for sound playback: a fixed voice count, priorities, stealing of the lowest priority and a per-sound cap.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Camera<span class="count">7</span></h3>
+            <ul>
+              <li><code>camera</code><span>Camera rigs with follow, orbit, fixed and mount views, field-of-view and pitch limits.</span></li>
+              <li><code>chase</code><span>Chase camera pose: the camera sits behind the target on a circle of the chosen distance, following the heading.</span></li>
+              <li><code>first-person</code><span>First-person camera pose: the eye at a height above the target, looking along the heading and the look pitch.</span></li>
+              <li><code>orbit</code><span>Orbit camera pose: the camera circles the target at a set distance, placed by its own yaw and pitch.</span></li>
+              <li><code>shake</code><span>Trauma screen shake: one value that decays over time, with an offset and roll along seeded noise.</span></li>
+              <li><code>shots</code><span>Camera pose math for first-person, third-person, chase, orbit and top-down shots, with frame-rate independent smoothing and occlusion pull-in.</span></li>
+              <li><code>top-down</code><span>Top-down camera pose: the camera sits straight above the target, looking down at it.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>Character<span class="count">1</span></h3>
+            <ul>
+              <li><code>controller</code><span>Platformer and on-foot character step functions over plain state, with no rendering or clocks.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Combat<span class="count">1</span></h3>
+            <ul>
+              <li><code>health</code><span>Hit points with invulnerability frames, healing and death, and the armor and resistance formula that sets the damage a hit deals.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>Core<span class="count">6</span></h3>
+            <ul>
+              <li><code>budget</code><span>Frame budgets: rolling frame statistics and a quality governor that steps quality down and back up.</span></li>
+              <li><code>contracts</code><span>Game Contracts: typed, frozen shared facts (units, timestep, update order, events, budgets) validated at startup.</span></li>
+              <li><code>dispose</code><span>Frees three.js geometries, materials and textures exactly once each, through a resource tracker.</span></li>
+              <li><code>events</code><span>Typed event queue.</span></li>
+              <li><code>loop</code><span>Fixed-step clock and loop that turn elapsed time into a bounded number of simulation ticks.</span></li>
+              <li><code>pool</code><span>Capped object pool and fixed ring buffer for hot paths, so a busy frame allocates nothing.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Feedback<span class="count">1</span></h3>
+            <ul>
+              <li><code>feedback</code><span>Trauma screen shake, hit stop, hit flashes, easing curves and number tweens, with seeded shake noise.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>Input<span class="count">1</span></h3>
+            <ul>
+              <li><code>input</code><span>Maps keyboard, mouse, gamepad and touch to semantic actions, with bindings, dead zones and touch layouts.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Inventory<span class="count">1</span></h3>
+            <ul>
+              <li><code>inventory</code><span>Slot inventory with per-item stack limits, optional weight limits and a deterministic fill order.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>Math<span class="count">1</span></h3>
+            <ul>
+              <li><code>random</code><span>Seeded PRNG, value noise and shaping helpers (clamp, lerp, smoothstep, wrapAngle, easing).</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Navigation<span class="count">1</span></h3>
+            <ul>
+              <li><code>nav</code><span>Grid A* paths, line of sight, path smoothing and flow fields for many agents.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>Persistence<span class="count">1</span></h3>
+            <ul>
+              <li><code>save</code><span>Versioned saves: one checksummed string, migrations, refusal of newer saves and injected storage.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Physics<span class="count">1</span></h3>
+            <ul>
+              <li><code>collision</code><span>Collision tests, push-outs, casts, a tile-grid mover and a spatial hash.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>Rendering<span class="count">1</span></h3>
+            <ul>
+              <li><code>stage</code><span>three.js stage: scene setup, shadow framing, procedural surfaces and post-processing.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Vehicle<span class="count">2</span></h3>
+            <ul>
+              <li><code>handling</code><span>Arcade vehicle handling on the ground plane: forward speed, lateral slide, grip and drift.</span></li>
+              <li><code>vehicle</code><span>three.js car model and view: real dimensions, wheels, cockpit view and motion animation.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="mod paper tilt-l">
+          <div class="sheet">
+            <h3>World<span class="count">2</span></h3>
+            <ul>
+              <li><code>rooms</code><span>Seeded dungeon generator: rooms joined by corridors, with reachability checked before return.</span></li>
+              <li><code>world</code><span>Height fields, path indexes, ribbon and scatter helpers for terrain geometry.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="roles" aria-labelledby="roles-title">
+    <div class="wrap">
+      <h2 id="roles-title">12 roles: a Director, a Producer and ten specialists</h2>
+      <p class="lede">Generated as custom agents for Kiro and as agent files for Codex and Claude Code. Each specialist&#8217;s file names only the skills for its area, and a scope check reports files written outside it.</p>
+      <div class="grid-3">
+        <article class="role paper role--lead tilt-l">
+          <div class="sheet">
+            <h3>Director</h3>
+            <p><code>director</code> · Plans a complete game or a multi-system feature, sets the player experience, writes the shared Game Contracts, orders the systems by dependency and integrates the specialists' results.</p>
+          </div>
+        </article>
+        <article class="role paper role--lead tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Producer</h3>
+            <p><code>producer</code> · Plans scope, milestones, dependencies, schedule and progress for a large game project with several independent work streams or several sessions.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-l">
+          <div class="sheet">
+            <h3>Animation Engineer</h3>
+            <p><code>animation-engineer</code> · Builds and animates characters, creatures and vehicles: proportions, rigs, procedural animation, locomotion, blending, inverse kinematics, poses, wheels and body motion.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Audio Engineer</h3>
+            <p><code>audio-engineer</code> · Implements game audio: sound effects, music layers, audio feedback timing, mixing and audio unlock on the first user gesture.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-l">
+          <div class="sheet">
+            <h3>Experience Designer</h3>
+            <p><code>experience-designer</code> · Shapes how the game feels and communicates: game feel, hit-stop, screen shake, HUDs, menus, settings, accessibility, pacing, onboarding and player guidance.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Gameplay Engineer</h3>
+            <p><code>gameplay-engineer</code> · Implements game rules: core mechanics, combat, player abilities, enemy behavior, inventory, economy, progression, objectives, game-state transitions, difficulty and saves.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-l">
+          <div class="sheet">
+            <h3>Graphics Engineer</h3>
+            <p><code>graphics-engineer</code> · Owns the look and the renderer: art direction, materials, lighting, shadows, shaders, particles, post-processing and generated textures, sprites and geometry.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Interaction Engineer</h3>
+            <p><code>interaction-engineer</code> · Implements input and cameras: semantic actions, keyboard, mouse, gamepads, touch, remapping, follow, first-person, third-person, vehicle and top-down cameras with collision.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-l">
+          <div class="sheet">
+            <h3>Performance Engineer</h3>
+            <p><code>performance-engineer</code> · Measures and fixes cost: CPU and GPU profiling, frame budgets, memory, draw calls, instancing, batching, culling, pooling, resource disposal, streaming and adaptive quality.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>Quality Engineer</h3>
+            <p><code>quality-engineer</code> · Independently reviews and verifies game work: game-system correctness, cross-system integration, gameplay defects, determinism, browser checks and regressions.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-l">
+          <div class="sheet">
+            <h3>Simulation Engineer</h3>
+            <p><code>simulation-engineer</code> · Implements the fixed-step simulation: timestep, physics, collision, character controllers, vehicle dynamics, movement, constraints, numerical stability and determinism.</p>
+          </div>
+        </article>
+        <article class="role paper tilt-r">
+          <div class="sheet sheet--alt">
+            <h3>World Designer</h3>
+            <p><code>world-designer</code> · Builds the world: terrain, procedural environments, roads, level layouts, navigation data, vegetation, spatial organization, streaming and terrain detail.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="engines" aria-labelledby="engines-title">
+    <div class="wrap">
+      <h2 id="engines-title">6 engine profiles</h2>
+      <p class="lede">Two engines are reference-tested with real games and tests. The others get guidance only, and GameDNA reports any claim about them as unverified.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Engine</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Phaser</th><td class="num">3.90.0</td><td><span class="status status--tested">Reference-tested</span></td><td>Real games and tests use it in this repository.</td></tr>
+          <tr><th scope="row">three.js</th><td class="num">0.170.0</td><td><span class="status status--tested">Reference-tested</span></td><td>Real games and tests use it in this repository.</td></tr>
+          <tr><th scope="row">Custom engine or no engine</th><td class="num">—</td><td><span class="status status--portable">Portable reference</span></td><td>Engine-free guidance and the portable Kit modules.</td></tr>
+          <tr><th scope="row">Unity</th><td class="num">—</td><td><span class="status status--unknown">Guidance only</span></td><td>Not verified with a real project. Claims are reported as unverified.</td></tr>
+          <tr><th scope="row">Godot</th><td class="num">—</td><td><span class="status status--unknown">Guidance only</span></td><td>Not verified with a real project. Claims are reported as unverified.</td></tr>
+          <tr><th scope="row">Unreal Engine</th><td class="num">—</td><td><span class="status status--unknown">Guidance only</span></td><td>Not verified with a real project. Claims are reported as unverified.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="loading" aria-labelledby="loading-title">
+    <div class="wrap">
+      <h2 id="loading-title">How your agent loads it</h2>
+      <p class="lede">Your agent reads a little first and opens more only when the task calls for it.</p>
+      <ol class="flow">
+        <li><strong>The root skill</strong><span>One short <code>SKILL.md</code> says when GameDNA applies and where to look.</span></li>
+        <li><strong>The registry</strong><span>Index files list every guide, module, role and engine profile, so the agent can search instead of reading everything.</span></li>
+        <li><strong>Only what the task needs</strong><span>The agent opens the matching guide and engine profile. The other guides stay closed.</span></li>
+      </ol>
+      <p class="note"><a href="how-it-works.html#question">See this in a real Kiro session →</a></p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="More sections">
+      <a class="prev" href="demo.html"><span class="dir">← Previous</span><strong>The demo</strong></a>
+      <a class="next" href="how-it-works.html"><span class="dir">Next →</span><strong>How it works in Kiro</strong></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="closing">
+      <p class="footer-edition">✦ &nbsp; Kiroween 2026 · Skeleton Crew &nbsp; ✦</p>
+      <p>Kiro writes the code. GameDNA gives it the <span class="hl">instincts</span> of a game studio.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="https://youtu.be/ir2jNC5PtHk">Demo on YouTube</a></li>
+      <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">Install guide</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">Real-world test</a></li>
+      <li><a href="lab.html">Lab</a></li>
+    </ul>
+    <p class="legal">GameDNA is open source under the <a href="https://github.com/bala2006/game-dna/blob/main/LICENSE">MIT license</a>. By Moole Bala Chandra Sekhar Reddy, for Kiroween 2026, Skeleton Crew category.</p>
+  </div>
+</footer>
+</body>
+</html>

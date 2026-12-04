@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How GameDNA was built with Kiro</title>
+<meta name="description" content="GameDNA lives in Kiro&#8217;s own folders: specs set the plan, steering sets the rules, hooks rerun the checks and custom agents carry GameDNA into your project.">
+<link rel="canonical" href="https://bala2006.github.io/game-dna/built-with-kiro.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GameDNA">
+<meta property="og:title" content="How GameDNA was built with Kiro">
+<meta property="og:description" content="GameDNA lives in Kiro&#8217;s own folders: specs set the plan, steering sets the rules, hooks rerun the checks and custom agents carry GameDNA into your project.">
+<meta property="og:url" content="https://bala2006.github.io/game-dna/built-with-kiro.html">
+<meta property="og:image" content="https://bala2006.github.io/game-dna/media/og-card.jpg">
+<meta property="og:image:alt" content="The GameDNA 3.0 title above the skeleton crew: the Director, a Programmer and a World Designer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2E5D2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body class="kiroween-theme">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="GameDNA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#51364c"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#e5a15d" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#efc677" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#fff8e9" stroke-width="1.8" stroke-linecap="round"/></svg>
+      GameDNA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="inside.html">Inside</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="built-with-kiro.html" aria-current="page">Built with Kiro</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="lab.html">Lab</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="./">Home</a></li><li aria-current="page">Built with Kiro</li></ol>
+      <p class="kicker kicker--red">06 · Built with Kiro</p>
+      <h1 id="page-title">How we built GameDNA with Kiro</h1>
+      <p class="lede">The project lives in Kiro&#8217;s own folders. Specs set the plan, steering sets the rules, hooks rerun the checks, and custom agents carry GameDNA into your project.</p>
+    </div>
+    <img class="hero-art" src="art/director.webp" width="332" height="520" alt="">
+    </div>
+  </section>
+
+  <section class="block" id="kiro" aria-label="The .kiro folder">
+    <div class="wrap"><div class="crew-metrics" aria-label="The Kiro setup in numbers">
+      <div><strong>3</strong><span>Specs</span></div>
+      <div><strong>5</strong><span>Steering rules</span></div>
+      <div><strong>3</strong><span>Hooks</span></div>
+      <div><strong>12</strong><span>Custom agents</span></div>
+      <div><strong>4</strong><span>Game specs</span></div>
+    </div></div>
+    <div class="wrap spaced">
+      <div class="kiro-grid">
+        <article class="paper tilt-l">
+          <div class="sheet">
+            <span class="tag">Specs</span>
+            <h3>A spec for each phase</h3>
+            <ul>
+              <li><code>gamedna-3-release</code>: the current verification plan, with live checks explicitly pending.</li>
+              <li><code>gamedna-2</code>: requirements in EARS phrasing, a design and 16 tasks. A task is checked only after the command named next to it passes.</li>
+              <li><code>gamedna-mvp</code>: the 1.x plan, kept as history.</li>
+              <li>Each demo game has its own spec in <code>examples/&lt;game&gt;/.kiro/specs/</code>.</li>
+            </ul>
+            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/.kiro/specs">.kiro/specs/</a>
+          </div>
+        </article>
+        <article class="paper tilt-r">
+          <div class="sheet sheet--alt">
+            <span class="tag">Steering</span>
+            <h3>Rules Kiro always reads</h3>
+            <ul>
+              <li><code>product.md</code>: scope, supported engines and the competition.</li>
+              <li><code>tech.md</code> and <code>structure.md</code>: stack, pinned versions, commands and where code lives.</li>
+              <li><code>clean-slate.md</code>: write everything fresh, copy nothing.</li>
+              <li><code>docs-style.md</code>: loads only for files in <code>docs/</code>.</li>
+            </ul>
+            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/.kiro/steering">.kiro/steering/</a>
+          </div>
+        </article>
+        <article class="paper tilt-l">
+          <div class="sheet">
+            <span class="tag">Hooks</span>
+            <h3>Checks that run themselves</h3>
+            <ul>
+              <li>After each spec task, a hook runs a bounded regression with <code>scripts/regression-hook.mjs</code>.</li>
+              <li>When the agent stops, the same regression runs again.</li>
+              <li>Saving a file in <code>docs/</code> asks Kiro to check it against the docs rules.</li>
+            </ul>
+            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/.kiro/hooks">.kiro/hooks/</a>
+          </div>
+        </article>
+        <article class="paper tilt-r">
+          <div class="sheet sheet--alt">
+            <span class="tag">Custom agents</span>
+            <h3>Twelve roles, one crew</h3>
+            <ul>
+              <li>The Director plans the work, writes the shared Game Contracts and delegates.</li>
+              <li>Ten specialists: gameplay, simulation, world, graphics, animation, interaction, experience, audio, performance and quality, plus a Producer.</li>
+              <li>Each specialist's file names only the skills for its area.</li>
+            </ul>
+            <a class="path" href="https://github.com/bala2006/game-dna/tree/main/library/gamedna/agents">library/gamedna/agents/</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="More sections">
+      <a class="prev" href="results.html"><span class="dir">← Previous</span><strong>Results</strong></a>
+      <a class="next" href="install.html"><span class="dir">Next →</span><strong>Install</strong></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="closing">
+      <p class="footer-edition">✦ &nbsp; Kiroween 2026 · Skeleton Crew &nbsp; ✦</p>
+      <p>Kiro writes the code. GameDNA gives it the <span class="hl">instincts</span> of a game studio.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="https://youtu.be/ir2jNC5PtHk">Demo on YouTube</a></li>
+      <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">Install guide</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">Real-world test</a></li>
+      <li><a href="lab.html">Lab</a></li>
+    </ul>
+    <p class="legal">GameDNA is open source under the <a href="https://github.com/bala2006/game-dna/blob/main/LICENSE">MIT license</a>. By Moole Bala Chandra Sekhar Reddy, for Kiroween 2026, Skeleton Crew category.</p>
+  </div>
+</footer>
+</body>
+</html>

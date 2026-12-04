@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install GameDNA with one prompt</title>
+<meta name="description" content="Copy one prompt into Kiro, Codex, Claude Code or another coding agent. It installs GameDNA, checks the install and tells you when it is ready.">
+<link rel="canonical" href="https://bala2006.github.io/game-dna/install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GameDNA">
+<meta property="og:title" content="Install GameDNA with one prompt">
+<meta property="og:description" content="Copy one prompt into Kiro, Codex, Claude Code or another coding agent. It installs GameDNA, checks the install and tells you when it is ready.">
+<meta property="og:url" content="https://bala2006.github.io/game-dna/install.html">
+<meta property="og:image" content="https://bala2006.github.io/game-dna/media/og-card.jpg">
+<meta property="og:image:alt" content="The GameDNA 3.0 title above the skeleton crew: the Director, a Programmer and a World Designer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2E5D2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body class="kiroween-theme">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="GameDNA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#51364c"/><path d="M9.5 3.5c0 7 13 5.5 13 12.5s-13 5.5-13 12.5" fill="none" stroke="#e5a15d" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 3.5c0 7-13 5.5-13 12.5s13 5.5 13 12.5" fill="none" stroke="#efc677" stroke-width="3.2" stroke-linecap="round"/><path d="M12.5 16h7M11.5 5h9M11.5 27h9" stroke="#fff8e9" stroke-width="1.8" stroke-linecap="round"/></svg>
+      GameDNA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="inside.html">Inside</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="built-with-kiro.html">Built with Kiro</a></li>
+        <li><a href="install.html" aria-current="page">Install</a></li>
+        <li><a href="lab.html">Lab</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="./">Home</a></li><li aria-current="page">Install</li></ol>
+      <p class="kicker kicker--red">07 · Install</p>
+      <h1 id="page-title">Install GameDNA with one prompt</h1>
+      <p class="lede">Copy the prompt below into Kiro, Codex, Claude Code or another coding agent. It handles the setup with its existing tools and permissions. No API key or manual terminal commands are needed when the host supports installation.</p>
+    </div>
+    <img class="hero-art" src="art/programmer.webp" width="414" height="520" alt="">
+    </div>
+  </section>
+
+  <section class="block" id="install" aria-label="The install prompt">
+    <div class="wrap install">
+      <div class="code-card paper tape">
+        <div class="sheet sheet--ink on-dark">
+          <div class="code-bar">
+            <p class="kicker">Paste into your coding agent</p>
+            <button class="btn btn--small btn-copy" type="button" id="copy-agent-install" data-copy-target="agent-install-prompt" data-copy-label="Copy prompt">Copy prompt</button>
+          </div>
+          <pre id="agent-install-prompt" class="agent-install-prompt"><code>Install GameDNA from https://github.com/bala2006/game-dna for the coding agent I am using. Read INSTALL_FOR_AGENTS.md in the repository and carry out the setup automatically. Prefer a global installation for this host, including its supported specialist agents. If global installation is unavailable, use the supported project scope. Preserve my existing settings, verify the installation, and tell me when it is ready. Do not just give me terminal commands or create a game yet.</code></pre>
+        </div>
+      </div>
+      <p class="install-agent-help">The agent chooses global installation when supported, or the current project otherwise. It checks for conflicts and verifies its work. Some hosts need a refresh or permission approval. <a href="https://github.com/bala2006/game-dna/blob/main/INSTALL_FOR_AGENTS.md">Agent setup instructions</a>.</p>
+      <details class="manual-install">
+        <summary>Manual terminal installation (alternative)</summary>
+      <div class="code-card paper tape">
+        <div class="sheet sheet--ink on-dark">
+          <div class="code-bar">
+            <p class="kicker">Terminal</p>
+            <button class="btn btn--small btn-copy" type="button" id="copy-install" data-copy-target="install-code">Copy</button>
+          </div>
+<pre id="install-code"><code><span class="c"># get GameDNA</span>
+git clone https://github.com/bala2006/game-dna.git
+cd game-dna
+<span class="c"># preview the changes, then install for Kiro (use codex, claude-code or generic for other hosts)</span>
+node scripts/install.mjs --host kiro --project ../my-game --dry-run
+node scripts/install.mjs --host kiro --project ../my-game</code></pre>
+        </div>
+      </div>
+      </details>
+      <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="block" id="result" aria-labelledby="result-title">
+    <div class="wrap install">
+      <h2 id="result-title">What you will see</h2>
+      <p class="lede">When Kiro finishes, it reports the version, where the skill and the 12 agents went, and the result of the installer&#8217;s own check. In the demo recording that was 315 files and zero conflicts.</p>
+      <div class="grid-2">
+        <figure class="shot-card paper tape tilt-l">
+          <div class="sheet">
+            <a class="zoom" href="media/kiro-installed.webp" title="Open the full-size screenshot"><img src="media/kiro-installed.webp" width="508" height="450" loading="lazy" decoding="async" alt="Kiro IDE chat panel: GameDNA is installed globally for Kiro IDE and verified, version 3.0.0, 12 specialist agents, verify check passes with 315 files."></a>
+            <figcaption><b>Kiro IDE.</b> The end of a real install.</figcaption>
+          </div>
+        </figure>
+        <div>
+          <p>Then ask Kiro for game work in plain words. It finds GameDNA on its own.</p>
+          <a class="btn" href="how-it-works.html">See a real session</a>
+        </div>
+      </div>
+      <div class="install-notes">
+        <p><strong>What it adds.</strong> The 22 skills, the Director, Producer and ten specialists, written in the format each host reads. For Kiro IDE and CLI that is custom agents in <code>.kiro/agents/</code> (project) or <code>~/.kiro/agents/</code> (global). Add <code>--kit</code> to copy the Kit source into <code>src/kit/</code>.</p>
+        <p><strong>Safe to try.</strong> <code>--dry-run</code> writes nothing. The installer never overwrites a file it did not install, and <code>--uninstall</code> removes only the files you did not edit.</p>
+        <p><strong>Checked for 3.0.</strong> In successful CI: Linux Node 22/24, Windows and macOS installer smoke tests, the recorded TypeScript test suite, the shared fixtures for all 32 modules, the Python port's checks for 28 of 32 modules, the C# port's checks for five, and the installer tests. <strong>Not checked yet:</strong> live Kiro, Codex and Claude Code sessions, Unity, Godot and Unreal builds, and live host evaluation runs.</p>
+        <p><strong>More.</strong> Every flag and the Kiro setup are in the <a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">install guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="More sections">
+      <a class="prev" href="built-with-kiro.html"><span class="dir">← Previous</span><strong>Built with Kiro</strong></a>
+      <a class="next" href="lab.html"><span class="dir">Next →</span><strong>Test it yourself in the lab</strong></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="closing">
+      <p class="footer-edition">✦ &nbsp; Kiroween 2026 · Skeleton Crew &nbsp; ✦</p>
+      <p>Kiro writes the code. GameDNA gives it the <span class="hl">instincts</span> of a game studio.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="https://youtu.be/ir2jNC5PtHk">Demo on YouTube</a></li>
+      <li><a href="https://github.com/bala2006/game-dna">GitHub repository</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/INSTALLATION.md">Install guide</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+      <li><a href="https://github.com/bala2006/game-dna/tree/main/evaluations/real-world">Real-world test</a></li>
+      <li><a href="lab.html">Lab</a></li>
+    </ul>
+    <p class="legal">GameDNA is open source under the <a href="https://github.com/bala2006/game-dna/blob/main/LICENSE">MIT license</a>. By Moole Bala Chandra Sekhar Reddy, for Kiroween 2026, Skeleton Crew category.</p>
+  </div>
+</footer>
+</body>
+</html>
